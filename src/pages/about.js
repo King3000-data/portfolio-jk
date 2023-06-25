@@ -58,7 +58,7 @@ const about = () => {
               </p>
                  
               <p className="my-4 font-medium">
-                I am Jared King, a accompplished data analyst and a proud graduate of Lamar University, 
+                I am Jared King, an accomplished data analyst and a proud graduate of Lamar University, 
                 where I earned a Bachelor&apos;s degree in Management Information Systems (MIS).
                 My educational journey enriched my knowledge in areas like Statistics, 
                 Database Management, Business Analysis, and Data Science, and was distinguished by 
