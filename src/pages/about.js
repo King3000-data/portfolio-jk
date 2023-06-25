@@ -54,36 +54,55 @@ const about = () => {
                 Biography
               </h2>
               <p className="font-medium">
-                Hello, I&apos;m Jared King, an academically accomplished data enthusiast
-                with a Bachelor&apos;s degree in Management Information Systems (MIS)
-                from Lamar University, where I graduated with Magna Cum Laude honors. 
-                My academic journey in MIS, marked by a strong 3.68 GPA and
-                distinctions such as making the Dean&apos;s and President&apos;s lists,
-                shaped a comprehensive foundation in areas like Statistics,
-                Database Management, Business Analysis, and Data Science.
+                Hello,
+              </p>
+                 
+              <p className="my-4 font-medium">
+                I am Jared King, a accompplished data analyst and a proud graduate of Lamar University, 
+                where I earned a Bachelor&apos;s degree in Management Information Systems (MIS).
+                My educational journey enriched my knowledge in areas like Statistics, 
+                Database Management, Business Analysis, and Data Science, and was distinguished by 
+                my inclusion in both the Dean&apos;s and President&apos;s list, culminating in my graduation 
+                with high honors: Magna cum Laude. My thirst for knowledge led me back to 
+                Lamar University, where I am currently advancing my education with a 
+                Master&apos;s Degree in Management Information Systems.
               </p>
 
               <p className="my-4 font-medium">
-                As part of my practical learning, I undertook an exciting
-                data visualization project using Tableau. This project involved the
-                collation, analysis, and presentation of complex data sets in a visually
-                interpretable manner, enabling data-driven decision making. Additionally,
-                I conducted an Exploratory Data Analysis (EDA) focusing on
-                data regression for a personal project. This experience not only
-                solidified my understanding of regression models but also honed my skills
-                in identifying patterns, relationships, and outliers in large datasets.
+                At Lamar University, I partook in various projects, including an engaging data 
+                analysis project using Tableau. This project tasked me with collating, analyzing, and 
+                transforming complex data sets into visual tools that can easily be interpreted to 
+                facilitate informed decision-making. Another notable achievement was conducting an 
+                Exploratory Data Analysis (EDA) focused on data regression for a personal project. 
+                This endeavor not only strengthened my grasp on regression models but also honed my 
+                skills in detecting patterns, relationships, and outliers in large data sets.
               </p>
 
-              <p className="font-medium">
-              Currently, I am amplifying my knowledge by pursuing a Master&apos;s in
-              Management Information Systems at Lamar University. Prior to my academic
-              pursuits, my service in the United States Navy allowed me to sharpen my
-              problem-solving skills and exhibit my leadership capabilities under
-              challenging conditions. Equipped with a strong background in SQL, Python,
-              and various data management platforms, I am now eagerly stepping into the
-              professional world to contribute my skills and passion to a
-              Data Analyst role. My goal is to use data as a strategic tool to drive
-              impactful business decisions.
+              <p className="my-4 font-medium">
+                In addition to my love for data analysis, I am an avid reader and writer. 
+                I particularly enjoy the joys and challenges of raising my children, and I find great 
+                fulfillment in creating things for them. I recently used Python to develop a game for 
+                them — a simple yet captivating adventure featuring a shark hunting for fish. My plan 
+                is to convert this game into an app with an intuitive user interface, eliminating the 
+                need for a keyboard. Looking ahead, I intend to build more interactive programs to make 
+                their learning of subjects like math fun and engaging. By doing this, I aim to have 
+                control over tailoring their educational experiences to fit their individual needs. 
+                I am always keen on spending time learning new things, which fuels my innovation.
+              </p>
+
+              <p className="my-4 font-medium">
+                Another significant aspect of my life has been my honorable service in the 
+                United States Navy. This experience was invaluable, shaping my professional 
+                capabilities. It refined my problem-solving skills and fostered a strong ability to 
+                work effectively within a team, even under challenging conditions.
+              </p>
+
+              <p className="my-4 font-medium">
+                As I earnestly transition into the professional realm, I bring with me a passion for 
+                data analytics, reinforced by a solid foundation in SQL, Python, and various data 
+                management platforms. My goal is to leverage data as a strategic tool, driving impactful 
+                business decisions, and providing value through proficient use of both novel and 
+                established systems.
               </p>
             </div>
 
