@@ -7,7 +7,7 @@ import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const profilePic = "/images/profile/Profile-2.png";
+const profilePic = "/images/profile/pic 4.png";
 const lightBulb = "/images/svgs/miscellaneous_icons_1.svg";
 
 export default function Home() {
