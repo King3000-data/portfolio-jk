@@ -54,55 +54,48 @@ const about = () => {
                 Biography
               </h2>
               <p className="font-medium">
-                Hello,
+                Greetings,
               </p>
                  
               <p className="my-4 font-medium">
-                I am Jared King, an accomplished data analyst and a proud graduate of Lamar University, 
-                where I earned a Bachelor&apos;s degree in Management Information Systems (MIS).
-                My educational journey enriched my knowledge in areas like Statistics, 
-                Database Management, Business Analysis, and Data Science, and was distinguished by 
-                my inclusion in both the Dean&apos;s and President&apos;s list, culminating in my graduation 
-                with high honors: Magna cum Laude. My thirst for knowledge led me back to 
-                Lamar University, where I am currently advancing my education with a 
-                Master&apos;s Degree in Management Information Systems.
+                I am Jared King, an established data analyst with an extensive academic background, holding 
+                a Bachelor&apos;s degree in Management Information Systems (MIS) from Lamar University. 
+                My educational journey has laid a solid foundation in key areas such as Statistics, 
+                Database Management, Business Analysis, and Data Science. I am proud of the accolades I 
+                have received during this time, which include being a consistent feature on both the Dean&apos;s 
+                and President&apos;s lists, and ultimately graduating Magna cum Laude. To further my expertise in 
+                the field, I am currently pursuing a Master of Science Degree in Management Information Systems 
+                at Lamar University.
               </p>
 
               <p className="my-4 font-medium">
-                At Lamar University, I partook in various projects, including an engaging data 
-                analysis project using Tableau. This project tasked me with collating, analyzing, and 
-                transforming complex data sets into visual tools that can easily be interpreted to 
-                facilitate informed decision-making. Another notable achievement was conducting an 
-                Exploratory Data Analysis (EDA) focused on data regression for a personal project. 
-                This endeavor not only strengthened my grasp on regression models but also honed my 
-                skills in detecting patterns, relationships, and outliers in large data sets.
+                My time at Lamar University provided opportunities to engage in substantial projects that 
+                honed my skills in data analysis. One such undertaking involved using Tableau for an intricate 
+                data analysis project, where I was responsible for collating, analyzing, and transforming 
+                complex datasets into digestible visual tools, thereby facilitating informed decision-making. 
+                Another project that refined my abilities was an Exploratory Data Analysis (EDA) focusing on 
+                data regression. This project not only deepened my comprehension of regression models but also 
+                refined my knack for identifying patterns, relationships, and outliers in vast datasets.
               </p>
 
               <p className="my-4 font-medium">
-                In addition to my love for data analysis, I am an avid reader and writer. 
-                I particularly enjoy the joys and challenges of raising my children, and I find great 
-                fulfillment in creating things for them. I recently used Python to develop a game for 
-                them — a simple yet captivating adventure featuring a shark hunting for fish. My plan 
-                is to convert this game into an app with an intuitive user interface, eliminating the 
-                need for a keyboard. Looking ahead, I intend to build more interactive programs to make 
-                their learning of subjects like math fun and engaging. By doing this, I aim to have 
-                control over tailoring their educational experiences to fit their individual needs. 
-                I am always keen on spending time learning new things, which fuels my innovation.
+                In my personal life, I apply my skills as a data analyst to create enriching experiences for my 
+                family. As a dedicated parent, I have harnessed Python programming to create interactive 
+                educational games for my children. This intermingling of my professional skills with my personal 
+                life underscores my commitment to continuous learning and innovation in data science.
               </p>
 
               <p className="my-4 font-medium">
-                Another significant aspect of my life has been my honorable service in the 
-                United States Navy. This experience was invaluable, shaping my professional 
-                capabilities. It refined my problem-solving skills and fostered a strong ability to 
-                work effectively within a team, even under challenging conditions.
+                A significant aspect of my professional development has been my honorable service in the United 
+                States Navy. This formative experience honed my problem-solving skills and fostered resilience, 
+                enabling me to work effectively within a team, even under challenging conditions.
               </p>
 
               <p className="my-4 font-medium">
-                As I earnestly transition into the professional realm, I bring with me a passion for 
-                data analytics, reinforced by a solid foundation in SQL, Python, and various data 
-                management platforms. My goal is to leverage data as a strategic tool, driving impactful 
-                business decisions, and providing value through proficient use of both novel and 
-                established systems.
+                As an accomplished data analyst, I am equipped with a solid foundation in SQL, Python, and 
+                various data management platforms. I step into the professional world with the goal of harnessing 
+                data as a strategic tool to inform impactful business decisions. I am committed to providing value 
+                by proficiently utilizing a mix of novel and established systems to achieve business objectives.
               </p>
             </div>
 
