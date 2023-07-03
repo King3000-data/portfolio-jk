@@ -2,6 +2,11 @@ import React from "react";
 import { CircularText } from "./Icons";
 
 const HireMe = () => {
+  const handleEmailClick = (event) => {
+    event.preventDefault();
+    window.location.href = "mailto:king.jared.n@gmail.com";
+  };
+
   return (
     <div
       className="fixed left-4 bottom-4
@@ -26,6 +31,7 @@ dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light
 md:w-12 md:h-12 md:text-[10px]
 
 "
+          onClick={handleEmailClick}
         >
           Hire Me
         </a>
