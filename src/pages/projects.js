@@ -5,16 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import project1 from "../../public/images/projects/tableau-dashboard-cover-image.jpg";
+import project2 from "../../public/images/projects/Covid-19.png";
 import { motion } from "framer-motion";
 import TransitionEffect from "@/components/TransitionEffect";
 import { LinkArrow } from '@/components/Icons';
+import githubIcon from "../../public/images/svgs/github.svg";
 
 const FramerImage = motion(Image);
 
-const FeaturedProject = ({ type, title, summary, img, link, pdfLink }) => {
+const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink }) => {
   return (
     <article
-      className="w-full flex items-center justify-between relative  rounded-br-2xl
+      className="w-full flex items-center justify-between relative rounded-br-2xl
         rounded-3xl border border-solid border-dark bg-light shadow-2xl p-12 dark:bg-dark dark:border-light
         lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4"
     >
@@ -58,7 +60,12 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink }) => {
           {summary}
         </p>
         <div className="mt-2 flex items-center">
-          <Link href={pdfLink} target="_blank" className="w-10 mr-20">
+          <Link href={pdfLink} 
+            target="_blank"  
+            className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold
+            dark:bg-light dark:text-dark
+            sm:px-4 sm:text-base"
+          >
             Project Analysis
           </Link>
           <Link
@@ -66,10 +73,17 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink }) => {
             target="_blank"
             className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold
             dark:bg-light dark:text-dark
-            sm:px-4 sm:text-base
-            "
+            sm:px-4 sm:text-base"
           >
             Visit Project
+          </Link>
+          <Link
+            href={githubLink}
+            target="_blank"
+            className="ml-4 flex items-center"
+            title="Click for project files"
+          >
+            <Image src={githubIcon} alt="Github" width={44} height={44} />
           </Link>
         </div>
       </div>
@@ -77,17 +91,15 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink }) => {
   );
 };
 
-const Project = ({ title, type, img, link, pdfLink }) => {
+const Project = ({ title, type, img, link, pdfLink, githubLink }) => {
   return (
     <article
       className="w-full flex flex-col items-center justify-center rounded-2xl 
-    border border-solid border-dark bg-light p-6 relative dark:bg-dark dark:border-light xs:p-4
-    "
+    border border-solid border-dark bg-light p-6 relative dark:bg-dark dark:border-light xs:p-4"
     >
       <div
         className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2rem] bg-dark
-    rounded-br-3xl dark:bg-light md:-right-2 md:w-[101%] xs:h-[102%] xs:rounded-[1.5rem]
-    "
+    rounded-br-3xl dark:bg-light md:-right-2 md:w-[101%] xs:h-[102%] xs:rounded-[1.5rem]"
       />
       <Link
         href={link}
@@ -125,9 +137,19 @@ const Project = ({ title, type, img, link, pdfLink }) => {
           >
             Visit
           </Link>
-          <Link href={pdfLink} target="_blank" className="w-8 md:w-6 mr-4">
-            Project Analysis
-          </Link>
+          <div className="flex items-center">
+            <Link href={pdfLink} target="_blank" className="w-8 md:w-6 mr-4">
+              Project Analysis
+            </Link>
+            <Link
+              href={githubLink}
+              target="_blank"
+              className="ml-4 flex items-center"
+              title="Click for project files"
+            >
+              <Image src={githubIcon} alt="Github" width={24} height={24} />
+            </Link>
+          </div>
         </div>
       </div>
     </article>
@@ -155,12 +177,22 @@ const projects = () => {
           <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 sm:gap-x-0">
             <div className="col-span-12">
               <FeaturedProject
-                type="Featured Project"
+                type="Data Analysis"
+                title="Exploring Variations in Covid-19"
+                summary="Data analysis/ visualization with with Python and Tableau."
+                img={project2}
+                link="https://public.tableau.com/views/ExploringVariationsinCOVID-19MortalityAnAnalysisofUnderlyingConditionsandAgeGroups/ExploringVariationsinCOVID-19MortalityAnAnalysisofUnderlyingConditionsandAgeGroups?:language=en-US&:display_count=n&:origin=viz_share_link"                
+                pdfLink="/Exploring Variations in Covid.pdf"
+                githubLink="https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project.git"
+              />
+              <FeaturedProject
+                type="Data Analysis 2"
                 title="Tableau Data Visualization"
                 summary="Data visualization with Tableau."
                 img={project1}
                 link="https://public.tableau.com/shared/6GBSDRTMG?:display_count=n&:origin=viz_share_link"
                 pdfLink="/Analysis of Death Data in the United States from 1999 to 2016.pdf"
+                githubLink="https://github.com/King3000-data/Tableau-Data-Visualization.git"
               />
             </div>
           </div>
@@ -171,4 +203,5 @@ const projects = () => {
 };
 
 export default projects;
+
 

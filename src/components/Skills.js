@@ -49,7 +49,7 @@ const Skills = () => {
         <Skill name="Database Management" x="32vw" y="-5vw" />
         <Skill name="Power BI" x="0vw" y="-20vw" />
         <Skill name="SAS Visual Analytics" x="-25vw" y="18vw" />
-        <Skill name="Tawilwind CSS" x="28vw" y="12vw" />
+        <Skill name="Tailwind CSS" x="28vw" y="12vw" />
         <Skill name="Machine Learning" x="10vw" y="18vw" />
         <Skill name="Data Warehousing" x="28vw" y="-18vw" />
         <Skill name="Predictive Modeling" x="-28vw" y="-18vw" />

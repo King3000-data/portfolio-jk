@@ -45,7 +45,7 @@ export default function Home() {
                 preparing me for a successful future in Data Analysis.
               </p>
               <div className='flex items-center self-start mt-2 lg:self-center'>
-                <Link href="/Data Analyst 1.1.pdf" target={"_blank"}
+                <Link href="/Jared King Resume 2023.pdf" target={"_blank"}
                   className="flex items-center bg-dark text-light p-2.5 px-6
                   rounded-lg text-lg font-semibold hover:bg-light hover:text-dark
                   border-2 border-solid border-transparent hover:border-dark
