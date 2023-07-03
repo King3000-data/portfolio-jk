@@ -1,4 +1,3 @@
-import Link from "next/link";
 import React from "react";
 import { CircularText } from "./Icons";
 
@@ -15,7 +14,7 @@ const HireMe = () => {
           className={"fill-dark animate-spin-slow dark:fill-light"}
         />
 
-        <Link
+        <a
           href="mailto:king.jared.n@gmail.com"
           className="flex items-center justify-center
 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-dark 
@@ -29,10 +28,11 @@ md:w-12 md:h-12 md:text-[10px]
 "
         >
           Hire Me
-        </Link>
+        </a>
       </div>
     </div>
   );
 };
 
 export default HireMe;
+
