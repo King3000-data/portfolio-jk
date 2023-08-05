@@ -134,7 +134,7 @@ const projects = () => {
           />
           <AnimatedText
             text="Visit or download Project Analysis, Visualization Dashboard, and the Git Hub Repository"
-            className="text-1xl sm:text-2xl md:text-2.5xl lg:text-4xl xl:text-5xl 2xl:text-6xl"
+            className="text-1xl sm:text-2xl md:text-1.5xl lg:text-2.5xl xl:text-3.5xl 2xl:text-4xl"
           />
           <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 md:gap-x-8 xs:gap-x-4">
           <div className="col-span-12 md:col-span-12">
