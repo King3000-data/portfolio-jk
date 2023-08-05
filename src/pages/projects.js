@@ -23,7 +23,7 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink 
     >
       <div
         className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2.5rem] bg-dark dark:bg-light
-    rounded-br-3xl xs:-right-2 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]"
+        rounded-br-3xl xs:-right-2 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]"
       />
       <div className="flex-grow flex-shrink flex flex-col items-start justify-between pl-6 lg:w-full lg:pl-0 lg:pt-6">
         <span className="text-primary font-medium text-xl dark:text-primaryDark xs:text-base">
@@ -130,11 +130,11 @@ const projects = () => {
         <Layout className="pt-16">
           <AnimatedText
             text="Data Decodes Reality!"
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
           />
           <AnimatedText
-            text="Visit The Links"
-            className="text-1xl sm:text-2xl md:text-2.5xl lg:text-3xl xl:text-3.5xl 2xl:text-4xl"
+            text="Visit or download Project Analysis, Visualization Dashboard, and the Git Hub Repository"
+            className="text-1xl sm:text-2xl md:text-2.5xl lg:text-4xl xl:text-5xl 2xl:text-6xl"
           />
           <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 md:gap-x-8 xs:gap-x-4">
           <div className="col-span-12 md:col-span-12">
