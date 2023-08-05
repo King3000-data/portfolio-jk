@@ -77,7 +77,7 @@ const projects = () => {
                 ***More project and website updates coming soon.***
               </p>
             <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 md:gap-x-8 xs:gap-x-4">
-              <div className="col-span-12 md:col-span-6">
+              <div className="col-span-12 md:col-span-12">
                 <FeaturedProject
                   type="Business Analysis"
                   title="RFM Customer Segmentation Model"
@@ -88,7 +88,7 @@ const projects = () => {
                   githubLink="https://github.com/King3000-data/RFM-Customer-Segmentation-Model.git"
                 />
               </div>
-              <div className="col-span-12 md:col-span-6">
+              <div className="col-span-12 md:col-span-12">
                 <FeaturedProject
                   type="Data Analysis 1"
                   title="COVID-19 Data Visualization"
@@ -99,7 +99,7 @@ const projects = () => {
                   githubLink="https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project.git"
                 />
               </div>
-              <div className="col-span-12 md:col-span-6">
+              <div className="col-span-12 md:col-span-12">
                 <FeaturedProject
                   type="Data Analysis 2"
                   title="Tableau Data Visualization"
