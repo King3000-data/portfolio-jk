@@ -76,8 +76,8 @@ const projects = () => {
               <p className="my-4 text-base font-medium text-center md:text-sm sm:text-xs">
                 ***More project and website updates coming soon.***
               </p>
-            <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 xl:grid-cols-1 gap-6">
-              <div className="self-center justify-self-center">
+            <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 md:gap-x-8 xs:gap-x-4">
+              <div className="col-span-12 md:col-span-6">
                 <FeaturedProject
                   type="Business Analysis"
                   title="RFM Customer Segmentation Model"
