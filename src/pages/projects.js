@@ -14,105 +14,41 @@ import githubIcon from "../../public/images/svgs/github.svg";
 
 const FramerImage = motion(Image);
 
-const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink }) => {
-  return (
-    <article
-      className="w-3/4 lg:w-full flex flex-col items-center justify-between relative rounded-br-2xl
-      rounded-3xl border border-solid border-dark bg-light shadow-2xl p-12 dark:bg-dark dark:border-light
-      lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4"
-    >
-      <div
-        className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2.5rem] bg-dark dark:bg-light
-        rounded-br-3xl xs:-right-2 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]"
-      />
-      <div className="flex-grow flex-shrink flex flex-col items-start justify-between pl-6 lg:w-full lg:pl-0 lg:pt-6">
-        <span className="text-primary font-medium text-xl dark:text-primaryDark xs:text-base">
-          {type}
-        </span>
+
+const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink }) => (
+  <article className="w-3/4 lg:w-full flex flex-col items-center justify-between relative rounded-br-2xl rounded-3xl border border-solid border-dark bg-light shadow-2xl p-12 dark:bg-dark dark:border-light lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4">
+    <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2.5rem] bg-dark dark:bg-light rounded-br-3xl xs:-right-2 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]" />
+    <div className="flex-grow flex-shrink flex flex-col items-start justify-between pl-6 lg:w-full lg:pl-0 lg:pt-6">
+      <span className="text-primary font-medium text-xl dark:text-primaryDark xs:text-base">{type}</span>
+      <h2 className="my-2 w-full text-left text-4xl font-bold dark:text-light lg:text-3xl xs:text-2xl">
         {link ? (
-          <Link
-            href={link}
-            target="_blank"
-            className="hover:underline underline-offset-2"
-          >
-            <h2 className="my-2 w-full text-left text-4xl font-bold dark:text-light lg:text-3xl xs:text-2xl">
-              {title}
-            </h2>
+          <Link href={link} target="_blank" className="hover:underline underline-offset-2">{title}</Link>
+        ) : title}
+      </h2>
+      <p className="my-2 font-medium text-dark dark:text-light sm:text-sm">{summary}</p>
+      <div className="w-full mt-2 flex items-center justify-center">
+        <Link href={pdfLink} target="_blank" className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4 mr-4">Visit Project Analysis</Link>
+        {link && <Link href={link} target="_blank" className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4">Visit Visualization Dashboard</Link>}
+        {githubLink && (
+          <Link href={githubLink} target="_blank" className="ml-4 flex items-center mt-4 sm:mt-0 sm:ml-auto" title="Click for Git Hub Repository">
+            <Image src={githubIcon} alt="Github" width={44} height={44} />
           </Link>
-        ) : (
-          <h2 className="my-2 w-full text-left text-4xl font-bold dark:text-light lg:text-3xl xs:text-2xl">
-            {title}
-          </h2>
         )}
-        <p className="my-2 font-medium text-dark dark:text-light sm:text-sm">
-          {summary}
-        </p>
-        <div className="w-full mt-2 flex items-center justify-center"> {/* Add 'justify-center' here */}
-          <Link href={pdfLink} 
-            target="_blank"  
-            className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold
-            dark:bg-light dark:text-dark
-            sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4 mr-4" // add margin-right here
-          >
-            Visit Project Analysis
-          </Link>
-          {link && (
-            <Link
-              href={link}
-              target="_blank"
-              className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold
-              dark:bg-light dark:text-dark
-              sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4"
-            >
-              Visit Visualization Dashboard
-            </Link>
-          )}
-          {githubLink && (
-            <Link
-              href={githubLink}
-              target="_blank"
-              className="ml-4 flex items-center mt-4 sm:mt-0 sm:ml-auto"
-              title="Click for Git Hub Repository"
-            >
-              <Image src={githubIcon} alt="Github" width={44} height={44} />
-            </Link>
-          )}
-        </div>
       </div>
-      {link ? (
-        <Link
-          href={link}
-          target="_blank"
-          className="w-full cursor-pointer overflow-hidden rounded-lg lg:w-full"
-        >
-          <FramerImage
-            src={img}
-            alt={title}
-            className="object-cover max-w-full max-w-lg w-full h-auto"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.2 }}
-            priority
-            sizes="(max-width: 768px) 100vw,
-            (max-width: 1200px) 50vw,
-            50vw"
-          />
-        </Link>
-      ) : (
-        <FramerImage
-          src={img}
-          alt={title}
-          className="object-cover max-w-lg max-h-lg w-full h-auto cursor-pointer overflow-hidden rounded-lg lg:w-full"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.2 }}
-          priority
-          sizes="(max-width: 768px) 100vw,
-          (max-width: 1200px) 50vw,
-          50vw"
-        />
-      )}
-    </article>
-  );
-};
+    </div>
+    <div className="w-full flex items-center justify-center overflow-hidden rounded-lg lg:w-full cursor-pointer">
+      <FramerImage
+        src={img}
+        alt={title}
+        className="object-cover max-w-lg max-h-lg h-auto"
+        whileHover={{ scale: 1.05 }}
+        transition={{ duration: 0.2 }}
+        priority
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
+      />
+    </div>
+  </article>
+);
 
 
 const projects = () => {
@@ -131,19 +67,16 @@ const projects = () => {
           <AnimatedText
             text="Data Decodes Reality!"
             className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
-          />  
-          <AnimatedText
-            text="Visit or download Project Analysis, Visualization Dashboard, and the Git Hub Repository"
-            className="text-1xl sm:text-2xl md:text-1.5xl lg:text-2.5xl xl:text-3.5xl 2xl:text-4xl"
           />
-        </Layout>
-      <TransitionEffect />
-      <main className="w-full mb-10 flex flex-col items-center justify-center dark:text-light">
-        <Layout className="pt-10">
-          <AnimatedText
-            text="Visit or download Project Analysis, Visualization Dashboard, and the Git Hub Repository"
-            className="text-1xl sm:text-2xl md:text-1.5xl lg:text-2.5xl xl:text-3.5xl 2xl:text-4xl"
-          /> 
+          <div className='w-full flex flex-col items-center justify-center lg:w-full lg:text-center mx-auto'>
+            <p className='my-4 text-base font-medium text-center md:text-sm sm:text-xs'>
+              Visit or download Project Analysis, Visualization Dashboard, and the Git Hub Repository.
+              ***More project and website updates coming soon.***
+            </p>
+              <div className='w-full flex flex-col items-center justify-center lg:w-full lg:text-center mx-auto'>
+                <p className='my-4 text-base font-medium text-center md:text-sm sm:text-xs'>
+                  ***More project and website updates coming soon.***
+                </p>
           <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 md:gap-x-8 xs:gap-x-4">
           <div className="col-span-12 md:col-span-12">
               <FeaturedProject
@@ -179,8 +112,9 @@ const projects = () => {
               />
             </div>
           </div>
+          </div>
+          </div>
         </Layout>
-      </main>
       </main>
     </>
   );
