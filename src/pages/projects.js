@@ -95,7 +95,7 @@ const projects = () => {
                   summary="Data visualization of COVID-19 cases using Excel, Python, and Tableau."
                   img={project2}
                   link="https://public.tableau.com/views/ExploringVariationsinCOVID-19MortalityAnAnalysisofUnderlyingConditionsandAgeGroups/ExploringVariationsinCOVID-19MortalityAnAnalysisofUnderlyingConditionsandAgeGroups?:language=en-US&:display_count=n&:origin=viz_share_link"
-                  pdfLink="/Exploring Variations in Covid.pdf"
+                  pdfLink="/Exploring Variations in COVID.pdf"
                   githubLink="https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project.git"
                 />
               </div>
