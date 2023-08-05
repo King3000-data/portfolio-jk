@@ -88,7 +88,7 @@ const projects = () => {
                   githubLink="https://github.com/King3000-data/RFM-Customer-Segmentation-Model.git"
                 />
               </div>
-              <div className="self-center justify-self-center">
+              <div className="col-span-12 md:col-span-6">
                 <FeaturedProject
                   type="Data Analysis 1"
                   title="COVID-19 Data Visualization"
@@ -99,7 +99,7 @@ const projects = () => {
                   githubLink="https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project.git"
                 />
               </div>
-              <div className="self-center justify-self-center">
+              <div className="col-span-12 md:col-span-6">
                 <FeaturedProject
                   type="Data Analysis 2"
                   title="Tableau Data Visualization"
