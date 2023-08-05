@@ -32,8 +32,8 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink 
       )}
       <p className="my-2 font-medium text-dark dark:text-light sm:text-sm">{summary}</p>
       <div className="w-full mt-2 flex items-center justify-center">
-        <Link href={pdfLink} target="_blank" className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4 mr-4">Visit Project Analysis</Link>
-        {link && <Link href={link} target="_blank" className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4">Visit Visualization Dashboard</Link>}
+        <Link href={pdfLink} target="_blank" className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4 sm:mr-2">Visit Project Analysis</Link>
+        {link && <Link href={link} target="_blank" className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4 sm:mr-2">Visit Visualization Dashboard</Link>}
         {githubLink && (
           <Link href={githubLink} target="_blank" className="ml-4 flex items-center mt-4 sm:mt-0 sm:ml-auto" title="Click for Git Hub Repository">
             <Image src={githubIcon} alt="Github" width={44} height={44} />
@@ -41,17 +41,33 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink 
         )}
       </div>
     </div>
-    <div className="w-full flex items-center justify-center overflow-hidden rounded-lg lg:w-full cursor-pointer">
-      <FramerImage
-        src={img}
-        alt={title}
-        className="object-cover max-w-lg max-h-lg h-auto"
-        whileHover={{ scale: 1.05 }}
-        transition={{ duration: 0.2 }}
-        priority
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
-      />
-    </div>
+    {link ? (
+      <Link href={link} target="_blank">
+        <div className="w-full flex items-center justify-center overflow-hidden rounded-lg lg:w-full cursor-pointer">
+          <FramerImage
+            src={img}
+            alt={title}
+            className="object-cover max-w-lg max-h-lg h-auto"
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.2 }}
+            priority
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
+          />
+        </div>
+      </Link>
+    ) : (
+      <div className="w-full flex items-center justify-center overflow-hidden rounded-lg lg:w-full cursor-pointer">
+        <FramerImage
+          src={img}
+          alt={title}
+          className="object-cover max-w-lg max-h-lg h-auto"
+          whileHover={{ scale: 1.05 }}
+          transition={{ duration: 0.2 }}
+          priority
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
+        />
+      </div>
+    )}
   </article>
 );
 
