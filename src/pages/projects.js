@@ -12,7 +12,20 @@ import TransitionEffect from "@/components/TransitionEffect";
 import { LinkArrow } from '@/components/Icons';
 import githubIcon from "../../public/images/svgs/github.svg";
 
-const FramerImage = motion(Image);
+const FramerImage = ({ src, alt, link, whileHover, transition, priority, sizes }) => {
+  const ImageComponent = (
+    <Image
+      src={src}
+      alt={alt}
+      className="object-cover max-w-lg max-h-lg h-auto"
+      whileHover={whileHover}
+      transition={transition}
+      priority={priority}
+      sizes={sizes}
+    />
+  );
+  return link ? <Link href={link} target="_blank">{ImageComponent}</Link> : ImageComponent;
+};
 
 const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink }) => (
   <article className="w-full lg:w-full flex flex-col items-center justify-between relative rounded-br-2xl rounded-3xl border border-solid border-dark bg-light shadow-2xl p-4 lg:p-8 dark:bg-dark dark:border-light lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4">
@@ -41,34 +54,19 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink 
         )}
       </div>
     </div>
-    {link ? (
-      <Link href={link} target="_blank">
-        <div className="w-full flex items-center justify-center overflow-hidden rounded-lg lg:w-full cursor-pointer">
-          <FramerImage
-            src={img}
-            alt={title}
-            className="object-cover max-w-lg max-h-lg h-auto"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.2 }}
-            priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
-          />
-        </div>
-      </Link>
-    ) : (
-      <div className="w-full flex items-center justify-center overflow-hidden rounded-lg lg:w-full cursor-pointer">
-        <FramerImage
-          src={img}
-          alt={title}
-          className="object-cover max-w-lg max-h-lg h-auto"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.2 }}
-          priority
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
-        />
-      </div>
-    )}
-  </article>
+    <div className="w-full flex items-center justify-center overflow-hidden rounded-lg lg:w-full cursor-pointer">
+    <FramerImage
+      src={img}
+      alt={title}
+      className="object-cover max-w-lg max-h-lg h-auto"
+      whileHover={{ scale: 1.05 }}
+      transition={{ duration: 0.2 }}
+      priority
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
+      link={link}
+    />
+  </div>
+</article>
 );
 
 const projects = () => {
