@@ -45,10 +45,10 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink 
       )}
       <p className="my-2 font-medium text-dark dark:text-light sm:text-sm">{summary}</p>
       <div className="w-full mt-2 flex items-center justify-center">
-        <Link href={pdfLink} target="_blank" className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4 sm:mr-2">Visit Project Analysis</Link>
-        {link && <Link href={link} target="_blank" className="rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base mt-4 sm:mt-0 sm:ml-4 sm:mr-2">Visit Visualization Dashboard</Link>}
+        <Link href={pdfLink} target="_blank" className="rounded-lg bg-dark text-light p-1 px-3 text-lg font-semibold dark:bg-light dark:text-dark sm:px-2 sm:text-base mt-2 sm:mt-0 sm:ml-2 sm:mr-1">Visit Project Analysis</Link>
+        {link && <Link href={link} target="_blank" className="rounded-lg bg-dark text-light p-1 px-3 text-lg font-semibold dark:bg-light dark:text-dark sm:px-2 sm:text-base mt-2 sm:mt-0 sm:ml-2 sm:mr-1">Visit Visualization Dashboard</Link>}
         {githubLink && (
-          <Link href={githubLink} target="_blank" className="ml-4 flex items-center mt-4 sm:mt-0 sm:ml-auto" title="Click for Git Hub Repository">
+          <Link href={githubLink} target="_blank" className="ml-2 flex items-center mt-2 sm:mt-0 sm:ml-auto" title="Click for Git Hub Repository">
             <Image src={githubIcon} alt="Github" width={44} height={44} />
           </Link>
         )}
