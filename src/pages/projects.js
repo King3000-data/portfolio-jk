@@ -15,7 +15,7 @@ import githubIcon from "../../public/images/svgs/github.svg";
 const FramerImage = motion(Image);
 
 const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink }) => (
-  <article className="w-3/4 lg:w-full flex flex-col items-center justify-between relative rounded-br-2xl rounded-3xl border border-solid border-dark bg-light shadow-2xl p-12 dark:bg-dark dark:border-light lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4">
+  <article className="w-full lg:w-full flex flex-col items-center justify-between relative rounded-br-2xl rounded-3xl border border-solid border-dark bg-light shadow-2xl p-4 lg:p-8 dark:bg-dark dark:border-light lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4">
     <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2.5rem] bg-dark dark:bg-light rounded-br-3xl xs:-right-2 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]" />
     <div className="flex-grow flex-shrink flex flex-col items-start justify-between pl-6 lg:w-full lg:pl-0 lg:pt-6">
       <span className="text-primary font-medium text-xl dark:text-primaryDark xs:text-base">{type}</span>
@@ -72,8 +72,10 @@ const projects = () => {
           <div className="w-full flex flex-col items-center justify-center lg:w-full lg:text-center mx-auto">
             <p className="my-4 text-base font-medium text-center md:text-sm sm:text-xs">
               Visit or download Project Analysis, Visualization Dashboard, and the Git Hub Repository.
-              ***More project and website updates coming soon.***
             </p>
+              <p className="my-4 text-base font-medium text-center md:text-sm sm:text-xs">
+                ***More project and website updates coming soon.***
+              </p>
             <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 md:gap-x-8 xs:gap-x-4">
               <div className="col-span-12 md:col-span-12 self-center justify-self-center">
                 <FeaturedProject
