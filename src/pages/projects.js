@@ -30,6 +30,11 @@ const FramerImage = ({ src, alt, link, whileHover, transition, priority, sizes }
 const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink }) => (
   <article className="w-full lg:w-full flex flex-col items-center justify-between relative rounded-br-2xl rounded-3xl border border-solid border-dark bg-light shadow-2xl p-4 lg:p-8 dark:bg-dark dark:border-light lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4">
     <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2.5rem] bg-dark dark:bg-light rounded-br-3xl xs:-right-2 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]" />
+    {githubLink && (
+      <Link href={githubLink} target="_blank" className="absolute top-2 right-2 flex items-center bg-lime-500 rounded-full p-2" title="Click for Git Hub Repository">
+        <Image src={githubIcon} alt="Github" width={40} height={40} />
+      </Link>
+    )}
     <div className="flex-grow flex-shrink flex flex-col items-start justify-between pl-6 lg:w-full lg:pl-0 lg:pt-6">
       <span className="text-primary font-medium text-xl dark:text-primaryDark xs:text-base">{type}</span>
       {link ? (
@@ -47,11 +52,6 @@ const FeaturedProject = ({ type, title, summary, img, link, pdfLink, githubLink 
       <div className="w-full mt-2 flex items-center justify-center">
         <Link href={pdfLink} target="_blank" className="rounded-lg bg-dark text-light p-1 px-3 text-lg font-semibold dark:bg-light dark:text-dark sm:px-2 sm:text-base mt-2 sm:mt-0 sm:ml-2 sm:mr-1">Visit Project Analysis</Link>
         {link && <Link href={link} target="_blank" className="rounded-lg bg-dark text-light p-1 px-3 text-lg font-semibold dark:bg-light dark:text-dark sm:px-2 sm:text-base mt-2 sm:mt-0 sm:ml-2 sm:mr-1">Visit Visualization Dashboard</Link>}
-        {githubLink && (
-          <Link href={githubLink} target="_blank" className="ml-2 flex items-center mt-2 sm:mt-0 sm:ml-auto" title="Click for Git Hub Repository">
-            <Image src={githubIcon} alt="Github" width={44} height={44} />
-          </Link>
-        )}
       </div>
     </div>
     <div className="w-full flex items-center justify-center overflow-hidden rounded-lg lg:w-full cursor-pointer">
