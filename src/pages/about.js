@@ -78,10 +78,14 @@ const SidebarMenu = () => {
       </button>
       <button
         className="hover:text-primary focus:outline-none"
+        onClick={() => scrollToRef('skills')}
+      >
+        Skills
+      </button>
+      <button
+        className="hover:text-primary focus:outline-none"
         onClick={scrollToTop}
       >
-        <button onClick={() => scrollToRef('skills')}>Skills</button>{' '}
-        {/* This is the new button for Skills */}
         Top
       </button>
     </div>
