@@ -35,7 +35,7 @@ const AnimatedNumbers = ({ value }) => {
 };
 
 const SidebarMenu = () => {
-  const OFFSET = 140;
+  const OFFSET = 190;
 
   const scrollToRef = (id) => {
     const element = document.getElementById(id);
@@ -72,6 +72,12 @@ const SidebarMenu = () => {
         </button>
         <button
           className="hover:text-primary focus:outline-none"
+          onClick={() => scrollToRef('skills')}
+        >
+          Skills
+        </button>
+        <button
+          className="hover:text-primary focus:outline-none"
           onClick={() => scrollToRef('experience')}
         >
           Experience
@@ -81,12 +87,6 @@ const SidebarMenu = () => {
           onClick={() => scrollToRef('education')}
         >
           Education
-        </button>
-        <button
-          className="hover:text-primary focus:outline-none"
-          onClick={() => scrollToRef('skills')}
-        >
-          Skills
         </button>
       </div>
     </div>
