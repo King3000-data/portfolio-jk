@@ -56,38 +56,39 @@ const SidebarMenu = () => {
   };
 
   return (
-    <div className="fixed top-20 left-4 p-4 flex space-x-6 z-50 bg-white dark:bg-black shadow-md rounded-md">
-      {/* Use flex for horizontal layout and space-x-6 for spacing between items. */}
+    <div className="fixed top-20 left-4 p-4 flex flex-col items-center space-y-4 z-50 bg-white dark:bg-black shadow-md rounded-md">
       <button
-        className="hover:text-primary focus:outline-none"
-        onClick={() => scrollToRef('biography')}
-      >
-        Biography
-      </button>
-      <button
-        className="hover:text-primary focus:outline-none"
-        onClick={() => scrollToRef('experience')}
-      >
-        Experience
-      </button>
-      <button
-        className="hover:text-primary focus:outline-none"
-        onClick={() => scrollToRef('education')}
-      >
-        Education
-      </button>
-      <button
-        className="hover:text-primary focus:outline-none"
-        onClick={() => scrollToRef('skills')}
-      >
-        Skills
-      </button>
-      <button
-        className="hover:text-primary focus:outline-none"
+        className="mb-2 hover:text-primary focus:outline-none"
         onClick={scrollToTop}
       >
         Top
       </button>
+      <div className="flex space-x-6">
+        <button
+          className="hover:text-primary focus:outline-none"
+          onClick={() => scrollToRef('biography')}
+        >
+          Biography
+        </button>
+        <button
+          className="hover:text-primary focus:outline-none"
+          onClick={() => scrollToRef('experience')}
+        >
+          Experience
+        </button>
+        <button
+          className="hover:text-primary focus:outline-none"
+          onClick={() => scrollToRef('education')}
+        >
+          Education
+        </button>
+        <button
+          className="hover:text-primary focus:outline-none"
+          onClick={() => scrollToRef('skills')}
+        >
+          Skills
+        </button>
+      </div>
     </div>
   );
 };
