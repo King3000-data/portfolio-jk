@@ -181,17 +181,16 @@ export const projects = [
     note: 'Internal university system, so no public link.',
   },
   {
-    name: 'Multi-Store E-Commerce Platform',
+    name: 'Vantrel: Multi-Store Commerce',
     kind: 'Full-stack application',
     summary:
-      'An admin dashboard and CMS that runs several storefronts, with sales and revenue charts, Stripe checkout and Clerk authentication.',
-    image: '/images/project-ecommerce-store.webp',
-    imageUrl: 'ecommerce-store-jk.vercel.app',
-    finding: 'One admin runs many storefronts, each with auto-generated API routes, billboards, filters and Stripe webhooks.',
-    stack: ['Next.js', 'React', 'Prisma', 'MySQL', 'Stripe'],
+      'Vantrel is a storefront plus an admin dashboard and CMS that runs several stores, with sales and revenue charts, Stripe checkout and Clerk sign-in.',
+    visual: 'store',
+    finding: 'One admin runs many storefronts, each with auto-generated API routes, billboards, filters and Stripe webhooks. The admin has a read-only demo, no login needed.',
+    stack: ['Next.js', 'React', 'Prisma', 'PostgreSQL', 'Stripe'],
     links: [
       { label: 'Live store', href: 'https://ecommerce-store-jk.vercel.app' },
-      { label: 'Live admin', href: 'https://ecommerce-admin-project.vercel.app' },
+      { label: 'Admin demo', href: 'https://ecommerce-admin-project.vercel.app/ff8d9174-4e15-4d9b-8086-a43bff3ebabc' },
       { label: 'Code', href: 'https://github.com/King3000-data/ecommerce-admin' },
     ],
   },
