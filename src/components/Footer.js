@@ -1,19 +1,17 @@
-import Link from "next/link";
-import React from "react";
-import Layout from "./Layout";
+import { site } from '@/data/content';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer
-      className="w-full border-t-2 border-solid border-dark
-    font-medium text-lg dark:text-light dark:border-light sm:text-base
-    "
-    >
-      <Layout className="py-8 flex items-center justify-between lg:flex-col lg:py-6">
-        <span>{new Date().getFullYear()} &copy; All Rights Reserved.</span>
-      </Layout>
+    <footer className="border-t border-line py-8" style={{ paddingBottom: 'max(2rem, env(safe-area-inset-bottom))' }}>
+      <div className="container-page flex flex-col items-center justify-between gap-3 text-sm text-muted sm:flex-row">
+        <p>
+          © {new Date().getFullYear()} {site.name}
+        </p>
+        <p className="font-mono text-xs">Built with Next.js, Tailwind CSS & Motion</p>
+        <a href="#top" className="transition hover:text-accent">
+          Back to top ↑
+        </a>
+      </div>
     </footer>
   );
-};
-
-export default Footer;
+}
