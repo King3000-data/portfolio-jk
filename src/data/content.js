@@ -190,6 +190,8 @@ export const projects = [
     finding: 'One admin runs many storefronts, each with auto-generated API routes, billboards, filters and Stripe webhooks.',
     stack: ['Next.js', 'React', 'Prisma', 'MySQL', 'Stripe'],
     links: [
+      { label: 'Live store', href: 'https://ecommerce-store-jk.vercel.app' },
+      { label: 'Live admin', href: 'https://ecommerce-admin-project.vercel.app' },
       { label: 'Code', href: 'https://github.com/King3000-data/ecommerce-admin' },
     ],
   },
