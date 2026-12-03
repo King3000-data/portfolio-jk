@@ -169,7 +169,7 @@ export const projects = [
         label: 'Live dashboard',
         href: 'https://public.tableau.com/views/ExploringVariationsinCOVID-19MortalityAnAnalysisofUnderlyingConditionsandAgeGroups/ExploringVariationsinCOVID-19MortalityAnAnalysisofUnderlyingConditionsandAgeGroups',
       },
-      { label: 'Read the analysis', href: '/docs/covid-19-mortality-analysis.pdf' },
+      { label: 'Read the analysis', href: 'https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project#readme' },
       { label: 'Code', href: 'https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project' },
     ],
   },
