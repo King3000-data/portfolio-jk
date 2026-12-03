@@ -1,3 +1,0 @@
-Prompt to generate developer image using midjourney:
-
-- A male data scientist, digital art, profile picture, white background

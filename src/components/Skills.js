@@ -1,70 +1,51 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { skills } from '@/data/content';
+import Reveal from './Reveal';
+import Section from './Section';
 
-const Skill = ({ name, x, y }) => {
+const marquee = ['Python', 'SQL', 'Power BI', 'Tableau', 'pandas', 'DuckDB', 'React', 'Next.js', 'Slate CRM', 'NumPy', 'R', 'SSIS', 'Playwright', 'Excel', 'JavaScript', 'SAS'];
+
+export default function Skills() {
   return (
-    <motion.div
-      className="flex items-center justify-center rounded-full font-semibold bg-dark text-light
-              py-3 px-6 shadow-dark cursor-pointer absolute dark:text-dark dark:bg-light
-              lg:py-2 lg:px-4 md:text-sm md:py-1.5 md:px-3 xs:bg-transparent xs:dark:bg-transparent
-              xs:text-dark xs:dark:text-light xs:font-bold
-              "
-      whileHover={{ scale: 1.05 }}
-      initial={{ x: 0, y: 0 }}
-      whileInView={{ x: x, y: y, transition: { duration: 1.5 } }}
-      viewport={{ once: true }}
+    <Section
+      id="skills"
+      index="04"
+      eyebrow="Skills"
+      title="The toolkit"
+      intro="Languages, platforms and practices I use on real work, not just in coursework."
     >
-      {name}
-    </motion.div>
-  );
-};
-
-const Skills = () => {
-  return (
-    <>
-      <h2
-        id="skills"
-        className="font-bold text-8xl mt-64 w-full text-center md:text-6xl md:mt-32"
-      >
-        Skills
-      </h2>
       <div
-        className="w-full h-screen relative flex items-center justify-center rounded-full bg-circularLight dark:bg-circularDark
-      lg:h-[80vh] sm:h-[60vh] xs:h-[50vh]
-      lg:bg-circularLightLg lg:dark:bg-circularDarkLg
-      md:bg-circularLightMd md:dark:bg-circularDarkMd
-      sm:bg-circularLightSm sm:dark:bg-circularDarkSm
-      "
+        className="relative -mx-5 mb-12 overflow-hidden py-2 sm:-mx-8 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
+        aria-hidden
       >
-        <motion.div
-          className="flex items-center justify-center rounded-full font-semibold bg-dark text-light
-              p-8 shadow-dark cursor-pointer dark:text-dark dark:bg-light lg:p-6 md:p-4 xs:text-xs xs:p-2
-              "
-          whileHover={{ scale: 1.05 }}
-        >
-          Data Analytics
-        </motion.div>
-
-        <Skill name="Statistical Analysis" x="-20vw" y="2vw" />
-
-        <Skill name="SAP 4/HANA" x="-5vw" y="-10vw" />
-        <Skill name="Programming Languages" x="20vw" y="6vw" />
-        <Skill name="Tableau" x="0vw" y="12vw" />
-        <Skill name="NextJS" x="-20vw" y="-12vw" />
-        <Skill name="Microsoft Excel" x="15vw" y="-12vw" />
-        <Skill name="Data Cleaning and Preprocessing" x="-27vw" y="-5vw" />
-        <Skill name="Database Management" x="32vw" y="-5vw" />
-        <Skill name="Power BI" x="0vw" y="-20vw" />
-        <Skill name="SAS Visual Analytics" x="-25vw" y="18vw" />
-        <Skill name="Tailwind CSS" x="28vw" y="12vw" />
-        <Skill name="Machine Learning" x="10vw" y="18vw" />
-        <Skill name="Data Warehousing" x="28vw" y="-18vw" />
-        <Skill name="Predictive Modeling" x="-28vw" y="-18vw" />
-        <Skill name="Data Mining" x="-33vw" y="10vw" />
-        <Skill name="Project Management" x="0vw" y="25vw" />
+        <div className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
+          {[...marquee, ...marquee].map((t, i) => (
+            <span key={i} className="rounded-full border border-line bg-elev px-5 py-2.5 font-display text-lg font-semibold whitespace-nowrap sm:text-xl">
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
-    </>
-  );
-};
 
-export default Skills;
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.map((g, i) => (
+          <Reveal key={g.group} delay={(i % 3) * 0.08} className="card spotlight p-6">
+            <h3 className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+              <span className="size-1.5 rounded-full bg-accent" />
+              {g.group}
+            </h3>
+            <ul className="flex flex-wrap gap-2">
+              {g.items.map((s) => (
+                <li
+                  key={s}
+                  className="cursor-default rounded-lg border border-line px-3 py-1.5 text-sm transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                >
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
