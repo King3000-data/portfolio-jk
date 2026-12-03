@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { nav, site } from '@/data/content';
 import { Close, Download, Menu } from './Icons';
 import ThemeToggle from './ThemeToggle';
@@ -25,9 +25,12 @@ function useActiveSection(ids) {
 }
 
 const ids = nav.map((n) => n.id);
+const noop = () => () => {};
+const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 export default function Nav() {
   const active = useActiveSection(ids);
+  const mac = useSyncExternalStore(noop, isMac, () => false);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -63,7 +66,7 @@ export default function Nav() {
       />
       <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
         <a href="#top" className="group flex items-center gap-2.5 font-display text-lg font-bold" onClick={() => setOpen(false)}>
-          <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 font-mono text-sm text-slate-950 transition-transform group-hover:rotate-6">
+          <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 font-mono text-sm text-on-accent transition-transform group-hover:rotate-6">
             JK
           </span>
           <span className="hidden sm:inline">Jared King</span>
@@ -93,6 +96,15 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-command-menu'))}
+            className="hidden items-center gap-2 rounded-full border border-line px-3 py-2 text-xs text-muted transition hover:border-accent hover:text-[var(--fg)] xl:inline-flex"
+            aria-label="Open command menu"
+          >
+            Quick jump
+            <kbd className="rounded border border-line px-1.5 font-mono text-[10px]">{mac ? '⌘K' : 'Ctrl K'}</kbd>
+          </button>
           <ThemeToggle />
           <a
             href={site.resume}

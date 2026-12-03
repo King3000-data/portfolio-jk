@@ -39,7 +39,7 @@ export default function Contact() {
             <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a
                 href={`mailto:${site.email}`}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-2 px-7 py-4 font-semibold text-slate-950 shadow-[0_10px_40px_-10px_var(--color-accent)] transition hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-2 px-7 py-4 font-semibold text-on-accent shadow-[0_10px_40px_-10px_var(--color-accent)] transition hover:-translate-y-0.5"
               >
                 <Mail className="size-5" /> Email me
               </a>

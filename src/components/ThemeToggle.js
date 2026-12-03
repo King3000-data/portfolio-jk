@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useSyncExternalStore } from 'react';
+import { toggleTheme } from '@/lib/theme';
 import { Moon, Sun } from './Icons';
 
 // The <html> "dark" class is the source of truth; watch it for changes.
@@ -15,12 +16,9 @@ const getSnapshot = () => document.documentElement.classList.contains('dark');
 export default function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, getSnapshot, () => true);
 
-  const toggle = () => {
-    const next = !dark;
-    document.documentElement.classList.toggle('dark', next);
-    try {
-      localStorage.setItem('theme', next ? 'dark' : 'light');
-    } catch {}
+  const toggle = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   };
 
   return (

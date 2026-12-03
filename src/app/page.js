@@ -1,4 +1,6 @@
 import About from '@/components/About';
+import Aurora from '@/components/Aurora';
+import CommandMenu from '@/components/CommandMenu';
 import Contact from '@/components/Contact';
 import Education from '@/components/Education';
 import Experience from '@/components/Experience';
@@ -13,8 +15,10 @@ import Stats from '@/components/Stats';
 export default function Home() {
   return (
     <>
+      <Aurora />
       <Nav />
       <Spotlight />
+      <CommandMenu />
       <main id="main">
         <Hero />
         <Stats />

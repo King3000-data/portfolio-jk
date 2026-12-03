@@ -23,7 +23,7 @@ export default function NetworkCanvas({ className = '' }) {
       const dark = document.documentElement.classList.contains('dark');
       return dark
         ? { node: 'rgba(110, 220, 235, 0.85)', link: '110, 220, 235', alt: 'rgba(190, 140, 255, 0.9)' }
-        : { node: 'rgba(8, 145, 178, 0.75)', link: '8, 145, 178', alt: 'rgba(124, 58, 237, 0.8)' };
+        : { node: 'rgba(14, 116, 144, 0.55)', link: '14, 116, 144', alt: 'rgba(109, 40, 217, 0.6)' };
     };
 
     const resize = () => {

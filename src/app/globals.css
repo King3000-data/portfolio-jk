@@ -7,13 +7,10 @@
   --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, monospace;
 
-  --color-accent: oklch(0.74 0.15 195);
-  --color-accent-2: oklch(0.72 0.19 300);
-  --color-accent-3: oklch(0.82 0.16 80);
-
   --animate-marquee: marquee 40s linear infinite;
   --animate-blink: blink 1s steps(1) infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-aurora: aurora 22s ease-in-out infinite alternate;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -26,25 +23,67 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
   }
+  @keyframes aurora {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+    100% { transform: translate3d(-3%, 4%, 0) scale(0.96); }
+  }
 }
 
+/* Accent colors change per theme, so they are wired to CSS variables. */
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+}
+
+/* ---------- Light: crisp paper, deep ink, saturated but readable accents ---------- */
 :root {
-  --bg: oklch(0.985 0.004 250);
+  --bg: oklch(0.975 0.006 255);
   --bg-elev: oklch(1 0 0);
-  --fg: oklch(0.2 0.02 260);
-  --muted: oklch(0.47 0.02 260);
-  --line: oklch(0.2 0.02 260 / 0.1);
-  --glow: oklch(0.74 0.15 195 / 0.18);
+  --surface-2: oklch(0.955 0.01 255);
+  --fg: oklch(0.21 0.035 265);
+  --muted: oklch(0.45 0.03 262);
+  --line: oklch(0.25 0.04 265 / 0.11);
+  --line-strong: oklch(0.25 0.04 265 / 0.2);
+  --accent: oklch(0.56 0.12 210);
+  --accent-2: oklch(0.52 0.2 290);
+  --accent-3: oklch(0.66 0.17 50);
+  --on-accent: oklch(0.99 0 0);
+  --glow: oklch(0.56 0.12 210 / 0.12);
+  --card-bg: oklch(1 0 0 / 0.86);
+  --card-shadow: 0 1px 2px oklch(0.3 0.05 265 / 0.06), 0 12px 32px -12px oklch(0.3 0.06 265 / 0.16);
+  --card-shadow-hover: 0 2px 4px oklch(0.3 0.05 265 / 0.06), 0 24px 48px -16px oklch(0.4 0.12 260 / 0.28);
+  --card-highlight: inset 0 1px 0 oklch(1 0 0);
+  --aurora-1: oklch(0.85 0.1 210 / 0.55);
+  --aurora-2: oklch(0.84 0.1 295 / 0.45);
+  --aurora-3: oklch(0.9 0.09 70 / 0.5);
+  --grain-opacity: 0.035;
   color-scheme: light;
 }
 
+/* ---------- Dark: deep ink-navy, luminous accents, glassy raised surfaces ---------- */
 .dark {
-  --bg: oklch(0.155 0.02 265);
-  --bg-elev: oklch(0.2 0.022 265);
-  --fg: oklch(0.96 0.005 250);
-  --muted: oklch(0.72 0.02 260);
-  --line: oklch(1 0 0 / 0.09);
-  --glow: oklch(0.74 0.15 195 / 0.22);
+  --bg: oklch(0.145 0.025 268);
+  --bg-elev: oklch(0.195 0.03 268);
+  --surface-2: oklch(0.17 0.028 268);
+  --fg: oklch(0.965 0.006 250);
+  --muted: oklch(0.74 0.025 258);
+  --line: oklch(0.85 0.04 260 / 0.1);
+  --line-strong: oklch(0.85 0.04 260 / 0.2);
+  --accent: oklch(0.82 0.13 195);
+  --accent-2: oklch(0.76 0.16 295);
+  --accent-3: oklch(0.86 0.14 80);
+  --on-accent: oklch(0.16 0.03 268);
+  --glow: oklch(0.82 0.13 195 / 0.16);
+  --card-bg: linear-gradient(180deg, oklch(0.215 0.032 268 / 0.78), oklch(0.18 0.028 268 / 0.78));
+  --card-shadow: 0 1px 0 oklch(1 0 0 / 0.03), 0 20px 40px -20px oklch(0 0 0 / 0.7);
+  --card-shadow-hover: 0 1px 0 oklch(1 0 0 / 0.05), 0 30px 60px -20px oklch(0 0 0 / 0.8), 0 0 0 1px oklch(0.82 0.13 195 / 0.18);
+  --card-highlight: inset 0 1px 0 oklch(1 0 0 / 0.07);
+  --aurora-1: oklch(0.5 0.13 210 / 0.32);
+  --aurora-2: oklch(0.45 0.17 295 / 0.3);
+  --aurora-3: oklch(0.55 0.13 60 / 0.14);
+  --grain-opacity: 0.06;
   color-scheme: dark;
 }
 
@@ -60,11 +99,30 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Film grain over everything for depth; cheap SVG noise. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* No cross-fade during the circular theme reveal. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: oklch(0.15 0.02 265);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 @utility text-muted {
@@ -83,10 +141,25 @@ body {
   color: transparent;
 }
 @utility card {
-  background: color-mix(in oklch, var(--bg-elev) 80%, transparent);
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 1.25rem;
-  backdrop-filter: blur(12px);
+  box-shadow: var(--card-highlight), var(--card-shadow);
+  backdrop-filter: blur(14px);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+  &:hover {
+    box-shadow: var(--card-highlight), var(--card-shadow-hover);
+    border-color: var(--line-strong);
+  }
+}
+@utility surface-2 {
+  background: var(--surface-2);
+}
+@utility text-on-accent {
+  color: var(--on-accent);
+}
+@utility border-line-strong {
+  border-color: var(--line-strong);
 }
 @utility container-page {
   width: 100%;
@@ -126,10 +199,11 @@ body {
   mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 6px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

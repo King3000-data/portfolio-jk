@@ -1,0 +1,221 @@
+'use client';
+
+import Image from 'next/image';
+import { motion, useInView } from 'motion/react';
+import { useRef } from 'react';
+
+// Small animated charts drawn from the real numbers in each project's write-up.
+const ease = [0.22, 1, 0.36, 1];
+
+function useOnce() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+  return [ref, inView];
+}
+
+function Frame({ title, children, foot }) {
+  return (
+    <div className="flex h-full flex-col justify-center gap-3 p-5 sm:p-6" aria-hidden>
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{title}</p>
+      {children}
+      {foot && <p className="font-mono text-[10px] text-muted">{foot}</p>}
+    </div>
+  );
+}
+
+function HBars({ rows, max, format, colors }) {
+  const [ref, inView] = useOnce();
+  return (
+    <ul ref={ref} className="space-y-2.5">
+      {rows.map((r, i) => (
+        <li key={r.label} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-2 text-[11px]">
+          <span className="truncate font-medium">{r.label}</span>
+          <span className="h-2.5 overflow-hidden rounded-full bg-[var(--line)]">
+            <motion.span
+              className={`block h-full origin-left rounded-full ${colors?.[i] ?? 'bg-gradient-to-r from-accent to-accent-2'}`}
+              style={{ width: `${(r.value / max) * 100}%` }}
+              initial={{ scaleX: 0 }}
+              animate={inView ? { scaleX: 1 } : {}}
+              transition={{ duration: 1, delay: 0.1 + i * 0.12, ease }}
+            />
+          </span>
+          <span className="font-mono text-muted">{format(r.value)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function RfmVisual() {
+  // Average monetary value and purchase count per K-Means cluster (report p.9).
+  const rows = [
+    { label: 'Cluster 1', value: 937.1, freq: 74.2 },
+    { label: 'Cluster 0', value: 814.63, freq: 80.1 },
+    { label: 'Cluster 2', value: 741.55, freq: 79.0 },
+  ];
+  return (
+    <Frame title="Avg monetary value per customer, by K-Means segment" foot="4,181 customers · 325,289 transactions">
+      <HBars rows={rows} max={1000} format={(v) => Math.round(v).toLocaleString("en-US")} />
+    </Frame>
+  );
+}
+
+export function CovidVisual() {
+  const [ref, inView] = useOnce();
+  const share = 83.36;
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  return (
+    <Frame title="COVID-19 deaths with a respiratory condition" foot="583,740 CDC records · 2020–2023">
+      <div ref={ref} className="flex items-center gap-5">
+        <svg viewBox="0 0 90 90" className="size-24 shrink-0 -rotate-90 sm:size-28">
+          <circle cx="45" cy="45" r={r} fill="none" stroke="var(--line)" strokeWidth="12" />
+          <motion.circle
+            cx="45"
+            cy="45"
+            r={r}
+            fill="none"
+            stroke="var(--color-accent)"
+            strokeWidth="12"
+            strokeLinecap="round"
+            strokeDasharray={c}
+            initial={{ strokeDashoffset: c }}
+            animate={inView ? { strokeDashoffset: c * (1 - share / 100) } : {}}
+            transition={{ duration: 1.4, ease }}
+          />
+        </svg>
+        <ul className="space-y-2 text-[11px]">
+          <li className="flex items-center gap-2">
+            <span className="size-2.5 rounded-full bg-accent" />
+            <span>
+              <b className="font-display text-base">83%</b> flu &amp; pneumonia
+            </span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="size-2.5 rounded-full bg-[var(--line)] ring-1 ring-[var(--muted)]/40" />
+            <span>
+              <b className="font-display text-base">17%</b> chronic lower respiratory
+            </span>
+          </li>
+          <li className="pt-1 font-mono text-muted">Age effect: ANOVA p &lt; 0.001</li>
+        </ul>
+      </div>
+    </Frame>
+  );
+}
+
+export function DeathsVisual() {
+  // Total deaths 1999–2016 in the four most populous states (report p.1).
+  const rows = [
+    { label: 'California', value: 7694563 },
+    { label: 'Florida', value: 5512136 },
+    { label: 'Texas', value: 5192340 },
+    { label: 'New York', value: 4889235 },
+  ];
+  return (
+    <Frame title="Total deaths, 1999–2016, largest states" foot="Leading causes: heart disease 11.6M, cancer 10.2M">
+      <HBars
+        rows={rows}
+        max={8000000}
+        format={(v) => `${(v / 1e6).toFixed(1)}M`}
+        colors={['bg-gradient-to-r from-rose-400 to-accent-2', 'bg-gradient-to-r from-accent-3 to-rose-400', 'bg-gradient-to-r from-accent to-accent-3', 'bg-gradient-to-r from-accent to-accent-2']}
+      />
+    </Frame>
+  );
+}
+
+export function CrmVisual() {
+  const rows = ['Student search', 'Check-in queue', 'Appointments', 'Advising notes'];
+  return (
+    <Frame title="Slate Student Success · portals">
+      <div className="space-y-2">
+        {rows.map((r, i) => (
+          <motion.div
+            key={r}
+            className="flex items-center gap-3 rounded-lg border border-line surface-2 px-3 py-1.5"
+            initial={{ x: -20, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.12 }}
+          >
+            <span className="size-5 rounded-full bg-gradient-to-br from-accent to-accent-2" />
+            <span className="text-[11px] font-medium">{r}</span>
+            <motion.span
+              className="ml-auto rounded-full bg-emerald-400/15 px-2 py-0.5 font-mono text-[9px] text-emerald-500 dark:text-emerald-300"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 + i * 0.12 }}
+            >
+              live
+            </motion.span>
+          </motion.div>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+export function WebVisual() {
+  return (
+    <Frame title="Next.js · Tailwind · Motion">
+      <BrowserChrome>
+        <div className="space-y-2 p-4">
+          <motion.div
+            className="h-3 rounded bg-gradient-to-r from-accent to-accent-2"
+            animate={{ width: ['40%', '70%', '40%'] }}
+            transition={{ duration: 4, repeat: Infinity }}
+          />
+          <div className="h-2 w-full rounded bg-[var(--line)]" />
+          <div className="h-2 w-5/6 rounded bg-[var(--line)]" />
+          <div className="grid grid-cols-3 gap-2 pt-1">
+            {[0, 1, 2].map((i) => (
+              <motion.div
+                key={i}
+                className="h-8 rounded-md bg-[var(--line)]"
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 2, delay: i * 0.25, repeat: Infinity }}
+              />
+            ))}
+          </div>
+        </div>
+      </BrowserChrome>
+    </Frame>
+  );
+}
+
+function BrowserChrome({ children, url }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-line surface-2 shadow-xl">
+      <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+        <span className="size-2 rounded-full bg-rose-400" />
+        <span className="size-2 rounded-full bg-amber-400" />
+        <span className="size-2 rounded-full bg-emerald-400" />
+        {url && <span className="ml-2 truncate font-mono text-[9px] text-muted">{url}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export function ScreenshotVisual({ src, alt, url }) {
+  return (
+    <div className="flex h-full items-center justify-center p-5 sm:p-6">
+      <div className="w-full transition-transform duration-700 group-hover:-translate-y-1 group-hover:scale-[1.02]">
+        <BrowserChrome url={url}>
+          <div className="relative aspect-[16/9]">
+            <Image src={src} alt={alt} fill sizes="(max-width: 768px) 90vw, 30vw" className="object-cover object-top" />
+          </div>
+        </BrowserChrome>
+      </div>
+    </div>
+  );
+}
+
+export const visuals = {
+  rfm: RfmVisual,
+  covid: CovidVisual,
+  deaths: DeathsVisual,
+  crm: CrmVisual,
+  web: WebVisual,
+};

@@ -49,7 +49,7 @@ function Portrait() {
     >
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }} className="relative">
         <div className="absolute -inset-4 rounded-[2.25rem] bg-gradient-to-br from-accent/50 via-accent-2/40 to-accent-3/40 opacity-70 blur-2xl" />
-        <div className="relative overflow-hidden rounded-[2rem] border border-line bg-elev p-2 shadow-2xl">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 p-2 shadow-2xl">
           <Image
             src="/images/jared-king.webp"
             alt="Portrait of Jared King"
@@ -59,7 +59,7 @@ function Portrait() {
             sizes="(max-width: 640px) 304px, 384px"
             className="h-auto w-full rounded-[1.6rem] object-cover"
           />
-          <div className="pointer-events-none absolute inset-2 rounded-[1.6rem] ring-1 ring-inset ring-white/10" />
+          <div className="pointer-events-none absolute inset-2 rounded-[1.6rem] bg-[radial-gradient(120%_80%_at_50%_0%,transparent_55%,rgba(2,6,23,0.55))] ring-1 ring-inset ring-white/10" />
         </div>
         {chips.map((c) => (
           <motion.div
@@ -87,10 +87,10 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10">
         <NetworkCanvas />
       </div>
-      <div className="absolute -top-40 left-1/2 -z-10 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
+      
 
       <div className="container-page grid items-center gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
-        <div className="text-center lg:text-left">
+        <div className="min-w-0 text-center lg:text-left">
           <motion.p
             {...item(0.05)}
             className="mx-auto mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-elev/60 px-3.5 py-1.5 text-xs font-medium backdrop-blur sm:text-sm lg:mx-0"
@@ -132,7 +132,7 @@ export default function Hero() {
           >
             <a
               href="#projects"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-2 px-6 py-3.5 font-semibold text-slate-950 shadow-[0_10px_40px_-10px_var(--color-accent)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_50px_-10px_var(--color-accent)]"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-2 px-6 py-3.5 font-semibold text-on-accent shadow-[0_10px_40px_-10px_var(--color-accent)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_50px_-10px_var(--color-accent)]"
             >
               See my work
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

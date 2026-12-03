@@ -26,7 +26,7 @@ export const nav = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export const heroWords = ['clean data', 'working software', 'predictive models', 'CRM portals', 'web apps'];
+export const heroWords = ['data pipelines', 'working software', 'predictive models', 'CRM portals', 'web apps'];
 
 export const focusAreas = [
   {
@@ -119,6 +119,8 @@ export const featuredProject = {
   summary:
     'Built for real university retention reporting: clean, join, visualize and model Excel and CSV data in one place, with results verified against the original scripts.',
   stack: ['Python', 'pandas', 'NumPy', 'DuckDB', 'JavaScript'],
+  // Add { label: 'Code', href: 'https://github.com/...' } once the public demo repo exists.
+  links: [],
   pipeline: [
     { label: 'Ingest', detail: 'Excel & CSV' },
     { label: 'Clean', detail: 'Types, IDs, dates' },
@@ -146,7 +148,8 @@ export const projects = [
     kind: 'Business analysis',
     summary:
       'Segments customers by Recency, Frequency and Monetary value to find who to retain, re-engage or reward. Analysis and every visualization done in Python.',
-    image: '/images/project-rfm.webp',
+    visual: 'rfm',
+    finding: 'Three customer segments from Elbow, Silhouette and DBSCAN checks, each with its own retention play.',
     stack: ['Python', 'pandas', 'Segmentation'],
     links: [
       { label: 'Read the analysis', href: '/docs/rfm-customer-segmentation.pdf' },
@@ -158,7 +161,8 @@ export const projects = [
     kind: 'Data analysis',
     summary:
       'How COVID-19 mortality varied by underlying condition and age group, cleaned in Excel and Python and visualized in Tableau.',
-    image: '/images/project-covid.webp',
+    visual: 'covid',
+    finding: 'Age drives mortality (ANOVA F = 27.7, p < 0.001). Flu and pneumonia appear in 83% of respiratory-linked deaths, and deaths peaked in 2021.',
     stack: ['Excel', 'Python', 'Tableau'],
     links: [
       {
@@ -174,7 +178,8 @@ export const projects = [
     kind: 'Data visualization',
     summary:
       'Seventeen years of U.S. mortality data explored by cause, state and trend in an interactive Tableau dashboard.',
-    image: '/images/project-us-deaths.webp',
+    visual: 'deaths',
+    finding: 'Heart disease (11.6M) and cancer (10.2M) dwarf every other cause, and totals rose in all four of the largest states.',
     stack: ['Tableau', 'Excel'],
     links: [
       { label: 'Live dashboard', href: 'https://public.tableau.com/shared/6GBSDRTMG' },
@@ -186,8 +191,8 @@ export const projects = [
     kind: 'Systems implementation',
     summary:
       'Led the technical build of a university CRM rollout: student search, check-in, appointment queues and advising notes, plus scheduling with calendar routing and duplicate-appointment controls.',
-    image: null,
     visual: 'crm',
+    finding: 'Turned advisor requirements into portals used for daily advising, with duplicate-appointment controls built in.',
     stack: ['Slate CRM', 'Liquid', 'SQL', 'JavaScript'],
     links: [],
     note: 'Internal university system, so no public link.',
@@ -198,6 +203,8 @@ export const projects = [
     summary:
       'An admin dashboard and CMS that runs several storefronts, with sales and revenue charts, Stripe checkout and Clerk authentication.',
     image: '/images/project-ecommerce-store.webp',
+    imageUrl: 'ecommerce-store-jk.vercel.app',
+    finding: 'One admin runs many storefronts, each with auto-generated API routes, billboards, filters and Stripe webhooks.',
     stack: ['Next.js', 'React', 'Prisma', 'MySQL', 'Stripe'],
     links: [
       { label: 'Live admin', href: 'https://ecommerce-admin-project.vercel.app/' },
@@ -210,8 +217,8 @@ export const projects = [
     kind: 'Front-end',
     summary:
       'Designed and built from scratch: responsive on every screen, animated with Motion, respects reduced-motion settings and loads fast.',
-    image: null,
     visual: 'web',
+    finding: 'One content file drives every section, so updating the site never means touching components.',
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Motion'],
     links: [{ label: 'Code', href: 'https://github.com/King3000-data/portfolio-jk' }],
   },

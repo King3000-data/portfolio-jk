@@ -3,6 +3,8 @@
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { useRef } from 'react';
 import { featuredProject as p } from '@/data/content';
+import CleaningDemo from './CleaningDemo';
+import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -149,6 +151,22 @@ export default function FeaturedProject() {
               </li>
             ))}
           </ul>
+          {p.links.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {p.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-2 px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:-translate-y-0.5"
+                >
+                  {l.label}
+                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              ))}
+            </div>
+          )}
           <ul className="mt-6 flex flex-wrap gap-2">
             {p.stack.map((t) => (
               <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs">
@@ -159,20 +177,23 @@ export default function FeaturedProject() {
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="rounded-2xl border border-line bg-[var(--bg)]/60 p-5">
+          <div className="rounded-2xl border border-line surface-2 p-5">
             <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Pipeline</p>
             <Pipeline />
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="rounded-2xl border border-line bg-[var(--bg)]/60 p-5">
+            <div className="rounded-2xl border border-line surface-2 p-5">
               <SpeedRace />
             </div>
-            <div className="rounded-2xl border border-line bg-[var(--bg)]/60 p-5">
+            <div className="rounded-2xl border border-line surface-2 p-5">
               <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">Explainable ML</p>
               <ModelCurve />
             </div>
           </div>
         </div>
+      </div>
+      <div className="relative mt-8">
+        <CleaningDemo />
       </div>
     </Reveal>
   );
