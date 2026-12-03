@@ -15,7 +15,7 @@ const item = (d) => ({
 });
 
 const chips = [
-  { text: '570+ tests passing', dot: 'bg-emerald-400', pos: 'left-[-6%] top-[12%] sm:left-[-14%]', delay: 0.9 },
+  { text: '540+ tests passing', dot: 'bg-emerald-400', pos: 'left-[-6%] top-[12%] sm:left-[-14%]', delay: 0.9 },
   { text: '3 min → 12 s', dot: 'bg-accent-3', pos: 'right-[-4%] top-[44%] sm:right-[-12%]', delay: 1.05 },
   { text: 'AUC · calibration · fairness', dot: 'bg-accent-2', pos: 'left-[2%] bottom-[6%] sm:left-[-10%]', delay: 1.2 },
 ];

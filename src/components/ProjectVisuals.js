@@ -47,26 +47,54 @@ function HBars({ rows, max, format, colors }) {
 }
 
 export function RfmVisual() {
-  // Average monetary value and purchase count per K-Means cluster (report p.9).
-  const rows = [
-    { label: 'Cluster 1', value: 937.1, freq: 74.2 },
-    { label: 'Cluster 0', value: 814.63, freq: 80.1 },
-    { label: 'Cluster 2', value: 741.55, freq: 79.0 },
+  // Share of customers vs share of revenue per segment (corrected report).
+  const [ref, inView] = useOnce();
+  const segs = [
+    { label: 'Champions', customers: 19, revenue: 58 },
+    { label: 'Loyal', customers: 40, revenue: 33 },
+    { label: 'At risk', customers: 42, revenue: 10 },
   ];
   return (
-    <Frame title="Avg monetary value per customer, by K-Means segment" foot="4,181 customers · 325,289 transactions">
-      <HBars rows={rows} max={1000} format={(v) => Math.round(v).toLocaleString("en-US")} />
+    <Frame title="Share of customers vs share of revenue" foot="4,146 customers · K-Means on RFM features">
+      <ul ref={ref} className="space-y-2.5">
+        {segs.map((sg, i) => (
+          <li key={sg.label} className="grid grid-cols-[4.5rem_1fr] items-center gap-2 text-[11px]">
+            <span className="font-medium">{sg.label}</span>
+            <span className="space-y-1">
+              {[
+                ['customers', sg.customers, 'bg-[var(--muted)]/50'],
+                ['revenue', sg.revenue, 'bg-gradient-to-r from-accent to-accent-2'],
+              ].map(([k, v, c]) => (
+                <span key={k} className="flex items-center gap-2">
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--line)]">
+                    <motion.span
+                      className={`block h-full origin-left rounded-full ${c}`}
+                      style={{ width: `${v}%` }}
+                      initial={{ scaleX: 0 }}
+                      animate={inView ? { scaleX: 1 } : {}}
+                      transition={{ duration: 1, delay: 0.1 + i * 0.12, ease }}
+                    />
+                  </span>
+                  <span className="w-16 font-mono text-[10px] text-muted">
+                    {v}% {k === 'revenue' ? 'rev' : 'cust'}
+                  </span>
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
     </Frame>
   );
 }
 
 export function CovidVisual() {
   const [ref, inView] = useOnce();
-  const share = 83.36;
+  const share = 75;
   const r = 34;
   const c = 2 * Math.PI * r;
   return (
-    <Frame title="COVID-19 deaths with a respiratory condition" foot="583,740 CDC records · 2020–2023">
+    <Frame title="U.S. COVID-19 deaths by age, 2020–2022" foot="1.09M deaths · ANOVA, Kruskal-Wallis, Wilcoxon, Friedman">
       <div ref={ref} className="flex items-center gap-5">
         <svg viewBox="0 0 90 90" className="size-24 shrink-0 -rotate-90 sm:size-28">
           <circle cx="45" cy="45" r={r} fill="none" stroke="var(--line)" strokeWidth="12" />
@@ -88,16 +116,16 @@ export function CovidVisual() {
           <li className="flex items-center gap-2">
             <span className="size-2.5 rounded-full bg-accent" />
             <span>
-              <b className="font-display text-base">83%</b> flu &amp; pneumonia
+              <b className="font-display text-base">75%</b> aged 65 and older
             </span>
           </li>
           <li className="flex items-center gap-2">
             <span className="size-2.5 rounded-full bg-[var(--line)] ring-1 ring-[var(--muted)]/40" />
             <span>
-              <b className="font-display text-base">17%</b> chronic lower respiratory
+              <b className="font-display text-base">25%</b> under 65
             </span>
           </li>
-          <li className="pt-1 font-mono text-muted">Age effect: ANOVA p &lt; 0.001</li>
+          <li className="pt-1 font-mono text-muted">Pneumonia on 47% of certificates</li>
         </ul>
       </div>
     </Frame>

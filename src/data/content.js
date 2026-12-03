@@ -36,7 +36,7 @@ export const focusAreas = [
   },
   {
     title: 'Software engineering',
-    body: 'A 13,000-line Python application with 570+ automated tests, checksummed outputs and a 15× speedup.',
+    body: 'A 13,000-line Python application with 540+ automated tests, checksummed outputs and a 15× speedup.',
     icon: 'code',
   },
   {
@@ -64,7 +64,7 @@ export const focusAreas = [
 export const stats = [
   { value: 3, suffix: '+', label: 'Years in analytics & reporting' },
   { value: 13000, suffix: '+', label: 'Lines of Python in Data Workbench' },
-  { value: 570, suffix: '+', label: 'Automated tests behind it' },
+  { value: 540, suffix: '+', label: 'Automated tests behind it' },
   { value: 15, suffix: '×', label: 'Faster cleaning on 200K-row runs' },
 ];
 
@@ -137,7 +137,7 @@ export const featuredProject = {
   speed: { beforeSeconds: 180, afterSeconds: 12, rows: '200,000' },
   metrics: [
     { value: '13K+', label: 'lines of Python' },
-    { value: '570+', label: 'automated tests' },
+    { value: '540+', label: 'automated tests' },
     { value: '5-fold', label: 'cross-validation' },
   ],
 };
@@ -145,12 +145,12 @@ export const featuredProject = {
 export const projects = [
   {
     name: 'RFM Customer Segmentation',
-    kind: 'Business analysis',
+    kind: 'Machine learning',
     summary:
-      'Segments customers by Recency, Frequency and Monetary value to find who to retain, re-engage or reward. Analysis and every visualization done in Python.',
+      'Clusters 4,146 customers from 540K transactions with RFM features and K-Means, then names each segment with an action.',
     visual: 'rfm',
-    finding: 'Three customer segments from Elbow, Silhouette and DBSCAN checks, each with its own retention play.',
-    stack: ['Python', 'pandas', 'Segmentation'],
+    finding: '19% of customers (Champions) drive 58% of revenue, while 42% have lapsed and bring in just 10%.',
+    stack: ['Python', 'pandas', 'scikit-learn', 'K-Means'],
     links: [
       { label: 'Read the analysis', href: '/docs/rfm-customer-segmentation.pdf' },
       { label: 'Code', href: 'https://github.com/King3000-data/RFM-Customer-Segmentation-Model' },
@@ -158,12 +158,12 @@ export const projects = [
   },
   {
     name: 'COVID-19 Mortality Variations',
-    kind: 'Data analysis',
+    kind: 'Statistical analysis',
     summary:
-      'How COVID-19 mortality varied by underlying condition and age group, cleaned in Excel and Python and visualized in Tableau.',
+      'Tests three hypotheses on 1.09M U.S. COVID-19 deaths from 2020 to 2022: age, year and contributing conditions.',
     visual: 'covid',
-    finding: 'Age drives mortality (ANOVA F = 27.7, p < 0.001). Flu and pneumonia appear in 83% of respiratory-linked deaths, and deaths peaked in 2021.',
-    stack: ['Excel', 'Python', 'Tableau'],
+    finding: '75% of deaths were people 65 and older, and pneumonia appears on 47% of death certificates.',
+    stack: ['Python', 'SciPy', 'pandas', 'Tableau'],
     links: [
       {
         label: 'Live dashboard',
@@ -207,8 +207,6 @@ export const projects = [
     finding: 'One admin runs many storefronts, each with auto-generated API routes, billboards, filters and Stripe webhooks.',
     stack: ['Next.js', 'React', 'Prisma', 'MySQL', 'Stripe'],
     links: [
-      { label: 'Live admin', href: 'https://ecommerce-admin-project.vercel.app/' },
-      { label: 'Live store', href: 'https://ecommerce-store-jk.vercel.app/' },
       { label: 'Code', href: 'https://github.com/King3000-data/ecommerce-admin' },
     ],
   },
