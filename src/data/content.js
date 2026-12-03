@@ -165,25 +165,8 @@ export const projects = [
     finding: '75% of deaths were people 65 and older, and pneumonia appears on 47% of death certificates.',
     stack: ['Python', 'SciPy', 'pandas', 'Tableau'],
     links: [
-      {
-        label: 'Live dashboard',
-        href: 'https://public.tableau.com/views/ExploringVariationsinCOVID-19MortalityAnAnalysisofUnderlyingConditionsandAgeGroups/ExploringVariationsinCOVID-19MortalityAnAnalysisofUnderlyingConditionsandAgeGroups',
-      },
       { label: 'Read the analysis', href: 'https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project#readme' },
       { label: 'Code', href: 'https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project' },
-    ],
-  },
-  {
-    name: 'U.S. Death Data, 1999–2016',
-    kind: 'Data visualization',
-    summary:
-      'Seventeen years of U.S. mortality data explored by cause, state and trend in an interactive Tableau dashboard.',
-    visual: 'deaths',
-    finding: 'Heart disease (11.6M) and cancer (10.2M) dwarf every other cause, and totals rose in all four of the largest states.',
-    stack: ['Tableau', 'Excel'],
-    links: [
-      { label: 'Live dashboard', href: 'https://public.tableau.com/shared/6GBSDRTMG' },
-      { label: 'Read the analysis', href: '/docs/us-death-data-1999-2016.pdf' },
     ],
   },
   {

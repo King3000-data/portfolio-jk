@@ -132,26 +132,6 @@ export function CovidVisual() {
   );
 }
 
-export function DeathsVisual() {
-  // Total deaths 1999–2016 in the four most populous states (report p.1).
-  const rows = [
-    { label: 'California', value: 7694563 },
-    { label: 'Florida', value: 5512136 },
-    { label: 'Texas', value: 5192340 },
-    { label: 'New York', value: 4889235 },
-  ];
-  return (
-    <Frame title="Total deaths, 1999–2016, largest states" foot="Leading causes: heart disease 11.6M, cancer 10.2M">
-      <HBars
-        rows={rows}
-        max={8000000}
-        format={(v) => `${(v / 1e6).toFixed(1)}M`}
-        colors={['bg-gradient-to-r from-rose-400 to-accent-2', 'bg-gradient-to-r from-accent-3 to-rose-400', 'bg-gradient-to-r from-accent to-accent-3', 'bg-gradient-to-r from-accent to-accent-2']}
-      />
-    </Frame>
-  );
-}
-
 export function CrmVisual() {
   const rows = ['Student search', 'Check-in queue', 'Appointments', 'Advising notes'];
   return (
@@ -243,7 +223,6 @@ export function ScreenshotVisual({ src, alt, url }) {
 export const visuals = {
   rfm: RfmVisual,
   covid: CovidVisual,
-  deaths: DeathsVisual,
   crm: CrmVisual,
   web: WebVisual,
 };
