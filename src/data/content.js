@@ -152,7 +152,8 @@ export const projects = [
     finding: '16% of customers (Champions) drive 64% of revenue. On unseen data, 93% of them bought again within 90 days, vs 38% of lapsed customers.',
     stack: ['Python', 'pandas', 'scikit-learn', 'K-Means'],
     links: [
-      { label: 'Read the analysis', href: '/docs/rfm-customer-segmentation.pdf' },
+      { label: 'Explore the model', href: '/projects/rfm' },
+      { label: 'Report (PDF)', href: '/docs/rfm-customer-segmentation.pdf' },
       { label: 'Code', href: 'https://github.com/King3000-data/RFM-Customer-Segmentation-Model' },
     ],
   },
@@ -165,7 +166,8 @@ export const projects = [
     finding: 'People 85 and older died of COVID-19 at about 1,170 times the rate of people under 25, and 75% of deaths were people 65 and older.',
     stack: ['Python', 'SciPy', 'pandas', 'matplotlib'],
     links: [
-      { label: 'Read the analysis', href: 'https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project#readme' },
+      { label: 'Explore the results', href: '/projects/covid' },
+      { label: 'Report (PDF)', href: '/docs/covid-mortality-report.pdf' },
       { label: 'Code', href: 'https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project' },
     ],
   },
