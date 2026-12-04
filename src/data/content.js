@@ -124,11 +124,12 @@ export const featuredProject = {
   // Public edition with sample data only; no real student records.
   links: [{ label: 'View the code', href: 'https://github.com/King3000-data/data-workbench' }],
   pipeline: [
-    { label: 'Ingest', detail: 'Excel & CSV' },
-    { label: 'Clean', detail: 'Types, IDs, dates' },
-    { label: 'Query', detail: 'DuckDB SQL' },
-    { label: 'Model', detail: 'Logistic regression' },
-    { label: 'Report', detail: 'Dashboards, Excel, PDF' },
+    // `step` is the demo tab each pipeline step opens (0 Predict, 1 Risk list, 2 Analyze, 3 Clean).
+    { label: 'Ingest', detail: 'Excel & CSV', step: 3 },
+    { label: 'Clean', detail: 'Types, IDs, dates', step: 3 },
+    { label: 'Analyze', detail: 'DuckDB SQL, charts, forecasts', step: 2 },
+    { label: 'Model', detail: 'Logistic regression', step: 0 },
+    { label: 'Report', detail: 'Risk lists, Excel, PDF', step: 1 },
   ],
   points: [
     'Explainable machine learning written from scratch in NumPy: regularized logistic regression with 5-fold cross-validation, AUC, calibration, leakage detection and fairness checks across groups.',

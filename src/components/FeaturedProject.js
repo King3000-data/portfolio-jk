@@ -13,6 +13,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 function Pipeline({ step, onPick }) {
   const ref = useRef(null);
+  const active = p.pipeline.findIndex((s) => s.step === step);
   const inView = useInView(ref, { once: true, margin: '0px 0px -20% 0px' });
   return (
     <ol ref={ref} className="relative space-y-2">
@@ -24,7 +25,7 @@ function Pipeline({ step, onPick }) {
         transition={{ duration: 1.2, ease }}
       />
       {p.pipeline.map((s, i) => {
-        const on = i === step;
+        const on = i === active;
         return (
           <motion.li
             key={s.label}
@@ -33,7 +34,7 @@ function Pipeline({ step, onPick }) {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: i * 0.15, ease }}
           >
-            <button type="button" onClick={() => onPick(i)} aria-pressed={on} className="group/step flex w-full cursor-pointer items-center gap-3 text-left">
+            <button type="button" onClick={() => onPick(s.step)} aria-pressed={on} className="group/step flex w-full cursor-pointer items-center gap-3 text-left">
               <span
                 className={`relative z-10 grid size-8 shrink-0 place-items-center rounded-full border font-mono text-[11px] transition-colors ${
                   on ? 'border-transparent bg-accent text-on-accent' : 'border-line bg-elev text-accent'
@@ -140,16 +141,23 @@ export default function FeaturedProject() {
   return (
     <Reveal className="card spotlight glow-border relative overflow-hidden p-4 sm:p-10">
       <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-accent-2/20 blur-3xl" />
-      <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-        <div>
+      {/* DOM order is the phone order (intro, live demo, details); lg places them on a grid. */}
+      <div className="relative grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-x-14 lg:gap-y-0 [&>*]:min-w-0">
+        <div className="lg:col-start-1 lg:row-start-1">
           <p className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-3 py-1 font-mono text-xs text-accent">
             ★ Featured build · used in university reporting
           </p>
           <h3 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">{p.name}</h3>
           <p className="mt-3 text-lg font-medium text-pretty">{p.tagline}</p>
           <p className="mt-3 text-muted text-pretty">{p.summary}</p>
+        </div>
 
-          <dl className="mt-6 grid grid-cols-3 gap-3">
+        <div className="lg:col-span-2 lg:row-start-3 lg:mt-10">
+          <Studio step={step} setStep={setStep} />
+        </div>
+
+        <div className="lg:col-start-1 lg:row-start-2">
+          <dl className="grid lg:mt-6 grid-cols-3 gap-3">
             {p.metrics.map((m) => (
               <div key={m.label} className="rounded-xl border border-line p-3 text-center">
                 <dt className="sr-only">{m.label}</dt>
@@ -185,7 +193,7 @@ export default function FeaturedProject() {
           </ul>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="hidden rounded-2xl border border-line surface-2 p-5 lg:block">
             <p className="mb-4 flex items-center justify-between font-mono text-xs uppercase tracking-widest text-muted">
               Pipeline <span className="normal-case tracking-normal">tap a step to try it ↓</span>
@@ -196,9 +204,6 @@ export default function FeaturedProject() {
             <SpeedRace />
           </div>
         </div>
-      </div>
-      <div className="relative mt-8">
-        <Studio step={step} setStep={setStep} />
       </div>
     </Reveal>
   );

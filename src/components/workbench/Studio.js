@@ -2,41 +2,44 @@
 
 import { AnimatePresence, motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
+import demo from '@/data/workbench-demo.json';
 import useReducedMotion from '@/lib/useReducedMotion';
-import { CleanView, IngestView, ModelView, QueryView, ReportView } from './Views';
+import { AnalyzeView, CleanView, PredictView, RiskView } from './Views';
 
+// Every number here is real output from the Data Workbench engine (predict, analyze,
+// forecast and smart-clean) run on the app's built-in fictional industry samples.
 export const steps = [
-  { id: 'ingest', label: 'Ingest', detail: 'Excel & CSV', View: IngestView },
-  { id: 'clean', label: 'Clean', detail: 'Types, IDs, dates', View: CleanView },
-  { id: 'query', label: 'Query', detail: 'DuckDB SQL', View: QueryView },
-  { id: 'model', label: 'Model', detail: 'Logistic regression', View: ModelView },
-  { id: 'report', label: 'Report', detail: 'Dashboards, Excel, PDF', View: ReportView },
+  { id: 'predict', label: 'Predict', View: PredictView },
+  { id: 'risk', label: 'Risk list', View: RiskView },
+  { id: 'analyze', label: 'Analyze', View: AnalyzeView },
+  { id: 'clean', label: 'Clean', View: CleanView },
 ];
-const TOUR = 5200;
+const TOUR = 6000;
 
-// A hands-on tour of Data Workbench on fictional students. It plays through the
-// pipeline once when it comes into view, then hands control to the visitor.
 export default function Studio({ step, setStep }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { margin: '-20% 0px -20% 0px' });
+  const inView = useInView(ref, { margin: '-15% 0px -15% 0px' });
+  const [ds, setDs] = useState(0);
   const [touring, setTouring] = useState(true);
   const playing = touring && inView && !reduce;
+  const d = demo[ds];
   const { View } = steps[step];
 
+  // Tour: each view in turn, then the next industry.
   useEffect(() => {
     if (!playing) return undefined;
     const t = setTimeout(() => {
-      if (step === steps.length - 1) setTouring(false);
-      else setStep(step + 1);
+      if (step < steps.length - 1) setStep(step + 1);
+      else {
+        setStep(0);
+        setDs((i) => (i + 1) % demo.length);
+      }
     }, TOUR);
     return () => clearTimeout(t);
   }, [playing, step, setStep]);
 
-  const pick = (i) => {
-    setTouring(false);
-    setStep(i);
-  };
+  const stop = () => setTouring(false);
 
   return (
     <div ref={ref} id="workbench-studio" className="scroll-mt-24 overflow-hidden rounded-2xl border border-line surface-2 shadow-xl">
@@ -44,15 +47,39 @@ export default function Studio({ step, setStep }) {
         <span className="size-2.5 rounded-full bg-rose-400" />
         <span className="size-2.5 rounded-full bg-amber-400" />
         <span className="size-2.5 rounded-full bg-emerald-400" />
-        <span className="ml-2 truncate font-mono text-[11px] text-muted">
-          Data Workbench · <span className="text-[var(--fg)]">sample_students</span>
+        <span className="ml-2 min-w-0 truncate font-mono text-[11px] text-muted">
+          <span className="hidden sm:inline">Data Workbench · </span>
+          <span className="text-[var(--fg)]">{d.name}</span>
         </span>
-        <span className="ml-auto shrink-0 rounded-full border border-amber-400/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-amber-600 dark:text-amber-300">
-          Fictional data
+        <span className="ml-auto shrink-0 rounded-full border border-amber-400/40 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-widest text-amber-600 dark:text-amber-300">
+          Sample data
         </span>
       </div>
 
-      <div role="tablist" aria-label="Workbench steps" className="grid grid-cols-5 border-b border-line">
+      <div className="border-b border-line px-3 py-2.5 sm:px-4">
+        <p className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-muted">Pick a dataset · {demo.length} industries</p>
+        <div role="radiogroup" aria-label="Sample dataset" className="flex flex-wrap gap-1.5">
+          {demo.map((x, i) => (
+            <button
+              key={x.id}
+              type="button"
+              role="radio"
+              aria-checked={i === ds}
+              onClick={() => {
+                stop();
+                setDs(i);
+              }}
+              className={`cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                i === ds ? 'border-transparent bg-accent text-on-accent' : 'border-line text-muted hover:text-[var(--fg)]'
+              }`}
+            >
+              {x.short}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div role="tablist" aria-label="Workbench tools" className="grid grid-cols-4 border-b border-line">
         {steps.map((s, i) => {
           const on = i === step;
           return (
@@ -62,14 +89,13 @@ export default function Studio({ step, setStep }) {
               role="tab"
               aria-selected={on}
               aria-controls="workbench-panel"
-              onClick={() => pick(i)}
-              className={`relative cursor-pointer px-1 py-2.5 text-center transition-colors ${on ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'}`}
+              onClick={() => {
+                stop();
+                setStep(i);
+              }}
+              className={`relative cursor-pointer px-1 py-2.5 text-center text-xs font-semibold transition-colors sm:text-sm ${on ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'}`}
             >
-              <span className={`mx-auto mb-1 grid size-6 place-items-center rounded-full font-mono text-[10px] ${on ? 'bg-accent text-on-accent' : i < step ? 'bg-accent/20 text-accent' : 'border border-line'}`}>
-                {i < step ? '✓' : i + 1}
-              </span>
-              <span className="block text-[11px] font-semibold sm:text-sm">{s.label}</span>
-              <span className="hidden text-[11px] text-muted md:block">{s.detail}</span>
+              {s.label}
               {on && (
                 <motion.span
                   layoutId="studio-tab"
@@ -79,7 +105,7 @@ export default function Studio({ step, setStep }) {
               )}
               {on && playing && (
                 <motion.span
-                  key={`tour-${step}`}
+                  key={`tour-${ds}-${step}`}
                   aria-hidden
                   className="absolute inset-x-2 bottom-0 h-0.5 origin-left rounded-full bg-[var(--fg)]/40"
                   initial={{ scaleX: 0 }}
@@ -92,32 +118,27 @@ export default function Studio({ step, setStep }) {
         })}
       </div>
 
-      <div id="workbench-panel" role="tabpanel" className="relative min-h-[22rem] p-4 sm:p-5">
+      <div id="workbench-panel" role="tabpanel" className="relative min-h-[26rem] p-3 sm:p-5">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key={step}
+            key={`${ds}-${step}`}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={{ duration: reduce ? 0.1 : 0.3 }}
           >
-            <View reduce={reduce} />
+            <View d={d} reduce={reduce} />
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-2.5 text-[11px] text-muted">
-        <span>{playing ? 'Touring the pipeline… tap any step to take over.' : 'Your turn: every step is interactive.'}</span>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-4 py-2.5 text-[11px] text-muted">
+        <span>
+          {playing ? 'Touring… tap anything to take over.' : 'Real output from the app’s engine, run on its built-in made-up samples.'}
+        </span>
         {!touring && !reduce && (
-          <button
-            type="button"
-            onClick={() => {
-              setStep(0);
-              setTouring(true);
-            }}
-            className="ml-auto cursor-pointer font-semibold text-accent"
-          >
-            ▶ Replay tour
+          <button type="button" onClick={() => setTouring(true)} className="ml-auto cursor-pointer font-semibold text-accent">
+            ▶ Resume tour
           </button>
         )}
       </div>
