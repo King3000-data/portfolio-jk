@@ -154,6 +154,11 @@ export const projects = [
       'Clusters 4,320 customers from 540K transactions with RFM features and K-Means, names each segment with an action, and validates them on 90 days of unseen data.',
     visual: 'rfm',
     finding: '16% of customers (Champions) drive 64% of revenue. On unseen data, 93% of them bought again within 90 days, vs 38% of lapsed customers.',
+    stats: [
+      { value: 4320, label: 'customers clustered' },
+      { value: 64, suffix: '%', label: 'of revenue from 16% of customers' },
+      { value: 93, suffix: '%', label: 'of Champions bought again (lapsed: 38%)' },
+    ],
     stack: ['Python', 'pandas', 'scikit-learn', 'K-Means'],
     links: [
       { label: 'Explore the model', href: '/projects/rfm' },
@@ -170,6 +175,11 @@ export const projects = [
       'Tests three hypotheses on 1.09M U.S. COVID-19 deaths from 2020 to 2022: age, year and contributing conditions.',
     visual: 'covid',
     finding: 'People 85 and older died of COVID-19 at about 1,170 times the rate of people under 25, and 75% of deaths were people 65 and older.',
+    stats: [
+      { value: 1.09, decimals: 2, suffix: 'M', label: 'U.S. deaths, 2020 to 2022' },
+      { value: 1170, prefix: '≈', suffix: '×', label: 'death rate at 85+ vs under 25' },
+      { value: 75, suffix: '%', label: 'of deaths were people 65 and older' },
+    ],
     stack: ['Python', 'SciPy', 'pandas', 'matplotlib'],
     links: [
       { label: 'Explore the results', href: '/projects/covid' },
