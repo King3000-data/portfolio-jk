@@ -185,7 +185,7 @@ export const projects = [
     kind: 'Full-stack application',
     summary:
       'Vantrel is a storefront plus an admin dashboard and CMS that runs several stores, with sales and revenue charts, Stripe checkout and Clerk sign-in.',
-    visual: 'store',
+    gallery: 'vantrel',
     finding: 'One admin runs many storefronts, each with auto-generated API routes, billboards, filters and Stripe webhooks. The admin has a read-only demo, no login needed.',
     stack: ['Next.js', 'React', 'Prisma', 'PostgreSQL', 'Stripe'],
     links: [

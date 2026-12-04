@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
+import useReducedMotion from '@/lib/useReducedMotion';
 
 // Types each word, pauses, deletes it, then moves to the next.
 export default function Typewriter({ words, className = '' }) {

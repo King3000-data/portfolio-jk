@@ -220,41 +220,7 @@ export function ScreenshotVisual({ src, alt, url }) {
   );
 }
 
-export function StoreVisual() {
-  const [ref, inView] = useOnce();
-  const bars = [38, 62, 48, 80, 66, 92];
-  return (
-    <Frame title="Vantrel · store + admin">
-      <BrowserChrome url="vantrel · admin">
-        <div ref={ref} className="grid grid-cols-[1fr_1.2fr] gap-3 p-3">
-          <div className="space-y-1.5">
-            <p className="font-display text-sm font-bold tracking-tight">Vantrel</p>
-            {['Stores', 'Products', 'Orders'].map((t) => (
-              <div key={t} className="rounded-md bg-[var(--line)] px-2 py-1 text-[9px] text-muted">
-                {t}
-              </div>
-            ))}
-          </div>
-          <div className="flex items-end gap-1 rounded-md border border-line p-2">
-            {bars.map((h, i) => (
-              <motion.span
-                key={i}
-                className="flex-1 origin-bottom rounded-sm bg-gradient-to-t from-accent to-accent-2"
-                style={{ height: `${h}%` }}
-                initial={{ scaleY: 0 }}
-                animate={inView ? { scaleY: 1 } : {}}
-                transition={{ duration: 0.7, delay: 0.1 + i * 0.08, ease }}
-              />
-            ))}
-          </div>
-        </div>
-      </BrowserChrome>
-    </Frame>
-  );
-}
-
 export const visuals = {
-  store: StoreVisual,
   rfm: RfmVisual,
   covid: CovidVisual,
   crm: CrmVisual,

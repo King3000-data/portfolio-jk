@@ -1,7 +1,8 @@
 'use client';
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
+import useReducedMotion from '@/lib/useReducedMotion';
 
 // Made-up rows that show the kinds of fixes Data Workbench automates.
 const cols = ['Student ID', 'Name', 'Email', 'Phone', 'Enrolled'];

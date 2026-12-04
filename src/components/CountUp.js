@@ -1,7 +1,8 @@
 'use client';
 
-import { animate, useInView, useReducedMotion } from 'motion/react';
+import { animate, useInView } from 'motion/react';
 import { useEffect, useRef } from 'react';
+import useReducedMotion from '@/lib/useReducedMotion';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
