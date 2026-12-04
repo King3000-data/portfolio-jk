@@ -3,15 +3,15 @@
 import { motion, useInView } from 'motion/react';
 import { useRef, useState } from 'react';
 import { featuredProject as p } from '@/data/content';
-import CleaningDemo from './CleaningDemo';
 import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
 import SkillTag from './SkillTag';
+import Studio from './workbench/Studio';
 import useReducedMotion from '@/lib/useReducedMotion';
 
 const ease = [0.22, 1, 0.36, 1];
 
-function Pipeline() {
+function Pipeline({ step, onPick }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -20% 0px' });
   return (
@@ -23,23 +23,36 @@ function Pipeline() {
         animate={inView ? { scaleY: 1 } : {}}
         transition={{ duration: 1.2, ease }}
       />
-      {p.pipeline.map((s, i) => (
-        <motion.li
-          key={s.label}
-          className="relative flex items-center gap-3"
-          initial={{ opacity: 0, x: 16 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.5, delay: i * 0.15, ease }}
-        >
-          <span className="relative z-10 grid size-8 shrink-0 place-items-center rounded-full border border-line bg-elev font-mono text-[11px] text-accent">
-            0{i + 1}
-          </span>
-          <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-3 rounded-xl border border-line bg-[var(--bg)] px-3 py-2">
-            <span className="text-sm font-semibold">{s.label}</span>
-            <span className="text-xs text-muted">{s.detail}</span>
-          </span>
-        </motion.li>
-      ))}
+      {p.pipeline.map((s, i) => {
+        const on = i === step;
+        return (
+          <motion.li
+            key={s.label}
+            className="relative"
+            initial={{ opacity: 0, x: 16 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5, delay: i * 0.15, ease }}
+          >
+            <button type="button" onClick={() => onPick(i)} aria-pressed={on} className="group/step flex w-full cursor-pointer items-center gap-3 text-left">
+              <span
+                className={`relative z-10 grid size-8 shrink-0 place-items-center rounded-full border font-mono text-[11px] transition-colors ${
+                  on ? 'border-transparent bg-accent text-on-accent' : 'border-line bg-elev text-accent'
+                }`}
+              >
+                0{i + 1}
+              </span>
+              <span
+                className={`flex flex-1 flex-wrap items-baseline justify-between gap-x-3 rounded-xl border px-3 py-2 transition-colors ${
+                  on ? 'border-accent bg-accent/10' : 'border-line bg-[var(--bg)] group-hover/step:border-accent/60'
+                }`}
+              >
+                <span className="text-sm font-semibold">{s.label}</span>
+                <span className="text-xs text-muted">{s.detail}</span>
+              </span>
+            </button>
+          </motion.li>
+        );
+      })}
     </ol>
   );
 }
@@ -87,41 +100,6 @@ function SpeedRace() {
   );
 }
 
-// Illustrative ROC-style curve: shows what the model reports, not real results.
-function ModelCurve() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -20% 0px' });
-  return (
-    <figure ref={ref} className="relative">
-      <svg viewBox="0 0 200 140" className="h-auto max-h-44 w-full" role="img" aria-label="Illustration of a model performance curve">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <line key={i} x1="20" x2="190" y1={20 + i * 25} y2={20 + i * 25} stroke="var(--line)" />
-        ))}
-        <line x1="20" y1="120" x2="190" y2="20" stroke="var(--muted)" strokeDasharray="4 4" opacity="0.5" />
-        <motion.path
-          d="M20 120 C 30 60, 60 35, 110 26 S 175 20, 190 20"
-          fill="none"
-          stroke="url(#curve)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          animate={inView ? { pathLength: 1 } : {}}
-          transition={{ duration: 1.8, ease }}
-        />
-        <defs>
-          <linearGradient id="curve" x1="0" x2="1">
-            <stop offset="0" stopColor="var(--color-accent)" />
-            <stop offset="1" stopColor="var(--color-accent-2)" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <figcaption className="mt-2 font-mono text-[11px] text-muted">
-        Regularized logistic regression · 5-fold CV · calibration · fairness by group
-      </figcaption>
-    </figure>
-  );
-}
-
 // On phones only the first point shows until the visitor asks for the rest.
 function Points({ points }) {
   const [open, setOpen] = useState(false);
@@ -151,8 +129,16 @@ function Points({ points }) {
 }
 
 export default function FeaturedProject() {
+  const [step, setStep] = useState(0);
+  const pickStep = (i) => {
+    setStep(i);
+    const el = document.getElementById('workbench-studio');
+    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
   return (
-    <Reveal className="card spotlight relative overflow-hidden p-6 sm:p-10">
+    <Reveal className="card spotlight glow-border relative overflow-hidden p-4 sm:p-10">
       <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-accent-2/20 blur-3xl" />
       <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <div>
@@ -200,23 +186,19 @@ export default function FeaturedProject() {
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="rounded-2xl border border-line surface-2 p-5">
-            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">Pipeline</p>
-            <Pipeline />
+          <div className="hidden rounded-2xl border border-line surface-2 p-5 lg:block">
+            <p className="mb-4 flex items-center justify-between font-mono text-xs uppercase tracking-widest text-muted">
+              Pipeline <span className="normal-case tracking-normal">tap a step to try it ↓</span>
+            </p>
+            <Pipeline step={step} onPick={pickStep} />
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="rounded-2xl border border-line surface-2 p-5">
-              <SpeedRace />
-            </div>
-            <div className="rounded-2xl border border-line surface-2 p-5 max-sm:hidden">
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">Explainable ML</p>
-              <ModelCurve />
-            </div>
+          <div className="rounded-2xl border border-line surface-2 p-5">
+            <SpeedRace />
           </div>
         </div>
       </div>
       <div className="relative mt-8">
-        <CleaningDemo />
+        <Studio step={step} setStep={setStep} />
       </div>
     </Reveal>
   );
