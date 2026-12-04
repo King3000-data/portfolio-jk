@@ -15,12 +15,26 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/jarednking/',
   github: 'https://github.com/King3000-data',
   resume: '/Jared_King_Resume.pdf',
+  // What Jared is looking for: remote roles that fit an M.S. and B.B.A. in MIS plus his work so far.
+  openTo: {
+    where: 'Remote',
+    roles: [
+      'Data Analyst',
+      'Data Engineer',
+      'Analytics Engineer',
+      'BI Developer',
+      'Software Engineer',
+      'Python Developer',
+      'Systems Analyst',
+      'CRM / Business Systems Analyst',
+    ],
+  },
 };
 
 export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -36,7 +50,7 @@ export const focusAreas = [
   },
   {
     title: 'Software engineering',
-    body: 'A 13,000-line Python application with 540+ automated tests, checksummed outputs and a 15× speedup.',
+    body: 'Python tools built like products: automated tests, checksummed outputs and results verified against the old process.',
     icon: 'code',
   },
   {
@@ -62,7 +76,7 @@ export const focusAreas = [
 ];
 
 export const stats = [
-  { value: 3, suffix: '+', label: 'Years in analytics & reporting' },
+  { value: 3, suffix: '', label: 'Years in analytics, reporting & automation' },
   { value: 13000, suffix: '+', label: 'Lines of Python in Data Workbench' },
   { value: 540, suffix: '+', label: 'Automated tests behind it' },
   { value: 15, suffix: '×', label: 'Faster cleaning on 200K-row runs' },
@@ -116,14 +130,19 @@ export const experience = [
 export const featuredProject = {
   name: 'Data Workbench',
   slug: 'data-workbench',
-  areas: ['data', 'web'],
+  category: 'data',
+  kind: 'Analytics app',
   tagline: 'A local analytics app that replaced a pile of one-off scripts.',
   summary:
     'Built for real university retention reporting: clean, join, visualize and model Excel and CSV data in one place, with results verified against the original scripts.',
   stack: ['Python', 'pandas', 'NumPy', 'DuckDB', 'JavaScript'],
   // Public edition with sample data only; no real student records.
   // The full app, running only on its built-in made-up samples (uploads off). Free hosting sleeps when idle.
-  app: { href: 'https://data-workbench-demo.onrender.com', note: 'Made-up sample data only. May take a minute to wake up.' },
+  app: {
+    href: 'https://data-workbench-demo.onrender.com',
+    // Pinged once when the demo scrolls into view so the sleeping host is awake by the time someone clicks.
+    wake: 'https://data-workbench-demo.onrender.com/healthz',
+    note: 'Made-up sample data only. May take a minute to wake up.' },
   links: [
     { label: 'Open the full app', href: 'https://data-workbench-demo.onrender.com' },
     { label: 'View the code', href: 'https://github.com/King3000-data/data-workbench' },
@@ -144,9 +163,9 @@ export const featuredProject = {
   ],
   speed: { beforeSeconds: 180, afterSeconds: 12, rows: '200,000' },
   metrics: [
-    { value: '13K+', label: 'lines of Python' },
-    { value: '540+', label: 'automated tests' },
+    { value: '7', label: 'industries in the demo' },
     { value: '5-fold', label: 'cross-validation' },
+    { value: 'Verified', label: 'against the old scripts' },
   ],
 };
 
@@ -154,7 +173,7 @@ export const projects = [
   {
     name: 'RFM Customer Segmentation',
     slug: 'rfm',
-    areas: ['data'],
+    category: 'data',
     kind: 'Machine learning',
     summary:
       'Clusters 4,320 customers from 540K transactions with RFM features and K-Means, names each segment with an action, and validates them on 90 days of unseen data.',
@@ -175,8 +194,8 @@ export const projects = [
   {
     name: 'COVID-19 Mortality Variations',
     slug: 'covid',
-    areas: ['data'],
-    kind: 'Statistical analysis',
+    category: 'data',
+    kind: 'Statistics',
     summary:
       'Tests three hypotheses on 1.09M U.S. COVID-19 deaths from 2020 to 2022: age, year and contributing conditions.',
     visual: 'covid',
@@ -196,8 +215,8 @@ export const projects = [
   {
     name: 'Slate Student Success Portals',
     slug: 'slate',
-    areas: ['systems'],
-    kind: 'Systems implementation',
+    category: 'systems',
+    kind: 'CRM implementation',
     summary:
       'Led the technical build of a university CRM rollout: student search, check-in, appointment queues and advising notes, plus scheduling with calendar routing and duplicate-appointment controls.',
     visual: 'crm',
@@ -214,8 +233,8 @@ export const projects = [
   {
     name: 'Vantrel: Multi-Store Commerce',
     slug: 'vantrel',
-    areas: ['web'],
-    kind: 'Full-stack application',
+    category: 'web',
+    kind: 'Full-stack app',
     summary:
       'A storefront plus an admin dashboard and CMS, with sales and revenue charts, Stripe checkout and Clerk sign-in. The admin can run multiple stores; the live demo runs one.',
     gallery: 'vantrel',
@@ -235,8 +254,8 @@ export const projects = [
   {
     name: 'This Portfolio',
     slug: 'portfolio',
-    areas: ['web'],
-    kind: 'Front-end',
+    category: 'web',
+    kind: 'Front-end site',
     summary:
       'Designed and built from scratch: responsive on every screen, animated with Motion, respects reduced-motion settings and loads fast.',
     visual: 'web',
@@ -303,12 +322,12 @@ export const education = [
   },
 ];
 
-// Filters above the project grid. A project shows under every area it lists.
-export const projectAreas = [
-  { id: 'all', label: 'All' },
-  { id: 'data', label: 'Data & ML' },
-  { id: 'web', label: 'Software & web' },
-  { id: 'systems', label: 'Systems' },
+// Each project belongs to exactly one category, so the filters never overlap.
+// `tone` picks the category's color on cards and filters.
+export const projectCategories = [
+  { id: 'data', label: 'Data & ML', blurb: 'Analytics apps, statistics and predictive models.', tone: 'cyan' },
+  { id: 'web', label: 'Web apps', blurb: 'Full-stack and front-end sites people can use.', tone: 'violet' },
+  { id: 'systems', label: 'CRM & systems', blurb: 'Business systems built for real staff and students.', tone: 'amber' },
 ];
 
 // Where each skill shows up on this site. Keys in `proofSources` are the places;

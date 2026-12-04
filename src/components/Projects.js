@@ -2,9 +2,10 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { featuredProject, projectAreas, projects } from '@/data/content';
+import { featuredProject, projectCategories, projects } from '@/data/content';
 import { PROJECT_EVENT } from '@/lib/links';
 import useReducedMotion from '@/lib/useReducedMotion';
+import { toneClass } from './CategoryTag';
 import FeaturedProject from './FeaturedProject';
 import NextCard from './NextCard';
 import ProjectCard from './ProjectCard';
@@ -12,13 +13,19 @@ import Reveal from './Reveal';
 import Section from './Section';
 
 const ease = [0.22, 1, 0.36, 1];
-const count = (id) => (id === 'all' ? projects.length + 1 : [featuredProject, ...projects].filter((p) => p.areas.includes(id)).length);
+const order = (p) => projectCategories.findIndex((c) => c.id === p.category);
+// Cards are grouped in the same order as the filters, so "All" reads category by category.
+const sorted = [...projects].sort((a, b) => order(a) - order(b));
+const all = [featuredProject, ...projects];
+const filters = [{ id: 'all', label: 'All', blurb: 'Every project, featured build first.' }, ...projectCategories];
+const count = (id) => (id === 'all' ? all.length : all.filter((p) => p.category === id).length);
 
 export default function Projects() {
   const reduce = useReducedMotion();
   const [area, setArea] = useState('all');
-  const shown = area === 'all' ? projects : projects.filter((p) => p.areas.includes(area));
-  const showFeatured = area === 'all' || featuredProject.areas.includes(area);
+  const shown = area === 'all' ? sorted : sorted.filter((p) => p.category === area);
+  const showFeatured = area === 'all' || featuredProject.category === area;
+  const current = filters.find((f) => f.id === area);
 
   // A link to a hidden project (from the skills explorer) clears the filter first.
   useEffect(() => {
@@ -32,38 +39,44 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      index="03"
+      index="01"
       eyebrow="Projects"
       title="Things I've built and shipped"
-      intro="Analytics, machine learning, systems and full-stack web. Each one links to the live work, the write-up or the code where it can be public."
+      intro="Three kinds of work: data and machine learning, web apps, and CRM systems. Each one links to the live work, the write-up or the code where it can be public."
     >
-      <Reveal className="mb-8 flex flex-wrap items-center gap-2" y={12}>
-        <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Filter</span>
-        {projectAreas.map((a) => {
-          const on = a.id === area;
-          return (
-            <button
-              key={a.id}
-              type="button"
-              aria-pressed={on}
-              onClick={() => setArea(a.id)}
-              className={`relative cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                on ? 'border-transparent text-on-accent' : 'border-line text-muted hover:border-accent hover:text-[var(--fg)]'
-              }`}
-            >
-              {on && (
-                <motion.span
-                  layoutId="project-filter"
-                  className="absolute inset-0 rounded-full bg-accent"
-                  transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
-                />
-              )}
-              <span className="relative">
-                {a.label} <span className="font-mono text-xs opacity-70">{count(a.id)}</span>
-              </span>
-            </button>
-          );
-        })}
+      <Reveal className="mb-8" y={12}>
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+          <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Filter</span>
+          {filters.map((a) => {
+            const on = a.id === area;
+            return (
+              <button
+                key={a.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setArea(a.id)}
+                className={`relative cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  on ? 'border-transparent text-on-accent' : 'border-line text-muted hover:border-accent hover:text-[var(--fg)]'
+                }`}
+              >
+                {on && (
+                  <motion.span
+                    layoutId="project-filter"
+                    className="absolute inset-0 rounded-full bg-accent"
+                    transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="relative inline-flex items-center gap-1.5">
+                  {a.tone && <span aria-hidden className={`size-1.5 rounded-full ${toneClass[a.tone].dot}`} />}
+                  {a.label} <span className="font-mono text-xs opacity-70">{count(a.id)}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-sm text-muted" aria-live="polite">
+          {current.blurb}
+        </p>
       </Reveal>
 
       <AnimatePresence initial={false}>

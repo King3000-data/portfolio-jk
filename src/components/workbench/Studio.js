@@ -39,6 +39,14 @@ export default function Studio({ step, setStep, app }) {
     return () => clearTimeout(t);
   }, [playing, step, setStep]);
 
+  // Wake the free-plan host in the background once the demo is on screen.
+  const woke = useRef(false);
+  useEffect(() => {
+    if (!inView || woke.current || !app?.wake) return;
+    woke.current = true;
+    fetch(app.wake, { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+  }, [inView, app]);
+
   const stop = () => setTouring(false);
 
   return (

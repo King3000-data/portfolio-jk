@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { heroWords, site } from '@/data/content';
-import NetworkCanvas from './NetworkCanvas';
 import Typewriter from './Typewriter';
 import { ArrowDown, ArrowUpRight, Download, GitHub, LinkedIn, MapPin } from './Icons';
 import useReducedMotion from '@/lib/useReducedMotion';
@@ -85,10 +84,6 @@ export default function Hero() {
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16 sm:pt-28">
       <div className="absolute inset-0 -z-10 grid-bg" />
-      <div className="absolute inset-0 -z-10">
-        <NetworkCanvas />
-      </div>
-      
 
       <div className="container-page grid items-center gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
         <div className="min-w-0 text-center lg:text-left">
@@ -162,6 +157,9 @@ export default function Hero() {
             <span className="inline-flex items-center gap-1.5 text-sm">
               <MapPin className="size-4" /> {site.location}
             </span>
+            <a href="#contact" className="rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 transition hover:bg-emerald-400/25 dark:text-emerald-300">
+              Open to {site.openTo.where.toLowerCase()}
+            </a>
           </motion.div>
         </div>
 

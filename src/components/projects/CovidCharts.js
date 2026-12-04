@@ -154,11 +154,13 @@ export function YearHeatmap({ ratesByYear, deathsByYearAge, ages }) {
       }
       caption="2021 was the deadliest year for every age group under 85; for people 85+, 2020 was worse. *2023 covers January to June only and is not annualized."
     >
-      <div className="relative overflow-x-auto">
+      <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Death rate by age group and year">
         <table className="w-full min-w-[26rem] border-separate border-spacing-1 text-center text-sm">
           <thead>
             <tr>
-              <th className="w-16" />
+              <th className="w-16">
+                <span className="sr-only">Age group</span>
+              </th>
               {years.map((y) => (
                 <th key={y} className="pb-1 text-xs font-semibold text-muted">
                   {y}
