@@ -184,10 +184,10 @@ export const projects = [
     name: 'Vantrel: Multi-Store Commerce',
     kind: 'Full-stack application',
     summary:
-      'Vantrel is a storefront plus an admin dashboard and CMS that runs several stores, with sales and revenue charts, Stripe checkout and Clerk sign-in.',
+      'Vantrel is a storefront plus an admin dashboard and CMS, with sales and revenue charts, Stripe checkout and Clerk sign-in. The admin is built to run multiple stores; the live demo runs one.',
     gallery: 'vantrel',
-    finding: 'One admin runs many storefronts, each with auto-generated API routes, billboards, filters and Stripe webhooks. The admin has a read-only demo, no login needed.',
-    stack: ['Next.js', 'React', 'Prisma', 'PostgreSQL', 'Stripe'],
+    finding: 'Two deployed apps working together: every product, price and photo is managed in the admin and served to the store through a public REST API. Visitors can check out with a Stripe test card and explore the admin without signing in.',
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Stripe', 'Clerk', 'Cloudinary'],
     links: [
       { label: 'Live store', href: 'https://ecommerce-store-jk.vercel.app' },
       { label: 'Admin demo', href: 'https://ecommerce-admin-project.vercel.app/ff8d9174-4e15-4d9b-8086-a43bff3ebabc' },
