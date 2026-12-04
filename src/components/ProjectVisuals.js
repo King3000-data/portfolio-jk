@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { motion, useInView } from 'motion/react';
 import { useRef } from 'react';
+import ResponsiveDemo from './demos/ResponsiveDemo';
+import SlateDemo from './demos/SlateDemo';
 
 // Small animated charts drawn from the real numbers in each project's write-up.
 const ease = [0.22, 1, 0.36, 1];
@@ -133,66 +135,6 @@ export function CovidVisual() {
   );
 }
 
-export function CrmVisual() {
-  const rows = ['Student search', 'Check-in queue', 'Appointments', 'Advising notes'];
-  return (
-    <Frame title="Slate Student Success · portals">
-      <div className="space-y-2">
-        {rows.map((r, i) => (
-          <motion.div
-            key={r}
-            className="flex items-center gap-3 rounded-lg border border-line surface-2 px-3 py-1.5"
-            initial={{ x: -20, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.12 }}
-          >
-            <span className="size-5 rounded-full bg-gradient-to-br from-accent to-accent-2" />
-            <span className="text-[11px] font-medium">{r}</span>
-            <motion.span
-              className="ml-auto rounded-full bg-emerald-400/15 px-2 py-0.5 font-mono text-[9px] text-emerald-500 dark:text-emerald-300"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 + i * 0.12 }}
-            >
-              live
-            </motion.span>
-          </motion.div>
-        ))}
-      </div>
-    </Frame>
-  );
-}
-
-export function WebVisual() {
-  return (
-    <Frame title="Next.js · Tailwind · Motion">
-      <BrowserChrome>
-        <div className="space-y-2 p-4">
-          <motion.div
-            className="h-3 rounded bg-gradient-to-r from-accent to-accent-2"
-            animate={{ width: ['40%', '70%', '40%'] }}
-            transition={{ duration: 4, repeat: Infinity }}
-          />
-          <div className="h-2 w-full rounded bg-[var(--line)]" />
-          <div className="h-2 w-5/6 rounded bg-[var(--line)]" />
-          <div className="grid grid-cols-3 gap-2 pt-1">
-            {[0, 1, 2].map((i) => (
-              <motion.div
-                key={i}
-                className="h-8 rounded-md bg-[var(--line)]"
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 2, delay: i * 0.25, repeat: Infinity }}
-              />
-            ))}
-          </div>
-        </div>
-      </BrowserChrome>
-    </Frame>
-  );
-}
-
 function BrowserChrome({ children, url }) {
   return (
     <div className="overflow-hidden rounded-xl border border-line surface-2 shadow-xl">
@@ -224,6 +166,6 @@ export function ScreenshotVisual({ src, alt, url }) {
 export const visuals = {
   rfm: RfmVisual,
   covid: CovidVisual,
-  crm: CrmVisual,
-  web: WebVisual,
+  crm: SlateDemo,
+  web: ResponsiveDemo,
 };

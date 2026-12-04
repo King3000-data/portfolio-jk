@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight } from './Icons';
 import { ScreenshotVisual, visuals } from './ProjectVisuals';
+import SkillTag from './SkillTag';
 import VantrelGallery from './VantrelGallery';
 import useReducedMotion from '@/lib/useReducedMotion';
 
@@ -13,9 +14,11 @@ export default function ProjectCard({ project }) {
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 200, damping: 20 });
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 200, damping: 20 });
   const Visual = project.visual ? visuals[project.visual] : null;
+  // Cards with a hands-on demo stay flat so their buttons don't move under the pointer.
+  const tilt = !reduce && !project.gallery && !['crm', 'web'].includes(project.visual);
 
   const onMove = (e) => {
-    if (reduce || e.pointerType !== 'mouse') return;
+    if (!tilt || e.pointerType !== 'mouse') return;
     const r = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
@@ -53,8 +56,8 @@ export default function ProjectCard({ project }) {
         )}
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
           {project.stack.map((t) => (
-            <li key={t} className="rounded-full bg-[var(--line)] px-2.5 py-0.5 font-mono text-[11px]">
-              {t}
+            <li key={t}>
+              <SkillTag tag={t} className="block rounded-full border border-transparent bg-[var(--line)] px-2.5 py-0.5 font-mono text-[11px]" />
             </li>
           ))}
         </ul>

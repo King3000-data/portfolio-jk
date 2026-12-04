@@ -1,51 +1,191 @@
-import { skills } from '@/data/content';
+'use client';
+
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { proofSources, skillProof, skills } from '@/data/content';
+import { SKILL_EVENT, followHash } from '@/lib/links';
+import useReducedMotion from '@/lib/useReducedMotion';
+import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
 import Section from './Section';
 
-const marquee = ['Python', 'SQL', 'Power BI', 'Tableau', 'pandas', 'DuckDB', 'React', 'Next.js', 'Slate CRM', 'NumPy', 'R', 'SSIS', 'Playwright', 'Excel', 'JavaScript', 'SAS'];
+const ease = [0.22, 1, 0.36, 1];
+const groupOf = Object.fromEntries(skills.flatMap((g) => g.items.map((s) => [s, g.group])));
+const provenCount = Object.keys(skillProof).length;
+const totalCount = Object.keys(groupOf).length;
+
+function Proof({ skill }) {
+  const proof = skillProof[skill] ?? [];
+  return (
+    <div>
+      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{groupOf[skill]}</p>
+      <h3 className="mt-1 font-display text-2xl font-bold sm:text-3xl">{skill}</h3>
+      <p className="mt-1 text-sm text-muted">
+        {proof.length > 0
+          ? `Shows up in ${proof.length} ${proof.length === 1 ? 'place' : 'places'} on this site.`
+          : 'On my resume, without a public project here yet. Happy to walk through how I use it.'}
+      </p>
+      {proof.length > 0 && (
+        <ul className="mt-5 space-y-2.5">
+          {proof.map(([key, how], i) => {
+            const src = proofSources[key];
+            const inPage = src.href.startsWith('#');
+            return (
+              <motion.li
+                key={key}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.05 + i * 0.06, ease }}
+              >
+                <a
+                  href={src.href}
+                  onClick={
+                    inPage
+                      ? (e) => {
+                          e.preventDefault();
+                          followHash(src.href);
+                        }
+                      : undefined
+                  }
+                  className="group/proof flex items-start gap-3 rounded-xl border border-line bg-[var(--bg)] px-4 py-3 transition-colors hover:border-accent/60"
+                >
+                  <span className="mt-1.5 size-2 shrink-0 rounded-full bg-gradient-to-br from-accent to-accent-2" />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="text-sm font-semibold">{src.label}</span>
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-muted">{src.kind}</span>
+                    </span>
+                    <span className="mt-0.5 block text-sm text-muted text-pretty">{how}</span>
+                  </span>
+                  <ArrowUpRight className="mt-1 size-4 shrink-0 text-accent transition-transform group-hover/proof:translate-x-0.5 group-hover/proof:-translate-y-0.5" />
+                </a>
+              </motion.li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export default function Skills() {
+  const reduce = useReducedMotion();
+  const [group, setGroup] = useState(skills[0].group);
+  const [skill, setSkill] = useState('Python');
+  const panelRef = useRef(null);
+  const items = skills.find((g) => g.group === group).items;
+
+  // Tags elsewhere on the page (experience, project stacks) open a skill here.
+  useEffect(() => {
+    const onSkill = (e) => {
+      setGroup(groupOf[e.detail]);
+      setSkill(e.detail);
+    };
+    window.addEventListener(SKILL_EVENT, onSkill);
+    return () => window.removeEventListener(SKILL_EVENT, onSkill);
+  }, []);
+
+  const pick = (s) => {
+    setSkill(s);
+    // On narrow screens the panel sits below the list, so bring it into view.
+    const el = panelRef.current;
+    if (el && window.matchMedia('(max-width: 1023px)').matches) {
+      const r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.75) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    }
+  };
+
   return (
     <Section
       id="skills"
       index="04"
       eyebrow="Skills"
-      title="The toolkit"
-      intro="Languages, platforms and practices I use on real work, not just in coursework."
+      title="The toolkit, with receipts"
+      intro={`Pick any skill to see where I've used it. ${provenCount} of ${totalCount} link to real work on this site.`}
     >
-      <div
-        className="relative -mx-5 mb-12 overflow-hidden py-2 sm:-mx-8 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
-        aria-hidden
-      >
-        <div className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
-          {[...marquee, ...marquee].map((t, i) => (
-            <span key={i} className="rounded-full border border-line bg-elev px-5 py-2.5 font-display text-lg font-semibold whitespace-nowrap sm:text-xl">
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((g, i) => (
-          <Reveal key={g.group} delay={(i % 3) * 0.08} className="card spotlight p-6">
-            <h3 className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-              <span className="size-1.5 rounded-full bg-accent" />
-              {g.group}
-            </h3>
-            <ul className="flex flex-wrap gap-2">
-              {g.items.map((s) => (
-                <li
-                  key={s}
-                  className="cursor-default rounded-lg border border-line px-3 py-1.5 text-sm transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+      <Reveal className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+        <div className="card p-5 sm:p-6">
+          <div role="tablist" aria-label="Skill groups" className="flex flex-wrap gap-1.5">
+            {skills.map((g) => {
+              const on = g.group === group;
+              return (
+                <button
+                  key={g.group}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  aria-controls="skills-list"
+                  onClick={() => setGroup(g.group)}
+                  className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+                    on ? 'text-on-accent' : 'text-muted hover:text-[var(--fg)]'
+                  }`}
                 >
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        ))}
-      </div>
+                  {on && (
+                    <motion.span
+                      layoutId="skill-tab"
+                      className="absolute inset-0 rounded-full bg-accent"
+                      transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative">{g.group}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <ul id="skills-list" role="tabpanel" aria-label={group} className="mt-5 flex flex-wrap gap-2">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {items.map((s, i) => {
+                const n = skillProof[s]?.length ?? 0;
+                const on = s === skill;
+                return (
+                  <motion.li
+                    key={s}
+                    layout={!reduce}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: reduce ? 0 : 0.25, delay: reduce ? 0 : i * 0.02 }}
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => pick(s)}
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition duration-200 hover:-translate-y-0.5 ${
+                        on ? 'border-accent bg-accent/15 text-accent' : 'border-line hover:border-accent hover:text-accent'
+                      }`}
+                    >
+                      {s}
+                      {n > 0 && (
+                        <span className="grid min-w-4 place-items-center rounded-full bg-[var(--line)] px-1 font-mono text-[10px] leading-4 text-muted">
+                          {n}
+                        </span>
+                      )}
+                    </button>
+                  </motion.li>
+                );
+              })}
+            </AnimatePresence>
+          </ul>
+          <p className="mt-5 font-mono text-[11px] text-muted">The number on a skill is how many places on this site show it in use.</p>
+        </div>
+
+        <div ref={panelRef} className="card spotlight relative overflow-hidden p-5 sm:p-7 lg:min-h-[22rem]" aria-live="polite">
+          <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-accent/15 blur-3xl" />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={skill}
+              className="relative"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, x: -16 }}
+              transition={{ duration: reduce ? 0.1 : 0.3, ease }}
+            >
+              <Proof skill={skill} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </Reveal>
     </Section>
   );
 }
