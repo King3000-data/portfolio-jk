@@ -1,139 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useInView } from 'motion/react';
-import { useRef } from 'react';
+import CovidInsight from './insights/CovidInsight';
+import RfmInsight from './insights/RfmInsight';
 import ResponsiveDemo from './demos/ResponsiveDemo';
 import SlateDemo from './demos/SlateDemo';
-
-// Small animated charts drawn from the real numbers in each project's write-up.
-const ease = [0.22, 1, 0.36, 1];
-
-function useOnce() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
-  return [ref, inView];
-}
-
-function Frame({ title, children, foot }) {
-  return (
-    <div className="flex h-full flex-col justify-center gap-3 p-5 sm:p-6" aria-hidden>
-      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{title}</p>
-      {children}
-      {foot && <p className="font-mono text-[10px] text-muted">{foot}</p>}
-    </div>
-  );
-}
-
-function HBars({ rows, max, format, colors }) {
-  const [ref, inView] = useOnce();
-  return (
-    <ul ref={ref} className="space-y-2.5">
-      {rows.map((r, i) => (
-        <li key={r.label} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-2 text-[11px]">
-          <span className="truncate font-medium">{r.label}</span>
-          <span className="h-2.5 overflow-hidden rounded-full bg-[var(--line)]">
-            <motion.span
-              className={`block h-full origin-left rounded-full ${colors?.[i] ?? 'bg-gradient-to-r from-accent to-accent-2'}`}
-              style={{ width: `${(r.value / max) * 100}%` }}
-              initial={{ scaleX: 0 }}
-              animate={inView ? { scaleX: 1 } : {}}
-              transition={{ duration: 1, delay: 0.1 + i * 0.12, ease }}
-            />
-          </span>
-          <span className="font-mono text-muted">{format(r.value)}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function RfmVisual() {
-  // Share of customers vs share of revenue per segment (corrected report).
-  const [ref, inView] = useOnce();
-  const segs = [
-    { label: 'Champions', customers: 16, revenue: 64 },
-    { label: 'Needs attention', customers: 28, revenue: 24 },
-    { label: 'New / promising', customers: 19, revenue: 5 },
-    { label: 'Lapsed', customers: 38, revenue: 7 },
-  ];
-  return (
-    <Frame title="Share of customers vs share of revenue" foot="4,320 customers · K-Means · checked on unseen data">
-      <ul ref={ref} className="space-y-1.5">
-        {segs.map((sg, i) => (
-          <li key={sg.label} className="grid grid-cols-[6.25rem_1fr] items-center gap-2 text-[11px]">
-            <span className="font-medium leading-tight">{sg.label}</span>
-            <span className="space-y-0.5">
-              {[
-                ['customers', sg.customers, 'bg-[var(--muted)]/50'],
-                ['revenue', sg.revenue, 'bg-gradient-to-r from-accent to-accent-2'],
-              ].map(([k, v, c]) => (
-                <span key={k} className="flex items-center gap-2">
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--line)]">
-                    <motion.span
-                      className={`block h-full origin-left rounded-full ${c}`}
-                      style={{ width: `${v}%` }}
-                      initial={{ scaleX: 0 }}
-                      animate={inView ? { scaleX: 1 } : {}}
-                      transition={{ duration: 1, delay: 0.1 + i * 0.12, ease }}
-                    />
-                  </span>
-                  <span className="w-16 font-mono text-[10px] leading-none text-muted">
-                    {v}% {k === 'revenue' ? 'rev' : 'cust'}
-                  </span>
-                </span>
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </Frame>
-  );
-}
-
-export function CovidVisual() {
-  const [ref, inView] = useOnce();
-  const share = 75;
-  const r = 34;
-  const c = 2 * Math.PI * r;
-  return (
-    <Frame title="U.S. COVID-19 deaths by age, 2020–2022" foot="1.09M deaths · Page's L trend, Friedman, Wilcoxon">
-      <div ref={ref} className="flex items-center gap-5">
-        <svg viewBox="0 0 90 90" className="size-24 shrink-0 -rotate-90 sm:size-28">
-          <circle cx="45" cy="45" r={r} fill="none" stroke="var(--line)" strokeWidth="12" />
-          <motion.circle
-            cx="45"
-            cy="45"
-            r={r}
-            fill="none"
-            stroke="var(--color-accent)"
-            strokeWidth="12"
-            strokeLinecap="round"
-            strokeDasharray={c}
-            initial={{ strokeDashoffset: c }}
-            animate={inView ? { strokeDashoffset: c * (1 - share / 100) } : {}}
-            transition={{ duration: 1.4, ease }}
-          />
-        </svg>
-        <ul className="space-y-2 text-[11px]">
-          <li className="flex items-center gap-2">
-            <span className="size-2.5 rounded-full bg-accent" />
-            <span>
-              <b className="font-display text-base">75%</b> aged 65 and older
-            </span>
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="size-2.5 rounded-full bg-[var(--line)] ring-1 ring-[var(--muted)]/40" />
-            <span>
-              <b className="font-display text-base">25%</b> under 65
-            </span>
-          </li>
-          <li className="pt-1 font-mono text-muted">Pneumonia on 47% of certificates</li>
-        </ul>
-      </div>
-    </Frame>
-  );
-}
 
 function BrowserChrome({ children, url }) {
   return (
@@ -164,8 +35,8 @@ export function ScreenshotVisual({ src, alt, url }) {
 }
 
 export const visuals = {
-  rfm: RfmVisual,
-  covid: CovidVisual,
+  rfm: RfmInsight,
+  covid: CovidInsight,
   crm: SlateDemo,
   web: ResponsiveDemo,
 };

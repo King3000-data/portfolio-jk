@@ -1,41 +1,20 @@
 'use client';
 
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import CountUp from './CountUp';
 import { ArrowUpRight } from './Icons';
 import { ScreenshotVisual, visuals } from './ProjectVisuals';
 import SkillTag from './SkillTag';
 import VantrelGallery from './VantrelGallery';
-import useReducedMotion from '@/lib/useReducedMotion';
+
+const external = (href) => !href.startsWith('/projects/');
 
 export default function ProjectCard({ project }) {
-  const reduce = useReducedMotion();
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 200, damping: 20 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 200, damping: 20 });
   const Visual = project.visual ? visuals[project.visual] : null;
-  // Cards with a hands-on demo stay flat so their buttons don't move under the pointer.
-  const tilt = !reduce && !project.gallery && !['crm', 'web'].includes(project.visual);
-
-  const onMove = (e) => {
-    if (!tilt || e.pointerType !== 'mouse') return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const reset = () => {
-    mx.set(0);
-    my.set(0);
-  };
+  const [primary, ...more] = project.links;
 
   return (
-    <motion.article
-      className="card spotlight group flex h-full flex-col overflow-hidden transition-colors hover:border-accent/40 [transform-style:preserve-3d]"
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-    >
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-gradient-to-br from-accent/10 via-transparent to-accent-2/10">
+    <article className="card spotlight group flex h-full flex-col overflow-hidden transition-colors hover:border-accent/40">
+      <div className="relative h-64 overflow-hidden border-b border-line bg-gradient-to-br from-accent/10 via-transparent to-accent-2/10">
         {project.gallery === 'vantrel' ? (
           <VantrelGallery />
         ) : project.image ? (
@@ -44,16 +23,37 @@ export default function ProjectCard({ project }) {
           Visual && <Visual />
         )}
       </div>
+
       <div className="flex flex-1 flex-col p-6">
         <p className="mb-1.5 font-mono text-[11px] uppercase tracking-widest text-accent">{project.kind}</p>
         <h3 className="font-display text-xl font-bold">{project.name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted text-pretty">{project.summary}</p>
-        {project.finding && (
-          <p className="mt-4 border-l-2 border-accent pl-3 text-sm leading-relaxed text-pretty">
-            <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-widest text-accent">Result</span>
-            {project.finding}
-          </p>
+
+        {project.stats ? (
+          <dl className="mt-5 grid grid-cols-3 gap-2">
+            {project.stats.map((s) => (
+              <div key={s.label} className="rounded-xl border border-line bg-[var(--bg)]/60 px-2.5 py-3">
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-lg leading-none font-bold sm:text-xl">
+                  <span className="text-gradient">
+                    <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} duration={1.6} />
+                  </span>
+                </dd>
+                <dd aria-hidden className="mt-1.5 text-[10.5px] leading-snug text-muted text-pretty">
+                  {s.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          project.finding && (
+            <p className="mt-4 border-l-2 border-accent pl-3 text-sm leading-relaxed text-pretty">
+              <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-widest text-accent">Result</span>
+              {project.finding}
+            </p>
+          )
         )}
+
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
           {project.stack.map((t) => (
             <li key={t}>
@@ -61,18 +61,28 @@ export default function ProjectCard({ project }) {
             </li>
           ))}
         </ul>
-        {project.links.length > 0 ? (
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4">
-            {project.links.map((l) => (
+
+        {primary ? (
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+            <a
+              href={primary.href}
+              target={external(primary.href) ? '_blank' : undefined}
+              rel={external(primary.href) ? 'noopener' : undefined}
+              className="group/cta inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-accent to-accent-2 px-4 py-2 text-sm font-semibold text-on-accent shadow-lg shadow-accent/20 transition-transform hover:-translate-y-0.5"
+            >
+              {primary.label}
+              <ArrowUpRight className="size-3.5 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+            </a>
+            {more.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                target={l.href.startsWith('/projects/') ? undefined : '_blank'}
-                rel={l.href.startsWith('/projects/') ? undefined : 'noopener'}
-                className="group/link inline-flex items-center gap-1 text-sm font-semibold text-accent"
+                target={external(l.href) ? '_blank' : undefined}
+                rel={external(l.href) ? 'noopener' : undefined}
+                className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent"
               >
                 {l.label}
-                <ArrowUpRight className="size-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                <ArrowUpRight className="size-3" />
               </a>
             ))}
           </div>
@@ -80,6 +90,6 @@ export default function ProjectCard({ project }) {
           project.note && <p className="mt-5 border-t border-line pt-4 text-xs text-muted">{project.note}</p>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }
