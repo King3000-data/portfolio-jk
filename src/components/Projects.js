@@ -6,6 +6,7 @@ import { featuredProject, projectAreas, projects } from '@/data/content';
 import { PROJECT_EVENT } from '@/lib/links';
 import useReducedMotion from '@/lib/useReducedMotion';
 import FeaturedProject from './FeaturedProject';
+import NextCard from './NextCard';
 import ProjectCard from './ProjectCard';
 import Reveal from './Reveal';
 import Section from './Section';
@@ -101,6 +102,20 @@ export default function Projects() {
               </Reveal>
             </motion.li>
           ))}
+          {area === 'all' && (
+            <motion.li
+              key="next"
+              layout={!reduce}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={t}
+            >
+              <Reveal className="h-full" delay={0.16}>
+                <NextCard />
+              </Reveal>
+            </motion.li>
+          )}
         </AnimatePresence>
       </motion.ul>
     </Section>

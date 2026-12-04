@@ -196,6 +196,11 @@ export const projects = [
       'Led the technical build of a university CRM rollout: student search, check-in, appointment queues and advising notes, plus scheduling with calendar routing and duplicate-appointment controls.',
     visual: 'crm',
     finding: 'Turned advisor requirements into portals used for daily advising, with duplicate-appointment controls built in.',
+    stats: [
+      { value: 4, label: 'advising tools: search, check-in, queues, notes' },
+      { text: 'Daily', label: 'used by advisors for advising' },
+      { text: 'Built in', label: 'duplicate-appointment controls' },
+    ],
     stack: ['Slate CRM', 'Liquid', 'SQL', 'JavaScript'],
     links: [],
     note: 'Internal university system, so no public link.',
@@ -206,9 +211,14 @@ export const projects = [
     areas: ['web'],
     kind: 'Full-stack application',
     summary:
-      'Vantrel is a storefront plus an admin dashboard and CMS, with sales and revenue charts, Stripe checkout and Clerk sign-in. The admin is built to run multiple stores; the live demo runs one.',
+      'A storefront plus an admin dashboard and CMS, with sales and revenue charts, Stripe checkout and Clerk sign-in. The admin can run multiple stores; the live demo runs one.',
     gallery: 'vantrel',
     finding: 'Two deployed apps working together: every product, price and photo is managed in the admin and served to the store through a public REST API. Visitors can check out with a Stripe test card and explore the admin without signing in.',
+    stats: [
+      { value: 2, label: 'deployed apps sharing one REST API' },
+      { text: 'Stripe', label: 'checkout with a test card' },
+      { text: 'Open', label: 'admin demo, no sign-in needed' },
+    ],
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Stripe', 'Clerk', 'Cloudinary'],
     links: [
       { label: 'Live store', href: 'https://ecommerce-store-jk.vercel.app' },
@@ -225,6 +235,11 @@ export const projects = [
       'Designed and built from scratch: responsive on every screen, animated with Motion, respects reduced-motion settings and loads fast.',
     visual: 'web',
     finding: 'One content file drives every section, so updating the site never means touching components.',
+    stats: [
+      { value: 1, label: 'content file drives every section' },
+      { value: 2, label: 'themes, light and dark' },
+      { text: 'Static', label: 'pages with optimized images' },
+    ],
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Motion'],
     links: [{ label: 'Code', href: 'https://github.com/King3000-data/portfolio-jk' }],
   },

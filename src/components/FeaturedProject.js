@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useInView } from 'motion/react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { featuredProject as p } from '@/data/content';
 import CleaningDemo from './CleaningDemo';
 import { ArrowUpRight } from './Icons';
@@ -122,6 +122,34 @@ function ModelCurve() {
   );
 }
 
+// On phones only the first point shows until the visitor asks for the rest.
+function Points({ points }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <ul className="mt-7 space-y-3">
+        {points.map((pt, i) => (
+          <li key={pt} className={`gap-3 text-sm leading-relaxed text-muted sm:flex ${i > 0 && !open ? 'hidden' : 'flex'}`}>
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+            <span className="text-pretty">{pt}</span>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-accent sm:hidden"
+      >
+        {open ? 'Show less' : `Show ${points.length - 1} more`}
+        <span aria-hidden className={`transition-transform ${open ? 'rotate-180' : ''}`}>
+          ▾
+        </span>
+      </button>
+    </>
+  );
+}
+
 export default function FeaturedProject() {
   return (
     <Reveal className="card spotlight relative overflow-hidden p-6 sm:p-10">
@@ -145,14 +173,7 @@ export default function FeaturedProject() {
             ))}
           </dl>
 
-          <ul className="mt-7 space-y-3">
-            {p.points.map((pt) => (
-              <li key={pt} className="flex gap-3 text-sm leading-relaxed text-muted">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                <span className="text-pretty">{pt}</span>
-              </li>
-            ))}
-          </ul>
+          <Points points={p.points} />
           {p.links.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-3">
               {p.links.map((l) => (
@@ -187,7 +208,7 @@ export default function FeaturedProject() {
             <div className="rounded-2xl border border-line surface-2 p-5">
               <SpeedRace />
             </div>
-            <div className="rounded-2xl border border-line surface-2 p-5">
+            <div className="rounded-2xl border border-line surface-2 p-5 max-sm:hidden">
               <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">Explainable ML</p>
               <ModelCurve />
             </div>
