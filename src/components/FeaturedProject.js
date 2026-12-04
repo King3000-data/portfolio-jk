@@ -6,6 +6,7 @@ import { featuredProject as p } from '@/data/content';
 import CleaningDemo from './CleaningDemo';
 import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
+import SkillTag from './SkillTag';
 import useReducedMotion from '@/lib/useReducedMotion';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -170,8 +171,8 @@ export default function FeaturedProject() {
           )}
           <ul className="mt-6 flex flex-wrap gap-2">
             {p.stack.map((t) => (
-              <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs">
-                {t}
+              <li key={t}>
+                <SkillTag tag={t} className="block rounded-full border border-line px-3 py-1 font-mono text-xs" />
               </li>
             ))}
           </ul>

@@ -1,11 +1,47 @@
 'use client';
 
 import { motion, useScroll, useSpring } from 'motion/react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { experience } from '@/data/content';
 import { Anchor, Briefcase, MapPin } from './Icons';
 import Reveal from './Reveal';
 import Section from './Section';
+import SkillTag from './SkillTag';
+
+const PREVIEW = 2;
+
+function Points({ points }) {
+  const [open, setOpen] = useState(false);
+  const extra = points.length - PREVIEW;
+  return (
+    <>
+      <ul className="mt-5 space-y-3">
+        {points.map((p, i) => (
+          <li
+            key={p}
+            className={`gap-3 text-sm leading-relaxed text-muted sm:flex sm:text-base ${i >= PREVIEW && !open ? 'hidden' : 'flex'}`}
+          >
+            <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+            <span className="text-pretty">{p}</span>
+          </li>
+        ))}
+      </ul>
+      {extra > 0 && (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-accent sm:hidden"
+        >
+          {open ? 'Show less' : `Show ${extra} more`}
+          <span aria-hidden className={`transition-transform ${open ? 'rotate-180' : ''}`}>
+            ▾
+          </span>
+        </button>
+      )}
+    </>
+  );
+}
 
 export default function Experience() {
   const ref = useRef(null);
@@ -56,18 +92,11 @@ export default function Experience() {
                       {job.place}
                     </span>
                   </p>
-                  <ul className="mt-5 space-y-3">
-                    {job.points.map((p) => (
-                      <li key={p} className="flex gap-3 text-sm leading-relaxed text-muted sm:text-base">
-                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                        <span className="text-pretty">{p}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Points points={job.points} />
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {job.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
-                        {t}
+                      <li key={t}>
+                        <SkillTag tag={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted" />
                       </li>
                     ))}
                   </ul>

@@ -115,6 +115,8 @@ export const experience = [
 
 export const featuredProject = {
   name: 'Data Workbench',
+  slug: 'data-workbench',
+  areas: ['data', 'web'],
   tagline: 'A local analytics app that replaced a pile of one-off scripts.',
   summary:
     'Built for real university retention reporting: clean, join, visualize and model Excel and CSV data in one place, with results verified against the original scripts.',
@@ -145,6 +147,8 @@ export const featuredProject = {
 export const projects = [
   {
     name: 'RFM Customer Segmentation',
+    slug: 'rfm',
+    areas: ['data'],
     kind: 'Machine learning',
     summary:
       'Clusters 4,320 customers from 540K transactions with RFM features and K-Means, names each segment with an action, and validates them on 90 days of unseen data.',
@@ -159,6 +163,8 @@ export const projects = [
   },
   {
     name: 'COVID-19 Mortality Variations',
+    slug: 'covid',
+    areas: ['data'],
     kind: 'Statistical analysis',
     summary:
       'Tests three hypotheses on 1.09M U.S. COVID-19 deaths from 2020 to 2022: age, year and contributing conditions.',
@@ -173,6 +179,8 @@ export const projects = [
   },
   {
     name: 'Slate Student Success Portals',
+    slug: 'slate',
+    areas: ['systems'],
     kind: 'Systems implementation',
     summary:
       'Led the technical build of a university CRM rollout: student search, check-in, appointment queues and advising notes, plus scheduling with calendar routing and duplicate-appointment controls.',
@@ -184,6 +192,8 @@ export const projects = [
   },
   {
     name: 'Vantrel: Multi-Store Commerce',
+    slug: 'vantrel',
+    areas: ['web'],
     kind: 'Full-stack application',
     summary:
       'Vantrel is a storefront plus an admin dashboard and CMS, with sales and revenue charts, Stripe checkout and Clerk sign-in. The admin is built to run multiple stores; the live demo runs one.',
@@ -198,6 +208,8 @@ export const projects = [
   },
   {
     name: 'This Portfolio',
+    slug: 'portfolio',
+    areas: ['web'],
     kind: 'Front-end',
     summary:
       'Designed and built from scratch: responsive on every screen, animated with Motion, respects reduced-motion settings and loads fast.',
@@ -259,3 +271,131 @@ export const education = [
     honor: 'Magna Cum Laude',
   },
 ];
+
+// Filters above the project grid. A project shows under every area it lists.
+export const projectAreas = [
+  { id: 'all', label: 'All' },
+  { id: 'data', label: 'Data & ML' },
+  { id: 'web', label: 'Software & web' },
+  { id: 'systems', label: 'Systems' },
+];
+
+// Where each skill shows up on this site. Keys in `proofSources` are the places;
+// `skillProof` pairs a skill with those places and one line on how it was used.
+export const proofSources = {
+  lamar: { label: 'Lamar University', kind: 'Current role', href: '#experience' },
+  navy: { label: 'U.S. Navy', kind: 'Military service', href: '#experience' },
+  'data-workbench': { label: 'Data Workbench', kind: 'Featured build', href: '#project-data-workbench' },
+  rfm: { label: 'RFM Customer Segmentation', kind: 'Project page', href: '/projects/rfm' },
+  covid: { label: 'COVID-19 Mortality Variations', kind: 'Project page', href: '/projects/covid' },
+  slate: { label: 'Slate Student Success Portals', kind: 'Systems project', href: '#project-slate' },
+  vantrel: { label: 'Vantrel', kind: 'Full-stack project', href: '#project-vantrel' },
+  portfolio: { label: 'This Portfolio', kind: 'Front-end project', href: '#project-portfolio' },
+};
+
+export const skillProof = {
+  Python: [
+    ['data-workbench', '13,000+ lines with 540+ automated tests'],
+    ['lamar', 'Automates cleaning, ID normalization and report updates'],
+    ['rfm', 'Feature engineering and K-Means with scikit-learn'],
+    ['covid', 'Rank-based hypothesis tests with SciPy'],
+  ],
+  SQL: [
+    ['lamar', 'Queries, reports and automated alerts for daily advising'],
+    ['data-workbench', 'DuckDB SQL over cleaned Excel and CSV files'],
+    ['slate', 'Queries behind the portals and queues'],
+  ],
+  JavaScript: [
+    ['portfolio', 'Every component on this site'],
+    ['data-workbench', 'Interactive charts and dashboards'],
+    ['slate', 'Front-end behavior in the portals'],
+  ],
+  HTML: [
+    ['portfolio', 'Semantic, accessible markup'],
+    ['vantrel', 'Storefront and admin pages'],
+  ],
+  CSS: [
+    ['portfolio', 'Theme tokens for light and dark mode'],
+    ['vantrel', 'Responsive layouts across both apps'],
+  ],
+  Liquid: [['slate', 'Templates for the portal pages']],
+  PowerShell: [['lamar', 'Scripts that remove manual reporting steps']],
+  pandas: [
+    ['data-workbench', 'Cleaning, joining and type detection'],
+    ['rfm', 'Rolled 540K transactions up into customer features'],
+    ['covid', 'Reshaped 1.09M deaths by state, age and year'],
+  ],
+  NumPy: [['data-workbench', 'Logistic regression written from scratch']],
+  DuckDB: [['data-workbench', 'The in-app SQL engine']],
+  openpyxl: [['data-workbench', 'Formatted Excel report output']],
+  Playwright: [['lamar', 'Browser automation for repetitive tasks']],
+  React: [
+    ['vantrel', 'Store and admin interfaces'],
+    ['portfolio', 'Interactive sections like this one'],
+  ],
+  'Next.js': [
+    ['vantrel', 'Two deployed apps sharing a REST API'],
+    ['portfolio', 'App Router, static pages and image optimization'],
+  ],
+  'Tailwind CSS': [
+    ['vantrel', 'Styling for the store and admin'],
+    ['portfolio', 'Design system for this site'],
+  ],
+  'Power BI': [['lamar', 'Enrollment and retention reporting']],
+  'Excel & Power Query': [['data-workbench', 'Reads messy Excel files and writes Excel reports']],
+  Argos: [['lamar', 'University reporting']],
+  'Slate Student Success': [
+    ['lamar', 'Led the technical build of the CRM'],
+    ['slate', 'Search, check-in, queues and advising notes'],
+  ],
+  CRM: [
+    ['slate', 'Record identity and duplicate-appointment controls'],
+  ],
+  'Web portals': [['slate', 'Advisor-facing portals used daily']],
+  ETL: [['data-workbench', 'Ingest, clean, join and export in one pipeline']],
+  'Data cleaning': [
+    ['data-workbench', 'Automatic type detection and standardization'],
+    ['lamar', 'ID normalization for reporting'],
+  ],
+  'Data quality & validation': [
+    ['data-workbench', 'SHA-256 checksums and comparison tests'],
+    ['navy', 'Fuel samples tested against specification limits'],
+  ],
+  'Record matching': [
+    ['lamar', 'Resolved record identity issues in the CRM'],
+    ['data-workbench', 'Fills gaps from related files'],
+  ],
+  'Statistical analysis': [
+    ['covid', "Page's L, Friedman and Wilcoxon tests"],
+    ['rfm', 'Silhouette and Davies-Bouldin model selection'],
+  ],
+  'Predictive modeling': [['data-workbench', 'Flags at-risk students']],
+  'Logistic regression': [['data-workbench', 'Regularized, cross-validated and calibrated']],
+  'Machine learning': [
+    ['data-workbench', 'Explainable model with fairness checks'],
+    ['rfm', 'Clustering checked on 90 days of unseen data'],
+  ],
+  Forecasting: [['data-workbench', 'Forecasting built into the app']],
+  Dashboards: [
+    ['data-workbench', 'Interactive dashboards'],
+    ['lamar', 'Power BI retention reporting'],
+  ],
+  SDLC: [
+    ['data-workbench', 'Designed, built, tested and shipped solo'],
+    ['slate', 'From requirements to working portals'],
+  ],
+  'Requirements gathering': [['slate', 'Turned advisor requirements into portals']],
+  'Stakeholder communication': [
+    ['lamar', 'Stakeholder requirements for the CRM rollout'],
+    ['navy', 'Coordinated flight crews and maintenance teams'],
+  ],
+  'Unit testing': [['data-workbench', '540+ automated tests']],
+  Documentation: [['navy', 'Helped write training guides']],
+  Troubleshooting: [
+    ['navy', 'Diagnosed faults on fueling equipment'],
+    ['lamar', 'Resolved record identity issues'],
+  ],
+};
+
+// Tags elsewhere on the site that open a skill under a different name.
+export const skillAliases = { 'Slate CRM': 'Slate Student Success' };
