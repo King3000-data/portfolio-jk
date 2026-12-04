@@ -13,7 +13,7 @@ export default function ProjectCard({ project }) {
   const [primary, ...more] = project.links;
 
   return (
-    <article className="card spotlight group flex h-full flex-col overflow-hidden transition-colors hover:border-accent/40">
+    <article className="card spotlight glow-border group flex h-full flex-col overflow-hidden transition-colors hover:border-accent/40">
       <div className="relative h-64 overflow-hidden border-b border-line bg-gradient-to-br from-accent/10 via-transparent to-accent-2/10">
         {project.gallery === 'vantrel' ? (
           <VantrelGallery />

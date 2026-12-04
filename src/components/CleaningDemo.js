@@ -25,7 +25,7 @@ const notes = [
   'ID and email filled from a related file',
 ];
 
-export default function CleaningDemo() {
+export default function CleaningDemo({ bare = false }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -25% 0px' });
   const reduce = useReducedMotion();
@@ -42,10 +42,10 @@ export default function CleaningDemo() {
   const rows = cleaned ? clean : raw;
 
   return (
-    <div ref={ref} className="rounded-2xl border border-line surface-2 p-4 sm:p-5">
+    <div ref={ref} className={bare ? '' : 'rounded-2xl border border-line surface-2 p-4 sm:p-5'}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">Try it · automatic cleaning</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-muted">{bare ? 'Messy rows in, clean rows out' : 'Try it · automatic cleaning'}</p>
           <p className="mt-1 text-xs text-muted">Fictional sample rows. No real student data.</p>
         </div>
         <div role="group" aria-label="Show raw or cleaned data" className="relative flex rounded-full border border-line p-1 text-xs font-semibold">
@@ -61,7 +61,7 @@ export default function CleaningDemo() {
                 setTouched(true);
                 setCleaned(val);
               }}
-              className={`relative z-10 rounded-full px-4 py-1.5 transition-colors ${cleaned === val ? 'text-on-accent' : 'text-muted hover:text-[var(--fg)]'}`}
+              className={`relative z-10 cursor-pointer rounded-full px-4 py-1.5 transition-colors ${cleaned === val ? 'text-on-accent' : 'text-muted hover:text-[var(--fg)]'}`}
             >
               {cleaned === val && (
                 <motion.span

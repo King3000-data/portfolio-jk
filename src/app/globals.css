@@ -223,3 +223,39 @@ body::after {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+/* Animated gradient edge on project cards: on hover with a mouse, always on touch screens. */
+@property --edge {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--edge), transparent 0 62%, var(--color-accent), var(--color-accent-2), var(--color-accent-3), transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  animation: edge-spin 5s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+.glow-border:hover::after {
+  opacity: 1;
+}
+@media (hover: none) {
+  .glow-border::after {
+    opacity: 0.7;
+  }
+}
+@keyframes edge-spin {
+  to {
+    --edge: 360deg;
+  }
+}
