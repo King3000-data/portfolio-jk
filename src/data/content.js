@@ -122,7 +122,12 @@ export const featuredProject = {
     'Built for real university retention reporting: clean, join, visualize and model Excel and CSV data in one place, with results verified against the original scripts.',
   stack: ['Python', 'pandas', 'NumPy', 'DuckDB', 'JavaScript'],
   // Public edition with sample data only; no real student records.
-  links: [{ label: 'View the code', href: 'https://github.com/King3000-data/data-workbench' }],
+  // The full app, running only on its built-in made-up samples (uploads off). Free hosting sleeps when idle.
+  app: { href: 'https://data-workbench-demo.onrender.com', note: 'Made-up sample data only. May take a minute to wake up.' },
+  links: [
+    { label: 'Open the full app', href: 'https://data-workbench-demo.onrender.com' },
+    { label: 'View the code', href: 'https://github.com/King3000-data/data-workbench' },
+  ],
   pipeline: [
     // `step` is the demo tab each pipeline step opens (0 Predict, 1 Risk list, 2 Analyze, 3 Clean).
     { label: 'Ingest', detail: 'Excel & CSV', step: 3 },

@@ -153,7 +153,7 @@ export default function FeaturedProject() {
         </div>
 
         <div className="lg:col-span-2 lg:row-start-3 lg:mt-10">
-          <Studio step={step} setStep={setStep} />
+          <Studio step={step} setStep={setStep} app={p.app} />
         </div>
 
         <div className="lg:col-start-1 lg:row-start-2">
@@ -170,13 +170,15 @@ export default function FeaturedProject() {
           <Points points={p.points} />
           {p.links.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-3">
-              {p.links.map((l) => (
+              {p.links.map((l, i) => (
                 <a
                   key={l.href}
                   href={l.href}
                   target="_blank"
                   rel="noopener"
-                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-2 px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:-translate-y-0.5"
+                  className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5 ${
+                    i === 0 ? 'bg-gradient-to-r from-accent to-accent-2 text-on-accent' : 'border border-line hover:border-accent/60'
+                  }`}
                 >
                   {l.label}
                   <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
