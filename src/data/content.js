@@ -137,7 +137,11 @@ export const featuredProject = {
   stack: ['Python', 'pandas', 'NumPy', 'DuckDB', 'JavaScript'],
   // Public edition with sample data only; no real student records.
   // The full app, running only on its built-in made-up samples (uploads off). Free hosting sleeps when idle.
-  app: { href: 'https://data-workbench-demo.onrender.com', note: 'Made-up sample data only. May take a minute to wake up.' },
+  app: {
+    href: 'https://data-workbench-demo.onrender.com',
+    // Pinged once when the demo scrolls into view so the sleeping host is awake by the time someone clicks.
+    wake: 'https://data-workbench-demo.onrender.com/healthz',
+    note: 'Made-up sample data only. May take a minute to wake up.' },
   links: [
     { label: 'Open the full app', href: 'https://data-workbench-demo.onrender.com' },
     { label: 'View the code', href: 'https://github.com/King3000-data/data-workbench' },
