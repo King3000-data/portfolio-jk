@@ -22,9 +22,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Stats />
-        <About />
-        <Experience />
         <Projects />
+        <Experience />
+        <About />
         <Skills />
         <Education />
         <Contact />

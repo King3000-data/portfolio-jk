@@ -15,12 +15,26 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/jarednking/',
   github: 'https://github.com/King3000-data',
   resume: '/Jared_King_Resume.pdf',
+  // What Jared is looking for: remote roles that fit an M.S. and B.B.A. in MIS plus his work so far.
+  openTo: {
+    where: 'Remote',
+    roles: [
+      'Data Analyst',
+      'Data Engineer',
+      'Analytics Engineer',
+      'BI Developer',
+      'Software Engineer',
+      'Python Developer',
+      'Systems Analyst',
+      'CRM / Business Systems Analyst',
+    ],
+  },
 };
 
 export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -36,7 +50,7 @@ export const focusAreas = [
   },
   {
     title: 'Software engineering',
-    body: 'A 13,000-line Python application with 540+ automated tests, checksummed outputs and a 15× speedup.',
+    body: 'Python tools built like products: automated tests, checksummed outputs and results verified against the old process.',
     icon: 'code',
   },
   {
@@ -62,7 +76,7 @@ export const focusAreas = [
 ];
 
 export const stats = [
-  { value: 3, suffix: '+', label: 'Years in analytics & reporting' },
+  { value: 3, suffix: '', label: 'Years in analytics, reporting & automation' },
   { value: 13000, suffix: '+', label: 'Lines of Python in Data Workbench' },
   { value: 540, suffix: '+', label: 'Automated tests behind it' },
   { value: 15, suffix: '×', label: 'Faster cleaning on 200K-row runs' },
@@ -144,9 +158,9 @@ export const featuredProject = {
   ],
   speed: { beforeSeconds: 180, afterSeconds: 12, rows: '200,000' },
   metrics: [
-    { value: '13K+', label: 'lines of Python' },
-    { value: '540+', label: 'automated tests' },
+    { value: '7', label: 'industries in the demo' },
     { value: '5-fold', label: 'cross-validation' },
+    { value: 'Verified', label: 'against the old scripts' },
   ],
 };
 

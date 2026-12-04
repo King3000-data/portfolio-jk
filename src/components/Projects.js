@@ -32,7 +32,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      index="03"
+      index="01"
       eyebrow="Projects"
       title="Things I've built and shipped"
       intro="Analytics, machine learning, systems and full-stack web. Each one links to the live work, the write-up or the code where it can be public."

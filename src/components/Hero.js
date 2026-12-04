@@ -162,6 +162,9 @@ export default function Hero() {
             <span className="inline-flex items-center gap-1.5 text-sm">
               <MapPin className="size-4" /> {site.location}
             </span>
+            <a href="#contact" className="rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 transition hover:bg-emerald-400/25 dark:text-emerald-300">
+              Open to {site.openTo.where.toLowerCase()}
+            </a>
           </motion.div>
         </div>
 

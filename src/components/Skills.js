@@ -11,8 +11,6 @@ import Section from './Section';
 
 const ease = [0.22, 1, 0.36, 1];
 const groupOf = Object.fromEntries(skills.flatMap((g) => g.items.map((s) => [s, g.group])));
-const provenCount = Object.keys(skillProof).length;
-const totalCount = Object.keys(groupOf).length;
 
 function Proof({ skill }) {
   const proof = skillProof[skill] ?? [];
@@ -101,7 +99,7 @@ export default function Skills() {
       index="04"
       eyebrow="Skills"
       title="The toolkit, with receipts"
-      intro={`Pick any skill to see where I've used it. ${provenCount} of ${totalCount} link to real work on this site.`}
+      intro="Pick any skill to see where it shows up in my work, with links to the proof."
     >
       <Reveal className="grid gap-5 lg:grid-cols-[1.15fr_1fr] lg:items-start">
         <div className="card p-5 sm:p-6 lg:sticky lg:top-24">
@@ -133,40 +131,42 @@ export default function Skills() {
             })}
           </div>
 
-          <ul id="skills-list" role="tabpanel" aria-label={group} className="mt-5 flex flex-wrap gap-2">
-            <AnimatePresence mode="popLayout" initial={false}>
-              {items.map((s, i) => {
-                const n = skillProof[s]?.length ?? 0;
-                const on = s === skill;
-                return (
-                  <motion.li
-                    key={s}
-                    layout={!reduce}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: reduce ? 0 : 0.25, delay: reduce ? 0 : i * 0.02 }}
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => pick(s)}
-                      className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition duration-200 hover:-translate-y-0.5 ${
-                        on ? 'border-accent bg-accent/15 text-accent' : 'border-line hover:border-accent hover:text-accent'
-                      }`}
+          <div id="skills-list" role="tabpanel" aria-label={group}>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {items.map((s, i) => {
+                  const n = skillProof[s]?.length ?? 0;
+                  const on = s === skill;
+                  return (
+                    <motion.li
+                      key={s}
+                      layout={!reduce}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ duration: reduce ? 0 : 0.25, delay: reduce ? 0 : i * 0.02 }}
                     >
-                      {s}
-                      {n > 0 && (
-                        <span className="grid min-w-4 place-items-center rounded-full bg-[var(--line)] px-1 font-mono text-[10px] leading-4 text-muted">
-                          {n}
-                        </span>
-                      )}
-                    </button>
-                  </motion.li>
-                );
-              })}
-            </AnimatePresence>
-          </ul>
+                      <button
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => pick(s)}
+                        className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition duration-200 hover:-translate-y-0.5 ${
+                          on ? 'border-accent bg-accent/15 text-accent' : 'border-line hover:border-accent hover:text-accent'
+                        }`}
+                      >
+                        {s}
+                        {n > 0 && (
+                          <span className="grid min-w-4 place-items-center rounded-full bg-[var(--line)] px-1 font-mono text-[10px] leading-4 text-muted">
+                            {n}
+                          </span>
+                        )}
+                      </button>
+                    </motion.li>
+                  );
+                })}
+              </AnimatePresence>
+            </ul>
+          </div>
           <p className="mt-5 font-mono text-[11px] text-muted">The number on a skill is how many places on this site show it in use.</p>
         </div>
 

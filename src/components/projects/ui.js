@@ -206,7 +206,7 @@ export function Legend({ items }) {
 
 export function DataTable({ columns, rows, caption }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={caption || 'Data table'}>
       <table className="w-full min-w-[32rem] text-left text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>

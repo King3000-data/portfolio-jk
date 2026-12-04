@@ -57,24 +57,24 @@ export default function Experience() {
       intro="From fuel samples to student records, the job has always been the same: get the data right, then make it useful."
     >
       <div ref={ref} className="relative">
-        <div className="absolute top-2 bottom-2 left-[19px] w-px bg-[var(--line)] sm:left-[23px]" />
+        <div className="absolute top-2 bottom-2 left-[23px] hidden w-px bg-[var(--line)] sm:block" />
         <motion.div
           aria-hidden
-          className="absolute top-2 bottom-2 left-[19px] w-px origin-top bg-gradient-to-b from-accent via-accent-2 to-accent-3 sm:left-[23px]"
+          className="absolute top-2 bottom-2 left-[23px] hidden w-px origin-top bg-gradient-to-b from-accent via-accent-2 to-accent-3 sm:block"
           style={{ scaleY }}
         />
         <ol className="space-y-10 sm:space-y-14">
           {experience.map((job, i) => {
             const Icon = i === 0 ? Briefcase : Anchor;
             return (
-              <li key={job.role} className="relative pl-14 sm:pl-20">
-                <Reveal className="absolute top-0 left-0" y={0}>
+              <li key={job.role} className="relative sm:pl-20">
+                <Reveal className="absolute top-0 left-0 hidden sm:block" y={0}>
                   <span className="relative grid size-10 place-items-center rounded-full border border-line bg-elev text-accent shadow-lg sm:size-12">
                     {job.current && <span className="absolute inset-0 animate-ping rounded-full border border-accent/50" />}
                     <Icon className="size-5" />
                   </span>
                 </Reveal>
-                <Reveal className="card spotlight p-6 sm:p-8">
+                <Reveal className="card spotlight p-5 sm:p-8">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <span className="font-mono text-xs text-accent sm:text-sm">{job.period}</span>
                     {job.current && (
@@ -84,9 +84,8 @@ export default function Experience() {
                     )}
                   </div>
                   <h3 className="mt-3 font-display text-xl font-bold text-balance sm:text-2xl">{job.role}</h3>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-2 text-muted">
+                  <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
                     <span className="font-semibold text-[var(--fg)]">{job.org}</span>
-                    <span aria-hidden>·</span>
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="size-3.5" />
                       {job.place}

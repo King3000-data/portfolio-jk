@@ -19,7 +19,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28" aria-labelledby="contact-title">
+    <section id="contact" className="relative py-16 sm:py-24" aria-labelledby="contact-title">
       <div className="container-page">
         <Reveal className="relative overflow-hidden rounded-[2rem] border border-line bg-elev px-6 py-14 text-center sm:px-12 sm:py-20">
           <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" />
@@ -32,11 +32,24 @@ export default function Contact() {
               Let&apos;s build something <span className="text-gradient">useful.</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-muted text-pretty sm:text-lg">
-              I&apos;m open to roles in data, software and systems. If your team has messy data or a manual process
-              that should be a tool, I&apos;d like to hear about it.
+              I&apos;m looking for {site.openTo.where.toLowerCase()} roles in data, software and systems. If your team has
+              messy data or a manual process that should be a tool, I&apos;d like to hear about it.
             </p>
 
-            <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <div className="mx-auto mt-6 max-w-2xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                Open to · <span className="text-emerald-500 dark:text-emerald-300">{site.openTo.where}</span>
+              </p>
+              <ul className="mt-3 flex flex-wrap justify-center gap-2" aria-label="Roles I'm open to">
+                {site.openTo.roles.map((r) => (
+                  <li key={r} className="rounded-full border border-line bg-[var(--bg)]/60 px-3 py-1 text-xs font-medium sm:text-sm">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a
                 href={`mailto:${site.email}`}
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent to-accent-2 px-7 py-4 font-semibold text-on-accent shadow-[0_10px_40px_-10px_var(--color-accent)] transition hover:-translate-y-0.5"
