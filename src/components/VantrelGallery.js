@@ -9,8 +9,8 @@ import useReducedMotion from '@/lib/useReducedMotion';
 const slides = [
   { src: '/images/vantrel/storefront.webp', label: 'Storefront', path: 'store', pos: 'center 35%', alt: 'Vantrel storefront home page in dark mode with a tent hero photo' },
   { src: '/images/vantrel/admin.webp', label: 'Admin dashboard', path: 'admin', pos: 'left top', alt: 'Vantrel admin dashboard with revenue, orders and sales by category charts' },
-  { src: '/images/vantrel/shop.webp', label: 'Shop and filters', path: 'store/shop', pos: 'left top', alt: 'Vantrel shop page with category, color and size filters and product photos' },
-  { src: '/images/vantrel/product.webp', label: 'Product page', path: 'store/product', pos: 'center top', alt: 'Vantrel product page for an ankle boot with color, size and add to bag' },
+  { src: '/images/vantrel/shop.webp', label: 'Shop and filters', path: 'store/shop', pos: 'left top', alt: 'Vantrel shop page in dark mode with category, color and size filters and product photos' },
+  { src: '/images/vantrel/product.webp', label: 'Product page', path: 'store/product', pos: 'center top', alt: 'Vantrel product page in dark mode for an ankle boot with color, size and add to bag' },
   { src: '/images/vantrel/mobile.webp', label: 'Mobile', path: 'store · mobile', pos: 'center', alt: 'Vantrel store on two phones: the home page and a product page' },
 ];
 
@@ -81,12 +81,8 @@ export default function VantrelGallery() {
             <span className="ml-2 truncate font-mono text-[10px] text-white/55">
               vantrel / <span className="text-white/85">{slide.path}</span>
             </span>
-            <span className="ml-auto flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-emerald-300/90">
-              <span className="relative flex size-1.5">
-                {!reduce && <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300/70" />}
-                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-300" />
-              </span>
-              Live
+            <span className="ml-auto rounded-full border border-emerald-300/30 px-1.5 py-px font-mono text-[9px] uppercase tracking-[0.2em] text-emerald-300/90">
+              Demo
             </span>
           </div>
 
