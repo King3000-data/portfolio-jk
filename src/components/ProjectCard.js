@@ -36,7 +36,7 @@ export default function ProjectCard({ project }) {
                 <dt className="sr-only">{s.label}</dt>
                 <dd className="font-display text-lg leading-none font-bold sm:text-xl">
                   <span className="text-gradient">
-                    <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} duration={1.6} />
+                    {s.text ?? <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} duration={1.6} />}
                   </span>
                 </dd>
                 <dd aria-hidden className="mt-1.5 text-[10.5px] leading-snug text-muted text-pretty">
@@ -54,7 +54,7 @@ export default function ProjectCard({ project }) {
           )
         )}
 
-        <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
+        <ul className="flex flex-wrap gap-1.5 py-5">
           {project.stack.map((t) => (
             <li key={t}>
               <SkillTag tag={t} className="block rounded-full border border-transparent bg-[var(--line)] px-2.5 py-0.5 font-mono text-[11px]" />
@@ -63,7 +63,7 @@ export default function ProjectCard({ project }) {
         </ul>
 
         {primary ? (
-          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+          <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4">
             <a
               href={primary.href}
               target={external(primary.href) ? '_blank' : undefined}
@@ -87,7 +87,7 @@ export default function ProjectCard({ project }) {
             ))}
           </div>
         ) : (
-          project.note && <p className="mt-5 border-t border-line pt-4 text-xs text-muted">{project.note}</p>
+          project.note && <p className="mt-auto border-t border-line pt-4 text-xs text-muted">{project.note}</p>
         )}
       </div>
     </article>

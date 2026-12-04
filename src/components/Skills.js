@@ -103,8 +103,8 @@ export default function Skills() {
       title="The toolkit, with receipts"
       intro={`Pick any skill to see where I've used it. ${provenCount} of ${totalCount} link to real work on this site.`}
     >
-      <Reveal className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
-        <div className="card p-5 sm:p-6">
+      <Reveal className="grid gap-5 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+        <div className="card p-5 sm:p-6 lg:sticky lg:top-24">
           <div role="tablist" aria-label="Skill groups" className="flex flex-wrap gap-1.5">
             {skills.map((g) => {
               const on = g.group === group;
