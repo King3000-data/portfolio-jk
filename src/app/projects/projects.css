@@ -1,0 +1,36 @@
+/* Chart colors for the project pages. Validated palette (CVD-safe in both themes);
+   light and dark steps are chosen separately, not flipped. */
+.viz {
+  --seg-1: #257de0;
+  --seg-2: #f47230;
+  --seg-3: #00b894;
+  --seg-4: #9a9a9a;
+  --viz-1: #257de0;
+  --viz-1-soft: #b6d5f8;
+  --viz-grid: oklch(0.25 0.04 265 / 0.09);
+  --viz-axis: oklch(0.25 0.04 265 / 0.22);
+  --seq-0: #f3f8fe;
+  --seq-1: #cce3fd;
+  --seq-2: #84b9f3;
+  --seq-3: #338ced;
+  --seq-4: #2370cd;
+  --seq-5: #1757ac;
+  --seq-6: #0e3d7e;
+}
+.dark .viz {
+  --seg-1: #338ced;
+  --seg-2: #e76624;
+  --seg-3: #00a888;
+  --seg-4: #8a8f9c;
+  --viz-1: #338ced;
+  --viz-1-soft: #1b4f8f;
+  --viz-grid: oklch(0.85 0.04 260 / 0.08);
+  --viz-axis: oklch(0.85 0.04 260 / 0.2);
+  --seq-0: #1a2235;
+  --seq-1: #0e3d7e;
+  --seq-2: #1757ac;
+  --seq-3: #2370cd;
+  --seq-4: #338ced;
+  --seq-5: #6aabf1;
+  --seq-6: #b6d5f8;
+}

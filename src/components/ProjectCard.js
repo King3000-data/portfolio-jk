@@ -64,8 +64,8 @@ export default function ProjectCard({ project }) {
               <a
                 key={l.href}
                 href={l.href}
-                target="_blank"
-                rel="noopener"
+                target={l.href.startsWith('/projects/') ? undefined : '_blank'}
+                rel={l.href.startsWith('/projects/') ? undefined : 'noopener'}
                 className="group/link inline-flex items-center gap-1 text-sm font-semibold text-accent"
               >
                 {l.label}
