@@ -50,23 +50,24 @@ export function RfmVisual() {
   // Share of customers vs share of revenue per segment (corrected report).
   const [ref, inView] = useOnce();
   const segs = [
-    { label: 'Champions', customers: 19, revenue: 58 },
-    { label: 'Loyal', customers: 40, revenue: 33 },
-    { label: 'At risk', customers: 42, revenue: 10 },
+    { label: 'Champions', customers: 16, revenue: 64 },
+    { label: 'Needs attention', customers: 28, revenue: 24 },
+    { label: 'New / promising', customers: 19, revenue: 5 },
+    { label: 'Lapsed', customers: 38, revenue: 7 },
   ];
   return (
-    <Frame title="Share of customers vs share of revenue" foot="4,146 customers · K-Means on RFM features">
-      <ul ref={ref} className="space-y-2.5">
+    <Frame title="Share of customers vs share of revenue" foot="4,320 customers · K-Means · checked on unseen data">
+      <ul ref={ref} className="space-y-1.5">
         {segs.map((sg, i) => (
-          <li key={sg.label} className="grid grid-cols-[4.5rem_1fr] items-center gap-2 text-[11px]">
-            <span className="font-medium">{sg.label}</span>
-            <span className="space-y-1">
+          <li key={sg.label} className="grid grid-cols-[6.25rem_1fr] items-center gap-2 text-[11px]">
+            <span className="font-medium leading-tight">{sg.label}</span>
+            <span className="space-y-0.5">
               {[
                 ['customers', sg.customers, 'bg-[var(--muted)]/50'],
                 ['revenue', sg.revenue, 'bg-gradient-to-r from-accent to-accent-2'],
               ].map(([k, v, c]) => (
                 <span key={k} className="flex items-center gap-2">
-                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--line)]">
+                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--line)]">
                     <motion.span
                       className={`block h-full origin-left rounded-full ${c}`}
                       style={{ width: `${v}%` }}
@@ -75,7 +76,7 @@ export function RfmVisual() {
                       transition={{ duration: 1, delay: 0.1 + i * 0.12, ease }}
                     />
                   </span>
-                  <span className="w-16 font-mono text-[10px] text-muted">
+                  <span className="w-16 font-mono text-[10px] leading-none text-muted">
                     {v}% {k === 'revenue' ? 'rev' : 'cust'}
                   </span>
                 </span>
@@ -94,7 +95,7 @@ export function CovidVisual() {
   const r = 34;
   const c = 2 * Math.PI * r;
   return (
-    <Frame title="U.S. COVID-19 deaths by age, 2020–2022" foot="1.09M deaths · ANOVA, Kruskal-Wallis, Wilcoxon, Friedman">
+    <Frame title="U.S. COVID-19 deaths by age, 2020–2022" foot="1.09M deaths · Page's L trend, Friedman, Wilcoxon">
       <div ref={ref} className="flex items-center gap-5">
         <svg viewBox="0 0 90 90" className="size-24 shrink-0 -rotate-90 sm:size-28">
           <circle cx="45" cy="45" r={r} fill="none" stroke="var(--line)" strokeWidth="12" />
