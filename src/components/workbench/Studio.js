@@ -16,7 +16,7 @@ export const steps = [
 ];
 const TOUR = 6000;
 
-export default function Studio({ step, setStep }) {
+export default function Studio({ step, setStep, app }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const inView = useInView(ref, { margin: '-15% 0px -15% 0px' });
@@ -131,6 +131,23 @@ export default function Studio({ step, setStep }) {
           </motion.div>
         </AnimatePresence>
       </div>
+
+      {app && (
+        <div className="flex flex-col gap-2 border-t border-line bg-accent/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-xs">
+            <p className="font-semibold">This is a preview. The whole app is live too.</p>
+            <p className="text-muted">{app.note}</p>
+          </div>
+          <a
+            href={app.href}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-accent to-accent-2 px-4 py-2 text-sm font-semibold text-on-accent transition hover:-translate-y-0.5"
+          >
+            Open the full app <span aria-hidden>↗</span>
+          </a>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-4 py-2.5 text-[11px] text-muted">
         <span>
