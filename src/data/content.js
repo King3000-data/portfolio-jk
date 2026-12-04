@@ -147,9 +147,9 @@ export const projects = [
     name: 'RFM Customer Segmentation',
     kind: 'Machine learning',
     summary:
-      'Clusters 4,146 customers from 540K transactions with RFM features and K-Means, then names each segment with an action.',
+      'Clusters 4,320 customers from 540K transactions with RFM features and K-Means, names each segment with an action, and validates them on 90 days of unseen data.',
     visual: 'rfm',
-    finding: '19% of customers (Champions) drive 58% of revenue, while 42% have lapsed and bring in just 10%.',
+    finding: '16% of customers (Champions) drive 64% of revenue. On unseen data, 93% of them bought again within 90 days, vs 38% of lapsed customers.',
     stack: ['Python', 'pandas', 'scikit-learn', 'K-Means'],
     links: [
       { label: 'Read the analysis', href: '/docs/rfm-customer-segmentation.pdf' },
@@ -162,8 +162,8 @@ export const projects = [
     summary:
       'Tests three hypotheses on 1.09M U.S. COVID-19 deaths from 2020 to 2022: age, year and contributing conditions.',
     visual: 'covid',
-    finding: '75% of deaths were people 65 and older, and pneumonia appears on 47% of death certificates.',
-    stack: ['Python', 'SciPy', 'pandas', 'Tableau'],
+    finding: 'People 85 and older died of COVID-19 at about 1,170 times the rate of people under 25, and 75% of deaths were people 65 and older.',
+    stack: ['Python', 'SciPy', 'pandas', 'matplotlib'],
     links: [
       { label: 'Read the analysis', href: 'https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project#readme' },
       { label: 'Code', href: 'https://github.com/King3000-data/Exploring-Variations-in-COVID-19-Project' },
