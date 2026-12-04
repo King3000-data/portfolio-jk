@@ -1,5 +1,6 @@
 'use client';
 
+import CategoryTag from './CategoryTag';
 import CountUp from './CountUp';
 import { ArrowUpRight } from './Icons';
 import { ScreenshotVisual, visuals } from './ProjectVisuals';
@@ -25,7 +26,7 @@ export default function ProjectCard({ project }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="mb-1.5 font-mono text-[11px] uppercase tracking-widest text-accent">{project.kind}</p>
+        <CategoryTag category={project.category} kind={project.kind} className="mb-2.5" />
         <h3 className="font-display text-xl font-bold">{project.name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted text-pretty">{project.summary}</p>
 

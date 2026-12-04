@@ -6,6 +6,7 @@ import { featuredProject as p } from '@/data/content';
 import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
 import SkillTag from './SkillTag';
+import CategoryTag from './CategoryTag';
 import Studio from './workbench/Studio';
 import useReducedMotion from '@/lib/useReducedMotion';
 
@@ -144,9 +145,12 @@ export default function FeaturedProject() {
       {/* DOM order is the phone order (intro, live demo, details); lg places them on a grid. */}
       <div className="relative grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-x-14 lg:gap-y-0 [&>*]:min-w-0">
         <div className="lg:col-start-1 lg:row-start-1">
-          <p className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-3 py-1 font-mono text-xs text-accent">
-            ★ Featured build · used in university reporting
-          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-3 py-1 font-mono text-xs text-accent">
+              ★ Featured build · used in university reporting
+            </p>
+            <CategoryTag category={p.category} kind={p.kind} />
+          </div>
           <h3 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">{p.name}</h3>
           <p className="mt-3 text-lg font-medium text-pretty">{p.tagline}</p>
           <p className="mt-3 text-muted text-pretty">{p.summary}</p>
