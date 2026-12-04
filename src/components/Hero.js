@@ -1,11 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { heroWords, site } from '@/data/content';
 import NetworkCanvas from './NetworkCanvas';
 import Typewriter from './Typewriter';
 import { ArrowDown, ArrowUpRight, Download, GitHub, LinkedIn, MapPin } from './Icons';
+import useReducedMotion from '@/lib/useReducedMotion';
 
 const ease = [0.22, 1, 0.36, 1];
 const item = (d) => ({

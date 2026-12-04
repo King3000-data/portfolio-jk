@@ -1,11 +1,12 @@
 'use client';
 
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { useRef } from 'react';
 import { featuredProject as p } from '@/data/content';
 import CleaningDemo from './CleaningDemo';
 import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
+import useReducedMotion from '@/lib/useReducedMotion';
 
 const ease = [0.22, 1, 0.36, 1];
 

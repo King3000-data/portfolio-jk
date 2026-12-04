@@ -1,9 +1,10 @@
 'use client';
 
-import Image from 'next/image';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight } from './Icons';
 import { ScreenshotVisual, visuals } from './ProjectVisuals';
+import VantrelGallery from './VantrelGallery';
+import useReducedMotion from '@/lib/useReducedMotion';
 
 export default function ProjectCard({ project }) {
   const reduce = useReducedMotion();
@@ -32,14 +33,8 @@ export default function ProjectCard({ project }) {
       onPointerLeave={reset}
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-gradient-to-br from-accent/10 via-transparent to-accent-2/10">
-        {project.cover ? (
-          <Image
-            src={project.cover}
-            alt={project.coverAlt}
-            fill
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 30vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-          />
+        {project.gallery === 'vantrel' ? (
+          <VantrelGallery />
         ) : project.image ? (
           <ScreenshotVisual src={project.image} alt={`${project.name} storefront`} url={project.imageUrl} />
         ) : (
