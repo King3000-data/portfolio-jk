@@ -48,6 +48,9 @@ export default function VantrelPage() {
                 Checkout runs in Stripe test mode, so no real payments are taken. Use card 4242 4242 4242 4242 with any future date.
               </p>
             </Panel>
+            <Panel title="Where it started" className="md:col-span-2">
+              <p className="leading-relaxed text-muted text-pretty">{p.credit}</p>
+            </Panel>
           </div>
         </Block>
       </main>

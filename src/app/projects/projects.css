@@ -1,36 +1,37 @@
-/* Chart colors for the project pages. Validated palette (CVD-safe in both themes);
+/* Chart colors for the project pages, drawn from the site palette;
    light and dark steps are chosen separately, not flipped. */
 .viz {
-  --seg-1: #257de0;
-  --seg-2: #f47230;
-  --seg-3: #00b894;
-  --seg-4: #9a9a9a;
-  --viz-1: #257de0;
-  --viz-1-soft: #b6d5f8;
-  --viz-grid: oklch(0.25 0.04 265 / 0.09);
-  --viz-axis: oklch(0.25 0.04 265 / 0.22);
-  --seq-0: #f3f8fe;
-  --seq-1: #cce3fd;
-  --seq-2: #84b9f3;
-  --seq-3: #338ced;
-  --seq-4: #2370cd;
-  --seq-5: #1757ac;
-  --seq-6: #0e3d7e;
+  /* The site palette: navy, rust, gold and a neutral, kept apart by lightness as well as hue. */
+  --seg-1: #2f5b8a;
+  --seg-2: #c0582f;
+  --seg-3: #c9962d;
+  --seg-4: #9a948c;
+  --viz-1: #b94a26;
+  --viz-1-soft: #efc9b8;
+  --viz-grid: oklch(0.3 0.02 60 / 0.09);
+  --viz-axis: oklch(0.3 0.02 60 / 0.22);
+  --seq-0: #fbf3ec;
+  --seq-1: #f4d6c3;
+  --seq-2: #e9ab88;
+  --seq-3: #d97c51;
+  --seq-4: #bf5a30;
+  --seq-5: #964221;
+  --seq-6: #642b15;
 }
 .dark .viz {
-  --seg-1: #338ced;
-  --seg-2: #e76624;
-  --seg-3: #00a888;
+  --seg-1: #6f9bd0;
+  --seg-2: #e07a4d;
+  --seg-3: #e3b55a;
   --seg-4: #8a8f9c;
-  --viz-1: #338ced;
-  --viz-1-soft: #1b4f8f;
-  --viz-grid: oklch(0.85 0.04 260 / 0.08);
-  --viz-axis: oklch(0.85 0.04 260 / 0.2);
-  --seq-0: #1a2235;
-  --seq-1: #0e3d7e;
-  --seq-2: #1757ac;
-  --seq-3: #2370cd;
-  --seq-4: #338ced;
-  --seq-5: #6aabf1;
-  --seq-6: #b6d5f8;
+  --viz-1: #e07a4d;
+  --viz-1-soft: #6b3320;
+  --viz-grid: oklch(0.9 0.02 80 / 0.08);
+  --viz-axis: oklch(0.9 0.02 80 / 0.2);
+  --seq-0: #2a211c;
+  --seq-1: #5c2c18;
+  --seq-2: #823a1e;
+  --seq-3: #a84d28;
+  --seq-4: #cf6a3e;
+  --seq-5: #e69a74;
+  --seq-6: #f5c9b0;
 }

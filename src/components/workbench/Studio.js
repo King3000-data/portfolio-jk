@@ -20,7 +20,8 @@ export default function Studio({ step, setStep, app }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const inView = useInView(ref, { margin: '-15% 0px -15% 0px' });
-  const [ds, setDs] = useState(0);
+  // Opens on SaaS churn, one of the clearer models (AUC 0.71); the tour then visits every sample.
+  const [ds, setDs] = useState(1);
   const [touring, setTouring] = useState(true);
   const playing = touring && inView && !reduce;
   const d = demo[ds];
@@ -59,7 +60,7 @@ export default function Studio({ step, setStep, app }) {
           <span className="hidden sm:inline">Data Workbench · </span>
           <span className="text-[var(--fg)]">{d.name}</span>
         </span>
-        <span className="ml-auto shrink-0 rounded-full border border-amber-400/40 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-widest text-amber-600 dark:text-amber-300">
+        <span className="ml-auto shrink-0 rounded-full border border-amber-400/40 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-widest text-amber-800 dark:text-amber-300">
           Sample data
         </span>
       </div>

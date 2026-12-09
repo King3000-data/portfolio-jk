@@ -27,13 +27,20 @@ export default function Contact() {
               Get in touch
             </h2>
             <p className="mt-5 max-w-xl text-muted text-pretty sm:text-lg">
-              I&apos;m looking for {site.openTo.where.toLowerCase()} roles in data, software and systems. If your team has
+              I&apos;m looking for {site.openTo.where.toLowerCase()} roles in data and software. If your team has
               messy data or a manual process that should be a tool, I&apos;d like to hear about it.
             </p>
 
             <div className="mt-6 max-w-2xl">
               <p className="text-sm text-muted">Roles I&apos;m open to, {site.openTo.where.toLowerCase()}:</p>
-              <p className="mt-1.5 font-medium text-pretty">{site.openTo.roles.join(' · ')}</p>
+              <dl className="mt-2 grid gap-1.5">
+                {site.openTo.tracks.map((t) => (
+                  <div key={t.label} className="flex flex-wrap items-baseline gap-x-3">
+                    <dt className="w-20 shrink-0 font-mono text-xs tracking-wide text-muted uppercase">{t.label}</dt>
+                    <dd className="font-medium">{t.roles.join(' · ')}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">

@@ -112,6 +112,18 @@ export default function CaseStudy() {
   };
   return (
     <>
+      <Block id="story" title="The short version">
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {p.story.map((b, i) => (
+            <li key={b.title} className="card p-5 sm:p-6">
+              <p className="font-mono text-xs text-accent">0{i + 1}</p>
+              <h3 className="mt-2 font-display text-xl font-medium">{b.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted text-pretty">{b.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Block>
+
       <Block
         id="demo"
         title="Try it on sample data"

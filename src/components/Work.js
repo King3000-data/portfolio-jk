@@ -54,6 +54,8 @@ function More({ children = 'Read more' }) {
 }
 
 export default function Work({ level = 2 }) {
+  // Card titles sit one level under the section title, so headings never skip a level.
+  const CardH = level === 1 ? 'h2' : 'h3';
   const f = featuredProject;
   const reduce = useReducedMotion();
   const [area, setArea] = useState('all');
@@ -118,17 +120,16 @@ export default function Work({ level = 2 }) {
               <Link
                 href={f.page}
                 className="card group grid overflow-hidden md:grid-cols-[1fr_1.25fr]"
-                aria-label={`${f.name}: ${f.oneLine}`}
               >
                 <div className="flex flex-col p-6 sm:p-8">
                   <p className="text-xs font-semibold text-accent">Featured · in use for university reporting</p>
-                  <h3 className="mt-3 font-display text-4xl font-medium tracking-[-0.015em] sm:text-5xl">{f.name}</h3>
+                  <CardH className="mt-3 font-display text-4xl font-medium tracking-[-0.015em] sm:text-5xl">{f.name}</CardH>
                   <p className="mt-3 text-muted text-pretty sm:text-lg">{f.oneLine}</p>
                   <dl className="mt-6 grid grid-cols-3 gap-3">
                     {[
-                      { value: '13,000+', label: 'lines of Python' },
-                      { value: '540+', label: 'automated tests' },
                       { value: '15×', label: 'faster cleaning' },
+                      { value: '540+', label: 'automated tests' },
+                      { value: '5-fold', label: 'cross-validated model' },
                     ].map((m) => (
                       <div key={m.label} className="border-l border-line pl-3">
                         <dt className="sr-only">{m.label}</dt>
@@ -167,7 +168,7 @@ export default function Work({ level = 2 }) {
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <CategoryTag category={p.category} kind={p.kind} />
-                  <h3 className="mt-2.5 font-display text-2xl font-medium tracking-tight">{p.name}</h3>
+                  <CardH className="mt-2.5 font-display text-2xl font-medium tracking-tight">{p.name}</CardH>
                   <p className="mt-2 text-sm leading-relaxed text-muted text-pretty">{p.oneLine}</p>
                   <div className="mt-auto">
                     <More />
