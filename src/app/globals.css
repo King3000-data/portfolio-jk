@@ -171,77 +171,55 @@ body {
   to { transform: scaleX(1); }
 }
 
-/* Page transition (see app/template.js). */
+/* Page transition (see app/template.js): the curtain shows the page name, then
+   dissolves like digital rain: a soft edge sweeps down through fine vertical scanlines. */
 .page-curtain {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  will-change: transform;
-  animation: curtain-lift 0.95s cubic-bezier(0.83, 0, 0.17, 1) both;
-}
-/* A curved hem under each panel, so the edge bows as it lifts. */
-.page-curtain::after {
-  content: '';
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  top: calc(100% - 1px);
-  height: 16vh;
-  background: inherit;
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 55%), repeating-linear-gradient(90deg, #000 0 2px, rgb(0 0 0 / 0.55) 2px 4px);
+  mask-image: linear-gradient(to top, #000 45%, transparent 55%), repeating-linear-gradient(90deg, #000 0 2px, rgb(0 0 0 / 0.55) 2px 4px);
+  -webkit-mask-size: 100% 300%, auto;
+  mask-size: 100% 300%, auto;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-position: 0 100%, 0 0;
+  mask-position: 0 100%, 0 0;
+  animation: curtain-digital 0.55s cubic-bezier(0.45, 0, 0.2, 1) 0.32s both;
 }
 .page-curtain--ink {
   z-index: 92;
   display: grid;
   place-items: center;
   background: radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--color-accent) 22%, var(--fg)), var(--fg) 65%);
-  animation-delay: 0.38s;
-}
-.page-curtain--ink::after {
-  background: var(--fg);
-}
-.page-curtain--wave {
-  z-index: 91;
-  animation-delay: 0.46s;
 }
 .page-curtain__name {
   color: var(--bg);
   font-size: clamp(2.25rem, 7vw, 5rem);
   font-style: italic;
   letter-spacing: -0.01em;
-  animation: curtain-name 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: curtain-name 0.3s ease-out both;
 }
-@keyframes curtain-lift {
+@keyframes curtain-digital {
   to {
-    transform: translateY(calc(-100% - 17vh));
+    -webkit-mask-position: 0 0, 0 0;
+    mask-position: 0 0, 0 0;
     visibility: hidden;
   }
 }
 @keyframes curtain-name {
-  0% {
+  from {
     opacity: 0;
-    transform: translateY(0.4em);
-    filter: blur(8px);
-  }
-  45%,
-  70% {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-0.5em);
-    filter: blur(4px);
+    filter: blur(6px);
   }
 }
 /* The page itself rises into focus. Only main moves, because a transform on the wrapper
    would detach the fixed nav and background while it runs. */
 .page-enter {
-  animation: page-in 0.5s ease-out 0.55s both;
+  animation: page-in 0.4s ease-out 0.35s both;
 }
 .page-enter #main {
-  animation: main-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+  animation: main-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 @keyframes page-in {
   from {
