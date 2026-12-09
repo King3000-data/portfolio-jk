@@ -2,24 +2,22 @@
 
 import { useEffect, useRef } from 'react';
 
-// The page's living backdrop, fixed behind everything:
-// - soft aurora blobs that drift on their own and slide with scroll (parallax),
-// - a glow that follows the cursor on devices with a mouse,
-// - "data streams": particles flowing through a slowly changing current. They swirl
-//   around the cursor or finger, burst outward on a tap, speed up while you scroll,
-//   and shift from cyan to violet to amber as you move down the page.
-// Pauses when the tab is hidden; with reduced motion only the still aurora shows.
+// The page's living backdrop, fixed behind everything: faint "data streams", particles
+// flowing through a slowly changing current. They swirl around the cursor or finger,
+// burst outward on a tap and speed up while you scroll. Kept faint so it reads as texture.
+// Pauses when the tab is hidden; with reduced motion nothing is drawn.
 
+// Mostly ink with a thread of the rust accent, so the motion reads as texture, not a light show.
 const PALETTE = {
   dark: [
-    [110, 220, 235],
-    [190, 140, 255],
-    [250, 190, 110],
+    [225, 215, 200],
+    [226, 140, 96],
+    [160, 175, 200],
   ],
   light: [
-    [14, 116, 144],
-    [109, 40, 217],
-    [194, 110, 20],
+    [60, 52, 44],
+    [184, 84, 44],
+    [70, 88, 120],
   ],
 };
 const BUCKETS = 18;
@@ -35,15 +33,12 @@ const cycle = (pal, t) => {
 export default function LiveBackground() {
   const canvasRef = useRef(null);
   const rootRef = useRef(null);
-  const glowRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const root = rootRef.current;
-    const glow = glowRef.current;
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     let w = 0;
     let h = 0;
@@ -111,7 +106,6 @@ export default function LiveBackground() {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
       pointer.on = true;
-      if (glow && finePointer) glow.style.transform = `translate3d(${e.clientX - 300}px, ${e.clientY - 300}px, 0)`;
     };
     const onLeave = () => {
       pointer.on = false;
@@ -128,14 +122,14 @@ export default function LiveBackground() {
       time += 16;
       const dark = isDark();
       const pal = dark ? PALETTE.dark : PALETTE.light;
-      const alpha = dark ? 0.45 : 0.4;
+      const alpha = dark ? 0.22 : 0.16;
 
       // Fade the previous frame instead of clearing it, which leaves short trails.
       ctx.globalCompositeOperation = 'destination-out';
       ctx.fillStyle = 'rgba(0,0,0,0.085)';
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
-      ctx.lineWidth = dark ? 1.25 : 1.1;
+      ctx.lineWidth = 1;
       ctx.lineCap = 'round';
 
       boost *= 0.94;
@@ -230,20 +224,6 @@ export default function LiveBackground() {
 
   return (
     <div ref={rootRef} aria-hidden className="pointer-events-none fixed inset-0 -z-20 overflow-hidden [--bg-p:0]">
-      <div className="absolute inset-0 [transform:translate3d(0,calc(var(--bg-p)*-25vh),0)]">
-        <div className="absolute -top-[20%] -left-[10%] h-[60vmax] w-[60vmax] animate-aurora rounded-full bg-[radial-gradient(circle,var(--aurora-1),transparent_65%)] blur-3xl" />
-      </div>
-      <div className="absolute inset-0 [transform:translate3d(0,calc(var(--bg-p)*-55vh),0)]">
-        <div className="absolute top-[30%] -right-[15%] h-[55vmax] w-[55vmax] animate-aurora rounded-full bg-[radial-gradient(circle,var(--aurora-2),transparent_65%)] blur-3xl [animation-delay:-8s]" />
-      </div>
-      <div className="absolute inset-0 [transform:translate3d(0,calc(var(--bg-p)*-12vh),0)]">
-        <div className="absolute -bottom-[25%] left-[20%] h-[50vmax] w-[50vmax] animate-aurora rounded-full bg-[radial-gradient(circle,var(--aurora-3),transparent_65%)] blur-3xl [animation-delay:-14s]" />
-      </div>
-      <div
-        ref={glowRef}
-        className="absolute top-0 left-0 hidden size-[600px] rounded-full bg-[radial-gradient(circle,var(--aurora-2),transparent_60%)] opacity-60 transition-transform duration-300 ease-out [@media(hover:hover)_and_(pointer:fine)]:block"
-        style={{ transform: 'translate3d(-9999px,-9999px,0)' }}
-      />
       <canvas ref={canvasRef} className="absolute inset-0" />
     </div>
   );

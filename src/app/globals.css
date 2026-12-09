@@ -3,31 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, monospace;
-
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-blink: blink 1s steps(1) infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-aurora: aurora 22s ease-in-out infinite alternate;
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  @keyframes aurora {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
-    100% { transform: translate3d(-3%, 4%, 0) scale(0.96); }
-  }
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 /* Accent colors change per theme, so they are wired to CSS variables. */
@@ -37,53 +15,45 @@
   --color-accent-3: var(--accent-3);
 }
 
-/* ---------- Light: crisp paper, deep ink, saturated but readable accents ---------- */
+/* ---------- Light: warm paper, near-black ink, one rust accent ---------- */
 :root {
-  --bg: oklch(0.975 0.006 255);
-  --bg-elev: oklch(1 0 0);
-  --surface-2: oklch(0.955 0.01 255);
-  --fg: oklch(0.21 0.035 265);
-  --muted: oklch(0.45 0.03 262);
-  --line: oklch(0.25 0.04 265 / 0.11);
-  --line-strong: oklch(0.25 0.04 265 / 0.2);
-  --accent: oklch(0.56 0.12 210);
-  --accent-2: oklch(0.52 0.2 290);
-  --accent-3: oklch(0.66 0.17 50);
-  --on-accent: oklch(0.99 0 0);
-  --glow: oklch(0.56 0.12 210 / 0.12);
-  --card-bg: oklch(1 0 0 / 0.86);
-  --card-shadow: 0 1px 2px oklch(0.3 0.05 265 / 0.06), 0 12px 32px -12px oklch(0.3 0.06 265 / 0.16);
-  --card-shadow-hover: 0 2px 4px oklch(0.3 0.05 265 / 0.06), 0 24px 48px -16px oklch(0.4 0.12 260 / 0.28);
-  --card-highlight: inset 0 1px 0 oklch(1 0 0);
-  --aurora-1: oklch(0.85 0.1 210 / 0.55);
-  --aurora-2: oklch(0.84 0.1 295 / 0.45);
-  --aurora-3: oklch(0.9 0.09 70 / 0.5);
-  --grain-opacity: 0.035;
+  --bg: oklch(0.975 0.007 85);
+  --bg-elev: oklch(0.993 0.004 85);
+  --surface-2: oklch(0.955 0.009 85);
+  --fg: oklch(0.2 0.01 60);
+  --muted: oklch(0.46 0.012 60);
+  --line: oklch(0.3 0.02 60 / 0.13);
+  --line-strong: oklch(0.3 0.02 60 / 0.26);
+  --accent: oklch(0.55 0.16 38);
+  --accent-2: oklch(0.42 0.08 250);
+  --accent-3: oklch(0.66 0.12 80);
+  --on-accent: oklch(0.99 0.003 85);
+  --glow: oklch(0.55 0.16 38 / 0.05);
+  --card-bg: oklch(0.993 0.004 85);
+  --card-shadow: 0 1px 2px oklch(0.3 0.02 60 / 0.05);
+  --card-shadow-hover: 0 1px 2px oklch(0.3 0.02 60 / 0.06), 0 8px 24px -12px oklch(0.3 0.02 60 / 0.18);
+  --card-highlight: inset 0 0 0 transparent;
   color-scheme: light;
 }
 
-/* ---------- Dark: deep ink-navy, luminous accents, glassy raised surfaces ---------- */
+/* ---------- Dark: warm charcoal, off-white ink, the same rust accent lifted ---------- */
 .dark {
-  --bg: oklch(0.145 0.025 268);
-  --bg-elev: oklch(0.195 0.03 268);
-  --surface-2: oklch(0.17 0.028 268);
-  --fg: oklch(0.965 0.006 250);
-  --muted: oklch(0.74 0.025 258);
-  --line: oklch(0.85 0.04 260 / 0.1);
-  --line-strong: oklch(0.85 0.04 260 / 0.2);
-  --accent: oklch(0.82 0.13 195);
-  --accent-2: oklch(0.76 0.16 295);
-  --accent-3: oklch(0.86 0.14 80);
-  --on-accent: oklch(0.16 0.03 268);
-  --glow: oklch(0.82 0.13 195 / 0.16);
-  --card-bg: linear-gradient(180deg, oklch(0.215 0.032 268 / 0.78), oklch(0.18 0.028 268 / 0.78));
-  --card-shadow: 0 1px 0 oklch(1 0 0 / 0.03), 0 20px 40px -20px oklch(0 0 0 / 0.7);
-  --card-shadow-hover: 0 1px 0 oklch(1 0 0 / 0.05), 0 30px 60px -20px oklch(0 0 0 / 0.8), 0 0 0 1px oklch(0.82 0.13 195 / 0.18);
-  --card-highlight: inset 0 1px 0 oklch(1 0 0 / 0.07);
-  --aurora-1: oklch(0.5 0.13 210 / 0.32);
-  --aurora-2: oklch(0.45 0.17 295 / 0.3);
-  --aurora-3: oklch(0.55 0.13 60 / 0.14);
-  --grain-opacity: 0.06;
+  --bg: oklch(0.17 0.006 60);
+  --bg-elev: oklch(0.205 0.007 60);
+  --surface-2: oklch(0.19 0.006 60);
+  --fg: oklch(0.94 0.01 85);
+  --muted: oklch(0.72 0.012 70);
+  --line: oklch(0.9 0.02 80 / 0.11);
+  --line-strong: oklch(0.9 0.02 80 / 0.22);
+  --accent: oklch(0.72 0.14 45);
+  --accent-2: oklch(0.74 0.07 240);
+  --accent-3: oklch(0.82 0.11 85);
+  --on-accent: oklch(0.17 0.006 60);
+  --glow: oklch(0.72 0.14 45 / 0.06);
+  --card-bg: oklch(0.205 0.007 60);
+  --card-shadow: 0 1px 0 oklch(0 0 0 / 0.2);
+  --card-shadow-hover: 0 1px 0 oklch(0 0 0 / 0.2), 0 12px 32px -16px oklch(0 0 0 / 0.6);
+  --card-highlight: inset 0 0 0 transparent;
   color-scheme: dark;
 }
 
@@ -93,6 +63,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+h1,
+h2,
+h3 {
+  font-optical-sizing: auto;
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
@@ -100,17 +76,6 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-/* Film grain over everything for depth; cheap SVG noise. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* No cross-fade during the circular theme reveal. */
@@ -134,18 +99,15 @@ body::after {
 @utility border-line {
   border-color: var(--line);
 }
+/* Kept for older markup: emphasis is now plain ink, not a rainbow fill. */
 @utility text-gradient {
-  background-image: linear-gradient(100deg, var(--color-accent), var(--color-accent-2) 55%, var(--color-accent-3));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--fg);
 }
 @utility card {
   background: var(--card-bg);
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: 0.75rem;
   box-shadow: var(--card-highlight), var(--card-shadow);
-  backdrop-filter: blur(14px);
   transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
   &:hover {
     box-shadow: var(--card-highlight), var(--card-shadow-hover);
@@ -222,40 +184,4 @@ body::after {
 @keyframes vantrel-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
-}
-
-/* Animated gradient edge on project cards: on hover with a mouse, always on touch screens. */
-@property --edge {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-.glow-border::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(from var(--edge), transparent 0 62%, var(--color-accent), var(--color-accent-2), var(--color-accent-3), transparent 96%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s;
-  animation: edge-spin 5s linear infinite;
-  pointer-events: none;
-  z-index: 2;
-}
-.glow-border:hover::after {
-  opacity: 1;
-}
-@media (hover: none) {
-  .glow-border::after {
-    opacity: 0.7;
-  }
-}
-@keyframes edge-spin {
-  to {
-    --edge: 360deg;
-  }
 }

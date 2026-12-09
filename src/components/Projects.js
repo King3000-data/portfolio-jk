@@ -39,14 +39,12 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      index="01"
-      eyebrow="Projects"
-      title="Things I've built and shipped"
-      intro="Three kinds of work: data and machine learning, web apps, and CRM systems. Each one links to the live work, the write-up or the code where it can be public."
+      title="Selected work"
+      intro="Data and machine learning, web apps and CRM systems. Where the work can be public, each project links to a live demo, a write-up or the code."
     >
       <Reveal className="mb-8" y={12}>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
-          <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Filter</span>
+          <span className="mr-1 text-sm text-muted">Show</span>
           {filters.map((a) => {
             const on = a.id === area;
             return (
@@ -55,14 +53,14 @@ export default function Projects() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setArea(a.id)}
-                className={`relative cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                  on ? 'border-transparent text-on-accent' : 'border-line text-muted hover:border-accent hover:text-[var(--fg)]'
+                className={`relative cursor-pointer rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
+                  on ? 'border-transparent text-[var(--bg)]' : 'border-line text-muted hover:border-accent hover:text-[var(--fg)]'
                 }`}
               >
                 {on && (
                   <motion.span
                     layoutId="project-filter"
-                    className="absolute inset-0 rounded-full bg-accent"
+                    className="absolute inset-0 rounded-md bg-[var(--fg)]"
                     transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}

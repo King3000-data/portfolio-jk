@@ -77,7 +77,7 @@ export default function ResponsiveDemo() {
           </div>
           <div className="flex min-h-0 flex-1 flex-col gap-1.5 p-2">
             <div className="flex items-center justify-between">
-              <span className="h-1.5 w-8 rounded bg-gradient-to-r from-accent to-accent-2" />
+              <span className="h-1.5 w-8 rounded bg-accent" />
               {size.cols > 1 ? (
                 <span className="flex gap-1">
                   {[0, 1, 2].map((k) => (
@@ -92,7 +92,7 @@ export default function ResponsiveDemo() {
                 </span>
               )}
             </div>
-            <span className="mt-1 h-2.5 w-4/5 rounded bg-gradient-to-r from-accent to-accent-2 opacity-90" />
+            <span className="mt-1 h-2.5 w-4/5 rounded bg-accent opacity-90" />
             <span className={`h-1.5 w-full rounded ${theme.line}`} />
             <span className={`h-1.5 w-2/3 rounded ${theme.line}`} />
             <div className="mt-1 grid min-h-0 flex-1 gap-1.5" style={{ gridTemplateColumns: `repeat(${size.cols}, minmax(0, 1fr))` }}>

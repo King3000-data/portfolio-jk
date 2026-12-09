@@ -14,8 +14,8 @@ export default function ProjectCard({ project }) {
   const [primary, ...more] = project.links;
 
   return (
-    <article className="card spotlight glow-border group flex h-full flex-col overflow-hidden transition-colors hover:border-accent/40">
-      <div className="relative h-64 overflow-hidden border-b border-line bg-gradient-to-br from-accent/10 via-transparent to-accent-2/10">
+    <article className="card group flex h-full flex-col overflow-hidden">
+      <div className="relative h-64 overflow-hidden border-b border-line surface-2">
         {project.gallery === 'vantrel' ? (
           <VantrelGallery />
         ) : project.image ? (
@@ -27,15 +27,15 @@ export default function ProjectCard({ project }) {
 
       <div className="flex flex-1 flex-col p-6">
         <CategoryTag category={project.category} kind={project.kind} className="mb-2.5" />
-        <h3 className="font-display text-xl font-bold">{project.name}</h3>
+        <h3 className="font-display text-2xl font-medium tracking-tight">{project.name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted text-pretty">{project.summary}</p>
 
         {project.stats ? (
           <dl className="mt-5 grid grid-cols-3 gap-2">
             {project.stats.map((s) => (
-              <div key={s.label} className="rounded-xl border border-line bg-[var(--bg)]/60 px-2.5 py-3">
+              <div key={s.label} className="border-l border-line pl-2.5">
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-lg leading-none font-bold sm:text-xl">
+                <dd className="font-display text-xl leading-none font-medium sm:text-2xl">
                   <span className="text-gradient">
                     {s.text ?? <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} duration={1.6} />}
                   </span>
@@ -58,18 +58,18 @@ export default function ProjectCard({ project }) {
         <ul className="flex flex-wrap gap-1.5 py-5">
           {project.stack.map((t) => (
             <li key={t}>
-              <SkillTag tag={t} className="block rounded-full border border-transparent bg-[var(--line)] px-2.5 py-0.5 font-mono text-[11px]" />
+              <SkillTag tag={t} className="block rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted" />
             </li>
           ))}
         </ul>
 
         {primary ? (
-          <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4">
+          <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4">
             <a
               href={primary.href}
               target={external(primary.href) ? '_blank' : undefined}
               rel={external(primary.href) ? 'noopener' : undefined}
-              className="group/cta inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-accent to-accent-2 px-4 py-2 text-sm font-semibold text-on-accent shadow-lg shadow-accent/20 transition-transform hover:-translate-y-0.5"
+              className="group/cta inline-flex items-center gap-1.5 rounded-md bg-[var(--fg)] px-4 py-2 text-sm font-semibold text-[var(--bg)] transition hover:bg-accent hover:text-on-accent"
             >
               {primary.label}
               <ArrowUpRight className="size-3.5 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
@@ -80,7 +80,7 @@ export default function ProjectCard({ project }) {
                 href={l.href}
                 target={external(l.href) ? '_blank' : undefined}
                 rel={external(l.href) ? 'noopener' : undefined}
-                className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent"
+                className="inline-flex items-center gap-1 py-2 text-sm font-semibold underline decoration-[var(--line-strong)] underline-offset-4 transition hover:text-accent hover:decoration-accent"
               >
                 {l.label}
                 <ArrowUpRight className="size-3" />
