@@ -1,39 +1,18 @@
 'use client';
 
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
 import { nav, site } from '@/data/content';
 import { Close, Download, Menu } from './Icons';
 import ThemeToggle from './ThemeToggle';
 
-function useActiveSection(ids) {
-  const [active, setActive] = useState('');
-  useEffect(() => {
-    // The hero (#top) is watched too, so scrolling back up clears the highlight.
-    const els = ['top', ...ids].map((id) => document.getElementById(id)).filter(Boolean);
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id === 'top' ? '' : e.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [ids]);
-  return active;
-}
-
-const ids = nav.map((n) => n.id);
-const noop = () => () => {};
-const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-
+// One header for every page: name, links, theme, resume, and a reading-progress bar along the bottom edge.
 export default function Nav() {
-  const active = useActiveSection(ids);
-  const mac = useSyncExternalStore(noop, isMac, () => false);
-  const [open, setOpen] = useState(false);
+  const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
@@ -51,54 +30,50 @@ export default function Nav() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const current = (href) => (href.startsWith('/#') ? false : path === href || path.startsWith(`${href}/`));
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color,backdrop-filter] duration-300 ${
-        scrolled || open
-          ? 'border-b border-line bg-[color-mix(in_oklch,var(--bg)_92%,transparent)] backdrop-blur'
-          : 'border-b border-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background,border-color] duration-300 ${
+        scrolled || open ? 'border-line bg-[color-mix(in_oklch,var(--bg)_88%,transparent)] backdrop-blur-md' : 'border-transparent'
       }`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent" style={{ scaleX: progress }} />
-      <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
-        <a href="#top" className="font-display text-xl font-medium tracking-tight transition hover:text-accent" onClick={() => setOpen(false)}>
+      <motion.div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-accent via-accent-3 to-accent-2"
+        style={{ scaleX: progress }}
+      />
+      <nav className="container-page flex h-16 items-center justify-between gap-3" aria-label="Main">
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="shrink-0 font-display text-xl font-medium tracking-tight transition hover:text-accent"
+        >
           Jared King
-        </a>
+        </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {nav.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                  active === item.id ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'
-                }`}
-                aria-current={active === item.id ? 'true' : undefined}
-              >
-                {active === item.id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-x-3 bottom-1 -z-10 h-px bg-accent"
-                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                  />
-                )}
-                {item.label}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden items-center md:flex">
+          {nav.map((item) => {
+            const on = current(item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={on ? 'page' : undefined}
+                  className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                    on ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'
+                  }`}
+                >
+                  {item.label}
+                  {on && <span aria-hidden className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-accent" />}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event('open-command-menu'))}
-            className="hidden items-center gap-2 rounded-md border border-line px-3 py-2 text-xs text-muted transition hover:border-accent hover:text-[var(--fg)] xl:inline-flex"
-            aria-label="Open command menu"
-          >
-            Quick jump
-            <kbd className="rounded border border-line px-1.5 font-mono text-[10px]">{mac ? '⌘K' : 'Ctrl K'}</kbd>
-          </button>
           <ThemeToggle />
           <a
             href={site.resume}
@@ -110,7 +85,7 @@ export default function Nav() {
           </a>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-md border border-line lg:hidden"
+            className="grid size-10 place-items-center rounded-md border border-line md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -125,7 +100,7 @@ export default function Nav() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="h-[calc(100dvh-4rem)] overflow-y-auto lg:hidden"
+            className="h-[calc(100dvh-4rem)] overflow-y-auto md:hidden"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'calc(100dvh - 4rem)' }}
             exit={{ opacity: 0, height: 0 }}
@@ -133,22 +108,17 @@ export default function Nav() {
           >
             <ul className="container-page flex flex-col gap-1 pt-6 pb-10">
               {nav.map((item, i) => (
-                <motion.li
-                  key={item.id}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 + i * 0.05 }}
-                >
-                  <a
-                    href={`#${item.id}`}
+                <motion.li key={item.href} initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 + i * 0.05 }}>
+                  <Link
+                    href={item.href}
                     onClick={() => setOpen(false)}
                     className="block border-b border-line py-4 font-display text-3xl font-medium"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
-              <motion.li initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="pt-6">
+              <motion.li initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="pt-6">
                 <a
                   href={site.resume}
                   target="_blank"

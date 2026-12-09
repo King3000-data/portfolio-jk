@@ -8,6 +8,7 @@ import useReducedMotion from '@/lib/useReducedMotion';
 import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
 import Section from './Section';
+import SkillWeb from './SkillWeb';
 
 const ease = [0.22, 1, 0.36, 1];
 const groupOf = Object.fromEntries(skills.flatMap((g) => g.items.map((s) => [s, g.group])));
@@ -17,17 +18,20 @@ function Proof({ skill }) {
   return (
     <div>
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{groupOf[skill]}</p>
-      <h3 className="mt-1 font-display text-2xl font-bold sm:text-3xl">{skill}</h3>
+      <h3 className="mt-1 font-display text-3xl font-medium tracking-tight">{skill}</h3>
       <p className="mt-1 text-sm text-muted">
         {proof.length > 0
-          ? `Shows up in ${proof.length} ${proof.length === 1 ? 'place' : 'places'} on this site.`
+          ? `Used in ${proof.length} ${proof.length === 1 ? 'place' : 'places'} you can see on this site.`
           : 'On my resume, without a public project here yet. Happy to walk through how I use it.'}
       </p>
       {proof.length > 0 && (
         <ul className="mt-5 space-y-2.5">
           {proof.map(([key, how], i) => {
             const src = proofSources[key];
-            const inPage = src.href.startsWith('#');
+            // Links within this page scroll smoothly.
+            const local = src.href;
+            const inPage = local.startsWith('#');
+            const ext = src.href.startsWith('http');
             return (
               <motion.li
                 key={key}
@@ -37,11 +41,13 @@ function Proof({ skill }) {
               >
                 <a
                   href={src.href}
+                  target={ext ? '_blank' : undefined}
+                  rel={ext ? 'noopener' : undefined}
                   onClick={
                     inPage
                       ? (e) => {
                           e.preventDefault();
-                          followHash(src.href);
+                          followHash(local);
                         }
                       : undefined
                   }
@@ -73,14 +79,22 @@ export default function Skills() {
   const panelRef = useRef(null);
   const items = skills.find((g) => g.group === group).items;
 
-  // Tags elsewhere on the page (experience, project stacks) open a skill here.
+  // Tags elsewhere (experience, project stacks) open a skill here, and so does a link
+  // from another page such as /about?skill=Python#skills.
   useEffect(() => {
-    const onSkill = (e) => {
-      setGroup(groupOf[e.detail]);
-      setSkill(e.detail);
+    const open = (name) => {
+      if (!groupOf[name]) return;
+      setGroup(groupOf[name]);
+      setSkill(name);
     };
+    const onSkill = (e) => open(e.detail);
     window.addEventListener(SKILL_EVENT, onSkill);
-    return () => window.removeEventListener(SKILL_EVENT, onSkill);
+    const want = new URLSearchParams(window.location.search).get('skill');
+    const raf = want ? requestAnimationFrame(() => open(want)) : 0;
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener(SKILL_EVENT, onSkill);
+    };
   }, []);
 
   const pick = (s) => {
@@ -97,10 +111,14 @@ export default function Skills() {
     <Section
       id="skills"
       title="Skills"
-      intro="Select a skill to see where I've used it, with links to the project or role."
+      intro="Grouped the way a resume reads. Pick an area, then a skill, to see where I've used it, with links to the project or role."
     >
-      <Reveal className="grid gap-5 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-        <div className="card p-5 sm:p-6 lg:sticky lg:top-24">
+      <Reveal className="grid gap-5 lg:grid-cols-[1.55fr_1fr] lg:items-start">
+        <div className="card hidden p-2 lg:block">
+          <SkillWeb group={group} skill={skill} onGroup={setGroup} onSkill={pick} />
+          <p className="mt-1 text-center text-xs text-muted">Bright dots have a project or role on this site to back them up.</p>
+        </div>
+        <div className="card p-5 sm:p-6 lg:hidden">
           <div role="tablist" aria-label="Skill groups" className="flex flex-wrap gap-1.5">
             {skills.map((g) => {
               const on = g.group === group;
@@ -168,8 +186,7 @@ export default function Skills() {
           <p className="mt-5 font-mono text-[11px] text-muted">The number on a skill is how many places on this site show it in use.</p>
         </div>
 
-        <div ref={panelRef} className="card spotlight relative overflow-hidden p-5 sm:p-7 lg:min-h-[22rem]" aria-live="polite">
-          <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-accent/15 blur-3xl" />
+        <div ref={panelRef} className="card relative overflow-hidden p-5 sm:p-7 lg:min-h-[22rem]" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={skill}

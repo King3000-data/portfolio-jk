@@ -1,29 +1,36 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import constellations from '@/lib/constellations';
 
-// The page's living backdrop, fixed behind everything: faint "data streams", particles
-// flowing through a slowly changing current. They swirl around the cursor or finger,
-// burst outward on a tap and speed up while you scroll. Kept faint so it reads as texture.
-// Pauses when the tab is hidden; with reduced motion nothing is drawn.
+// The page's living backdrop, fixed behind everything:
+// - soft aurora blobs that drift on their own and slide with scroll (parallax),
+// - a glow that follows the cursor on devices with a mouse,
+// - "data streams": particles flowing through a slowly changing current. They swirl
+//   around the cursor or finger, burst outward on a tap, speed up while you scroll,
+//   draw threads to the cursor, and shift from rust to gold to blue as you move down the page.
+// - every so often some of them gather into a zodiac constellation, hold it for a moment
+//   with its name, then scatter back into the current.
+// Pauses when the tab is hidden; with reduced motion only the still aurora shows.
 
-// Mostly ink with a thread of the rust accent, so the motion reads as texture, not a light show.
+// Rust, gold and blue, the site's accent family. Light theme uses deeper steps so the
+// streams stay visible on paper; dark uses brighter ones.
 const PALETTE = {
   dark: [
-    [225, 215, 200],
-    [226, 140, 96],
-    [160, 175, 200],
+    [240, 132, 84],
+    [246, 196, 104],
+    [120, 168, 236],
   ],
   light: [
-    [60, 52, 44],
-    [184, 84, 44],
-    [70, 88, 120],
+    [196, 82, 40],
+    [206, 142, 28],
+    [44, 96, 178],
   ],
 };
 const BUCKETS = 18;
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-// Position 0..1 around the cyan → violet → amber → cyan loop.
+// Position 0..1 around the rust → gold → blue → rust loop.
 const cycle = (pal, t) => {
   const s = (((t % 1) + 1) % 1) * 3;
   const i = Math.floor(s);
@@ -33,12 +40,15 @@ const cycle = (pal, t) => {
 export default function LiveBackground() {
   const canvasRef = useRef(null);
   const rootRef = useRef(null);
+  const glowRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const root = rootRef.current;
+    const glow = glowRef.current;
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     let w = 0;
     let h = 0;
@@ -50,6 +60,13 @@ export default function LiveBackground() {
     let progress = 0;
     const pointer = { x: -9999, y: -9999, on: false };
     const bursts = [];
+    // Constellation state: which shape, where, which particles are its stars, and when it started.
+    let sky = null;
+    let nextSky = 3500;
+    let shapeIndex = Math.floor(Math.random() * constellations.length);
+    const GATHER = 2200;
+    const HOLD = 3600;
+    const monoFont = getComputedStyle(document.body).getPropertyValue('--font-plex-mono') || 'monospace';
 
     const isDark = () => document.documentElement.classList.contains('dark');
 
@@ -71,7 +88,8 @@ export default function LiveBackground() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(240, Math.max(70, (w * h) / 7000)));
+      const count = Math.round(Math.min(340, Math.max(110, (w * h) / 5000)));
+      sky = null;
       parts = Array.from({ length: count }, () => spawn({ hue: Math.random(), speed: 0.6 + Math.random() * 0.8 }));
     };
 
@@ -106,6 +124,7 @@ export default function LiveBackground() {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
       pointer.on = true;
+      if (glow && finePointer) glow.style.transform = `translate3d(${e.clientX - 300}px, ${e.clientY - 300}px, 0)`;
     };
     const onLeave = () => {
       pointer.on = false;
@@ -118,18 +137,117 @@ export default function LiveBackground() {
       if (bursts.length > 4) bursts.shift();
     };
 
+    // How much page content (text, cards, images) a box would sit on top of, sampled on a 5x5 grid.
+    const busy = (x0, y0, size) => {
+      let hits = 0;
+      for (let i = 0; i < 5; i += 1) {
+        for (let j = 0; j < 5; j += 1) {
+          // The name sits under the shape, so the box sampled is a little taller than it is wide.
+          const el = document.elementFromPoint(x0 + (size * (i + 0.5)) / 5, y0 + ((size + 30) * (j + 0.5)) / 5);
+          if (el && el.closest('p, h1, h2, h3, h4, li, a, button, img, figure, dl, label, .card, nav')) hits += 1;
+        }
+      }
+      return hits;
+    };
+
+    const startSky = () => {
+      const shape = constellations[shapeIndex % constellations.length];
+      const size = Math.max(140, Math.min(260, Math.min(w, h) * 0.3));
+      // Try up to 40 spots and keep the emptiest, so a constellation never sits on the words.
+      let best = null;
+      for (let n = 0; n < 40; n += 1) {
+        const x0 = 16 + Math.random() * Math.max(0, w - size - 32);
+        const y0 = 76 + Math.random() * Math.max(0, h - size - 110);
+        const score = busy(x0, y0, size);
+        if (!best || score < best.score) best = { x0, y0, score };
+        if (score === 0) break;
+      }
+      if (best.score > 3) {
+        nextSky = time + 2500; // Too crowded right now; look again shortly.
+        return;
+      }
+      shapeIndex += 1;
+      const { x0, y0 } = best;
+      const free = parts.filter((p) => !p.star);
+      const stars = shape.stars.map(([sx, sy]) => {
+        const tx = x0 + sx * size;
+        const ty = y0 + sy * size;
+        let pick = 0;
+        let pickD = Infinity;
+        free.forEach((p, i) => {
+          const d = (p.x - tx) ** 2 + (p.y - ty) ** 2;
+          if (d < pickD) {
+            pickD = d;
+            pick = i;
+          }
+        });
+        const p = free.splice(pick, 1)[0];
+        p.star = { x: tx, y: ty };
+        return p;
+      });
+      sky = { shape, stars, start: time, cx: x0 + size / 2, cy: y0 + size / 2, size, x0, y0 };
+    };
+
+    const updateSky = (dark, pal) => {
+      if (!sky) {
+        if (time >= nextSky && parts.length > 40) startSky();
+        return;
+      }
+      const t = time - sky.start;
+      if (t > GATHER + HOLD) {
+        // Scatter: let the stars go and push everything nearby outward.
+        for (const p of sky.stars) {
+          p.star = null;
+          p.life = 200 + Math.random() * 400;
+        }
+        bursts.push({ x: sky.cx, y: sky.cy, age: 0 });
+        sky = null;
+        nextSky = time + 7000 + Math.random() * 5000;
+        return;
+      }
+      const fadeIn = Math.min(1, Math.max(0, (t - GATHER * 0.6) / (GATHER * 0.5)));
+      const fadeOut = Math.min(1, Math.max(0, (GATHER + HOLD - t) / 700));
+      const k = fadeIn * fadeOut;
+      if (k <= 0) return;
+      const [r, g, b] = cycle(pal, progress + 0.15);
+      ctx.save();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${k * (dark ? 0.55 : 0.5)})`;
+      ctx.beginPath();
+      for (const [a, z] of sky.shape.lines) {
+        ctx.moveTo(sky.stars[a].x, sky.stars[a].y);
+        ctx.lineTo(sky.stars[z].x, sky.stars[z].y);
+      }
+      ctx.stroke();
+      for (const p of sky.stars) {
+        ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${k * 0.18})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = dark ? `rgba(255, 244, 228, ${k * 0.95})` : `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${k})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.font = `500 11px ${monoFont}`;
+      ctx.letterSpacing = '0.2em';
+      ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${k * 0.8})`;
+      ctx.fillText(sky.shape.name.toUpperCase(), sky.x0, sky.y0 + sky.size + 22);
+      ctx.restore();
+    };
+
     const draw = () => {
       time += 16;
       const dark = isDark();
       const pal = dark ? PALETTE.dark : PALETTE.light;
-      const alpha = dark ? 0.22 : 0.16;
+      const alpha = dark ? 0.6 : 0.5;
 
       // Fade the previous frame instead of clearing it, which leaves short trails.
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0,0,0,0.085)';
+      ctx.fillStyle = 'rgba(0,0,0,0.06)';
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
-      ctx.lineWidth = 1;
+      ctx.lineWidth = dark ? 1.5 : 1.35;
       ctx.lineCap = 'round';
 
       boost *= 0.94;
@@ -137,6 +255,15 @@ export default function LiveBackground() {
       const groups = Array.from({ length: BUCKETS }, () => []);
 
       for (const p of parts) {
+        if (p.star) {
+          // A star of the current constellation glides to its spot and waits there.
+          p.px = p.x;
+          p.py = p.y;
+          p.x += (p.star.x - p.x) * 0.075;
+          p.y += (p.star.y - p.y) * 0.075;
+          groups[0].push(p);
+          continue;
+        }
         const a = field(p.x, p.y);
         let vx = Math.cos(a) * p.speed * pace;
         let vy = Math.sin(a) * p.speed * pace;
@@ -179,6 +306,24 @@ export default function LiveBackground() {
       }
       for (const b of bursts) b.age += 1;
       while (bursts.length && bursts[0].age > 40) bursts.shift();
+
+      updateSky(dark, pal);
+
+      // Threads from the cursor to nearby particles, so the background reacts to every move.
+      if (pointer.on) {
+        const [r, gg, bb] = cycle(pal, progress);
+        ctx.lineWidth = 0.8;
+        for (const p of parts) {
+          const d = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+          if (d > 150) continue;
+          ctx.strokeStyle = `rgba(${r | 0}, ${gg | 0}, ${bb | 0}, ${(1 - d / 150) * (dark ? 0.35 : 0.3)})`;
+          ctx.beginPath();
+          ctx.moveTo(pointer.x, pointer.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+        ctx.lineWidth = dark ? 1.5 : 1.35;
+      }
 
       groups.forEach((g, i) => {
         if (!g.length) return;
@@ -224,6 +369,20 @@ export default function LiveBackground() {
 
   return (
     <div ref={rootRef} aria-hidden className="pointer-events-none fixed inset-0 -z-20 overflow-hidden [--bg-p:0]">
+      <div className="absolute inset-0 [transform:translate3d(0,calc(var(--bg-p)*-25vh),0)]">
+        <div className="absolute -top-[20%] -left-[10%] h-[60vmax] w-[60vmax] animate-aurora rounded-full bg-[radial-gradient(circle,var(--aurora-1),transparent_65%)] blur-3xl" />
+      </div>
+      <div className="absolute inset-0 [transform:translate3d(0,calc(var(--bg-p)*-55vh),0)]">
+        <div className="absolute top-[30%] -right-[15%] h-[55vmax] w-[55vmax] animate-aurora rounded-full bg-[radial-gradient(circle,var(--aurora-2),transparent_65%)] blur-3xl [animation-delay:-8s]" />
+      </div>
+      <div className="absolute inset-0 [transform:translate3d(0,calc(var(--bg-p)*-12vh),0)]">
+        <div className="absolute -bottom-[25%] left-[20%] h-[50vmax] w-[50vmax] animate-aurora rounded-full bg-[radial-gradient(circle,var(--aurora-3),transparent_65%)] blur-3xl [animation-delay:-14s]" />
+      </div>
+      <div
+        ref={glowRef}
+        className="absolute top-0 left-0 hidden size-[600px] rounded-full bg-[radial-gradient(circle,var(--aurora-2),transparent_60%)] opacity-60 transition-transform duration-300 ease-out [@media(hover:hover)_and_(pointer:fine)]:block"
+        style={{ transform: 'translate3d(-9999px,-9999px,0)' }}
+      />
       <canvas ref={canvasRef} className="absolute inset-0" />
     </div>
   );
