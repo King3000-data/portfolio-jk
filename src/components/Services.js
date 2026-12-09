@@ -1,12 +1,10 @@
 import { focusAreas, skills } from '@/data/content';
-import { FocusIcons } from './Icons';
+import Link from 'next/link';
+import { ArrowUpRight, FocusIcons } from './Icons';
 import Reveal from './Reveal';
 import Section from './Section';
-import SkillTag from './SkillTag';
 
-// "What I do": the six kinds of work, then the tools behind them.
-const tools = ['Python', 'SQL', 'pandas', 'NumPy', 'DuckDB', 'Power BI', 'Tableau', 'Slate CRM', 'React', 'Next.js', 'Tailwind CSS', 'PowerShell', 'Playwright'];
-const known = new Set(skills.flatMap((g) => g.items).concat('Slate CRM'));
+// "What I do": the six kinds of work. The full skill list lives on the About page.
 
 export default function Services() {
   return (
@@ -35,13 +33,10 @@ export default function Services() {
         })}
       </ul>
       <Reveal className="mt-8">
-        <ul className="flex flex-wrap gap-2" aria-label="Tools I use">
-          {tools.filter((t) => known.has(t)).map((t) => (
-            <li key={t}>
-              <SkillTag tag={t} className="block rounded-md border border-line bg-elev px-3 py-1.5 font-mono text-xs" />
-            </li>
-          ))}
-        </ul>
+        <Link href="/about#skills" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+          See all {skills.reduce((n, g) => n + g.items.length, 0)} skills and where I&rsquo;ve used them
+          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
       </Reveal>
     </Section>
   );

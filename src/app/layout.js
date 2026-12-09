@@ -63,6 +63,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`dark ${display.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
