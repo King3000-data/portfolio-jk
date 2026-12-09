@@ -9,7 +9,7 @@ import constellations from '@/lib/constellations';
 // - "data streams": particles flowing through a slowly changing current. They swirl
 //   around the cursor or finger, burst outward on a tap, speed up while you scroll,
 //   draw threads to the cursor, and shift from rust to gold to blue as you move down the page.
-// - every so often some of them gather into a zodiac constellation, hold it for a moment
+// - several groups gather into astronomical constellations, hold them briefly
 //   with its name, then scatter back into the current.
 // Pauses when the tab is hidden; with reduced motion only the still aurora shows.
 
@@ -50,6 +50,7 @@ export default function LiveBackground() {
     const root = rootRef.current;
     const glow = glowRef.current;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -66,10 +67,19 @@ export default function LiveBackground() {
     // Constellation state: which shape, where, which particles are its stars, and when it started.
     // Several can be up at once, each in its own empty patch of the screen.
     let skies = [];
-    let nextSky = 1500;
-    let shapeIndex = Math.floor(Math.random() * constellations.length);
-    const GATHER = 2200;
-    const HOLD = 3600;
+    let nextSky = 180;
+    let deck = [];
+    const GATHER = 1500;
+    const HOLD = 5900;
+    // Shuffle without replacement so the entire catalog gets a turn.
+    const refillDeck = () => {
+      deck = [...constellations];
+      for (let i = deck.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+    };
+    refillDeck();
     const monoFont = getComputedStyle(document.body).getPropertyValue('--font-plex-mono') || 'monospace';
 
     const isDark = () => document.documentElement.classList.contains('dark');
@@ -93,6 +103,7 @@ export default function LiveBackground() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.round(Math.min(340, Math.max(110, (w * h) / 5000)));
       skies = [];
+      nextSky = time + 180;
       parts = Array.from({ length: count }, () => spawn({ hue: Math.random(), speed: 0.6 + Math.random() * 0.8 }));
     };
 
@@ -156,20 +167,23 @@ export default function LiveBackground() {
       return hits;
     };
 
-    // Phones get two at a time, wide screens three.
-    const maxSkies = () => (w < 640 ? 2 : w < 1280 ? 2 : 3);
+    // Scale density to viewport area, keeping a ceiling for rendering cost.
+    const maxSkies = () => (w < 640 ? (h < 600 ? 2 : 3) : w < 1280 ? 4 : 5);
 
     const overlapsSky = (x0, y0, size) =>
-      skies.some((s) => x0 < s.x0 + s.size + 40 && x0 + size + 40 > s.x0 && y0 < s.y0 + s.size + 60 && y0 + size + 60 > s.y0);
+      skies.some((s) => x0 < s.x0 + s.size + 16 && x0 + size + 16 > s.x0 && y0 < s.y0 + s.size + 34 && y0 + size + 34 > s.y0);
 
     const startSky = () => {
-      const shape = constellations[shapeIndex % constellations.length];
-      const base = Math.max(110, Math.min(240, Math.min(w, h) * 0.28));
-      // Try up to 70 spots in sizes from small to full and keep the emptiest, so a
+      if (!deck.length) refillDeck();
+      const index = deck.findIndex((candidate) => !skies.some((s) => s.shape.name === candidate.name));
+      if (index < 0) { nextSky = time + 500; return; }
+      const shape = deck[index];
+      const base = Math.max(80, Math.min(210, Math.min(w, h) * 0.25));
+      // Try up to 48 spots in sizes from small to full and keep the emptiest, so a
       // constellation can tuck into gaps between sections but never sits on the words.
       let best = null;
-      for (let n = 0; n < 90; n += 1) {
-        const size = base * (0.6 + Math.random() * 0.4);
+      for (let n = 0; n < 48; n += 1) {
+        const size = base * (0.66 + Math.random() * 0.34);
         const x0 = 12 + Math.random() * Math.max(0, w - size - 24);
         const y0 = 70 + Math.random() * Math.max(0, h - size - 100);
         if (overlapsSky(x0, y0, size)) continue;
@@ -178,14 +192,13 @@ export default function LiveBackground() {
         if (!best || score < best.score) best = { x0, y0, size, score };
         if (score < 0 && size > base * 0.9) break;
       }
-      // Phones have little empty room, so there a shape may sit faintly behind
-      // plain text rather than not show at all; desktop keeps it fully clear.
-      const phone = w < 640;
-      if (!best || best.score > (phone ? 20 : 1)) {
-        nextSky = time + 1200; // Too crowded right now; look again shortly.
+      // Prefer open space, but allow softly dimmed, unlabelled figures behind
+      // text when the viewport is busy. Cards and controls remain on top.
+      if (!best) {
+        nextSky = time + 650;
         return;
       }
-      shapeIndex += 1;
+      deck.splice(index, 1);
       const { x0, y0, size } = best;
       const free = parts.filter((p) => !p.star);
       const stars = shape.stars.map(([sx, sy]) => {
@@ -204,10 +217,10 @@ export default function LiveBackground() {
         p.star = { x: tx, y: ty };
         return p;
       });
-      const dim = best.score > 1 ? 0.6 : 1;
+      const dim = best.score > 20 ? 0.38 : best.score > 1 ? 0.62 : 1;
       skies.push({ shape, stars, start: time, cx: x0 + size / 2, cy: y0 + size / 2, size, x0, y0, dim });
       // Stagger the next one so they don't all appear and scatter together.
-      nextSky = time + 1800 + Math.random() * 2200;
+      nextSky = time + 450 + Math.random() * 450;
     };
 
     const drawSky = (sky, dark, pal) => {
@@ -219,7 +232,8 @@ export default function LiveBackground() {
           p.life = 200 + Math.random() * 400;
         }
         bursts.push({ x: sky.cx, y: sky.cy, age: 0 });
-        nextSky = Math.max(nextSky, time + 1200 + Math.random() * 1800);
+        if (bursts.length > 4) bursts.shift();
+        nextSky = Math.min(nextSky, time + 250 + Math.random() * 350);
         return false;
       }
       const fadeIn = Math.min(1, Math.max(0, (t - GATHER * 0.6) / (GATHER * 0.5)));

@@ -171,47 +171,64 @@ body {
   to { transform: scaleX(1); }
 }
 
-/* Page transition (see app/template.js): the curtain shows the page name, then
-   dissolves like digital rain: a soft edge sweeps down through fine vertical scanlines. */
+/* Binary rain: the ink recedes top-to-bottom while the title stays on its own
+   unmasked layer. CSS always releases the page, even if canvas is unavailable. */
 .page-curtain {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 55%), repeating-linear-gradient(90deg, #000 0 2px, rgb(0 0 0 / 0.55) 2px 4px);
-  mask-image: linear-gradient(to top, #000 45%, transparent 55%), repeating-linear-gradient(90deg, #000 0 2px, rgb(0 0 0 / 0.55) 2px 4px);
-  -webkit-mask-size: 100% 300%, auto;
-  mask-size: 100% 300%, auto;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  -webkit-mask-position: 0 100%, 0 0;
-  mask-position: 0 100%, 0 0;
-  animation: curtain-digital 0.55s cubic-bezier(0.45, 0, 0.2, 1) 0.32s both;
-}
-.page-curtain--ink {
+  overflow: hidden;
   z-index: 92;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--color-accent) 22%, var(--fg)), var(--fg) 65%);
+  animation: curtain-finish 1.1s step-end both;
+}
+.page-curtain__wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, #10271d, #030b07 75%);
+  -webkit-mask-image: linear-gradient(to top, #000 46%, transparent 54%);
+  mask-image: linear-gradient(to top, #000 46%, transparent 54%);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
+  animation: curtain-digital 0.82s cubic-bezier(0.42, 0, 0.35, 1) 0.23s both;
+}
+.page-curtain__rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .page-curtain__name {
-  color: var(--bg);
+  position: relative;
+  z-index: 1;
+  max-width: calc(100% - 3rem);
+  text-align: center;
+  color: #f3f7f2;
   font-size: clamp(2.25rem, 7vw, 5rem);
   font-style: italic;
   letter-spacing: -0.01em;
-  animation: curtain-name 0.3s ease-out both;
+  text-shadow: 0 2px 20px #030b07, 0 0 12px #030b07;
+  animation: curtain-name 0.3s ease-out both, curtain-title-out 0.25s ease-in 0.58s forwards;
 }
 @keyframes curtain-digital {
   to {
-    -webkit-mask-position: 0 0, 0 0;
-    mask-position: 0 0, 0 0;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
     visibility: hidden;
   }
 }
 @keyframes curtain-name {
-  from {
-    opacity: 0;
-    filter: blur(6px);
-  }
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: none; }
+}
+@keyframes curtain-title-out {
+  to { opacity: 0; }
+}
+@keyframes curtain-finish {
+  to { visibility: hidden; }
 }
 /* The page itself rises into focus. Only main moves, because a transform on the wrapper
    would detach the fixed nav and background while it runs. */
