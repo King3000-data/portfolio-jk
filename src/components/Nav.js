@@ -1,41 +1,16 @@
 'use client';
 
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { nav, site } from '@/data/content';
-import { Close, Download, Menu } from './Icons';
+import { Download } from './Icons';
 import ThemeToggle from './ThemeToggle';
 
-function useActiveSection(ids) {
-  const [active, setActive] = useState('');
-  useEffect(() => {
-    // The hero (#top) is watched too, so scrolling back up clears the highlight.
-    const els = ['top', ...ids].map((id) => document.getElementById(id)).filter(Boolean);
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id === 'top' ? '' : e.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [ids]);
-  return active;
-}
-
-const ids = nav.map((n) => n.id);
-const noop = () => () => {};
-const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-
+// One quiet header for every page: name, three links, theme and resume.
 export default function Nav() {
-  const active = useActiveSection(ids);
-  const mac = useSyncExternalStore(noop, isMac, () => false);
-  const [open, setOpen] = useState(false);
+  const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -44,61 +19,40 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  const current = (href) => (href === '/about' ? path === '/about' : href === '/#work' && path.startsWith('/projects'));
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color,backdrop-filter] duration-300 ${
-        scrolled || open
-          ? 'border-b border-line bg-[color-mix(in_oklch,var(--bg)_92%,transparent)] backdrop-blur'
-          : 'border-b border-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background,border-color] duration-300 ${
+        scrolled ? 'border-line bg-[color-mix(in_oklch,var(--bg)_92%,transparent)] backdrop-blur' : 'border-transparent'
       }`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent" style={{ scaleX: progress }} />
-      <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
-        <a href="#top" className="font-display text-xl font-medium tracking-tight transition hover:text-accent" onClick={() => setOpen(false)}>
+      <nav className="container-page flex h-16 items-center justify-between gap-3" aria-label="Main">
+        <Link href="/" className="shrink-0 font-display text-xl font-medium tracking-tight transition hover:text-accent">
           Jared King
-        </a>
+        </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {nav.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                  active === item.id ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'
-                }`}
-                aria-current={active === item.id ? 'true' : undefined}
-              >
-                {active === item.id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-x-3 bottom-1 -z-10 h-px bg-accent"
-                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                  />
-                )}
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event('open-command-menu'))}
-            className="hidden items-center gap-2 rounded-md border border-line px-3 py-2 text-xs text-muted transition hover:border-accent hover:text-[var(--fg)] xl:inline-flex"
-            aria-label="Open command menu"
-          >
-            Quick jump
-            <kbd className="rounded border border-line px-1.5 font-mono text-[10px]">{mac ? '⌘K' : 'Ctrl K'}</kbd>
-          </button>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <ul className="flex items-center">
+            {nav.map((item) => {
+              const on = current(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={on ? 'page' : undefined}
+                    className={`relative rounded-md px-2 py-2 text-sm font-medium transition-colors sm:px-3 ${
+                      on ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'
+                    }`}
+                  >
+                    {item.label}
+                    {on && <span aria-hidden className="absolute inset-x-2 bottom-1 h-px bg-accent sm:inset-x-3" />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
           <ThemeToggle />
           <a
             href={site.resume}
@@ -108,60 +62,8 @@ export default function Nav() {
           >
             Resume <Download className="size-4" />
           </a>
-          <button
-            type="button"
-            className="grid size-10 place-items-center rounded-md border border-line lg:hidden"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-          >
-            {open ? <Close className="size-5" /> : <Menu className="size-5" />}
-          </button>
         </div>
       </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            className="h-[calc(100dvh-4rem)] overflow-y-auto lg:hidden"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'calc(100dvh - 4rem)' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ul className="container-page flex flex-col gap-1 pt-6 pb-10">
-              {nav.map((item, i) => (
-                <motion.li
-                  key={item.id}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 + i * 0.05 }}
-                >
-                  <a
-                    href={`#${item.id}`}
-                    onClick={() => setOpen(false)}
-                    className="block border-b border-line py-4 font-display text-3xl font-medium"
-                  >
-                    {item.label}
-                  </a>
-                </motion.li>
-              ))}
-              <motion.li initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="pt-6">
-                <a
-                  href={site.resume}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-2 rounded-md bg-[var(--fg)] px-5 py-3 font-semibold text-[var(--bg)]"
-                >
-                  Download resume <Download className="size-4" />
-                </a>
-              </motion.li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

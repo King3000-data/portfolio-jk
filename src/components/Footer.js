@@ -8,7 +8,7 @@ export default function Footer() {
           © {new Date().getFullYear()} {site.name}
         </p>
         <p>Vidor, Texas · Open to remote work</p>
-        <a href="#top" className="transition hover:text-accent">
+        <a href="#main" className="transition hover:text-accent">
           Back to top ↑
         </a>
       </div>

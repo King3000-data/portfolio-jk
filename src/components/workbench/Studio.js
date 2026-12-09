@@ -50,7 +50,7 @@ export default function Studio({ step, setStep, app }) {
   const stop = () => setTouring(false);
 
   return (
-    <div ref={ref} id="workbench-studio" className="scroll-mt-24 overflow-hidden rounded-2xl border border-line surface-2 shadow-xl">
+    <div ref={ref} id="workbench-studio" className="scroll-mt-24 overflow-hidden rounded-lg border border-line surface-2">
       <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
         <span className="size-2.5 rounded-full bg-rose-400" />
         <span className="size-2.5 rounded-full bg-amber-400" />

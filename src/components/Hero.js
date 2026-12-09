@@ -75,7 +75,7 @@ export default function Hero() {
 
           <motion.div {...item(0.42)} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
-              href="#projects"
+              href="#work"
               className="group inline-flex items-center gap-2 rounded-md bg-[var(--fg)] px-5 py-3 font-semibold text-[var(--bg)] transition hover:bg-accent hover:text-on-accent"
             >
               See the work

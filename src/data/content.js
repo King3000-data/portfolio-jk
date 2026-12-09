@@ -31,13 +31,11 @@ export const site = {
   },
 };
 
+// Top navigation on every page. Work and Contact live on the home page; About is its own page.
 export const nav = [
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
+  { href: '/#work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
 export const focusAreas = [
@@ -100,7 +98,10 @@ export const experience = [
     org: 'Lamar University',
     place: 'Beaumont, TX',
     period: 'January 2024 – Present',
+    short: '2024 – now',
     current: true,
+    summary:
+      'Retention and enrollment reporting for Student Success. I built the Python tool the reports run on and led the technical build of our Slate CRM portals.',
     points: [
       'Build enrollment and retention reports that combine term enrollment, degree and academic standing data to track retention and GPA trends across terms.',
       'Automate data cleaning, ID normalization and report updates with Data Workbench, a Python tool I built.',
@@ -115,6 +116,9 @@ export const experience = [
     org: 'United States Navy',
     place: 'Bremerton, WA',
     period: 'November 2014 – November 2018',
+    short: '2014 – 2018',
+    summary:
+      'Aviation fuels: tested fuel against spec, kept fueling equipment mission-ready and trained sailors on safety and emergency procedures.',
     points: [
       'Tested fuel samples for quality, including FSII additive levels, and logged results against specification limits.',
       'Ran operational tests and maintenance on fueling equipment, troubleshooting faults to keep it mission-ready.',
@@ -128,7 +132,9 @@ export const experience = [
 export const featuredProject = {
   name: 'Data Workbench',
   slug: 'data-workbench',
+  page: '/projects/data-workbench',
   category: 'data',
+  oneLine: 'A Python app that replaced a pile of one-off reporting scripts: cleaning, SQL, charts and an explainable risk model, all in one place.',
   kind: 'Analytics app',
   tagline: 'A local analytics app that replaced a pile of one-off scripts.',
   summary:
@@ -171,6 +177,8 @@ export const projects = [
   {
     name: 'RFM Customer Segmentation',
     slug: 'rfm',
+    page: '/projects/rfm',
+    oneLine: 'Groups 4,320 customers by how recently, how often and how much they buy, then checks the groups against 90 days of data the model never saw.',
     category: 'data',
     kind: 'Machine learning',
     summary:
@@ -192,6 +200,8 @@ export const projects = [
   {
     name: 'COVID-19 Mortality Variations',
     slug: 'covid',
+    page: '/projects/covid',
+    oneLine: 'Tests how U.S. COVID-19 death rates differed by age, year and contributing condition across 1.09 million deaths.',
     category: 'data',
     kind: 'Statistics',
     summary:
@@ -213,6 +223,8 @@ export const projects = [
   {
     name: 'Slate Student Success Portals',
     slug: 'slate',
+    page: '/projects/slate',
+    oneLine: 'Advising portals for a university CRM rollout: student search, check-in, appointment queues and advising notes.',
     category: 'systems',
     kind: 'CRM implementation',
     summary:
@@ -231,6 +243,8 @@ export const projects = [
   {
     name: 'Vantrel: Multi-Store Commerce',
     slug: 'vantrel',
+    page: '/projects/vantrel',
+    oneLine: 'A deployed storefront and admin dashboard that share one API, with Stripe test checkout and an admin you can open without signing in.',
     category: 'web',
     kind: 'Full-stack app',
     summary:
@@ -248,23 +262,6 @@ export const projects = [
       { label: 'Admin demo', href: 'https://ecommerce-admin-project.vercel.app/ff8d9174-4e15-4d9b-8086-a43bff3ebabc' },
       { label: 'Code', href: 'https://github.com/King3000-data/ecommerce-admin' },
     ],
-  },
-  {
-    name: 'This Portfolio',
-    slug: 'portfolio',
-    category: 'web',
-    kind: 'Front-end site',
-    summary:
-      'Designed and built from scratch: responsive on every screen, animated with Motion, respects reduced-motion settings and loads fast.',
-    visual: 'web',
-    finding: 'One content file drives every section, so updating the site never means touching components.',
-    stats: [
-      { value: 1, label: 'content file drives every section' },
-      { value: 2, label: 'themes, light and dark' },
-      { text: 'Static', label: 'pages with optimized images' },
-    ],
-    stack: ['Next.js', 'React', 'Tailwind CSS', 'Motion'],
-    links: [{ label: 'Code', href: 'https://github.com/King3000-data/portfolio-jk' }],
   },
 ];
 
@@ -309,11 +306,13 @@ export const skills = [
 export const education = [
   {
     degree: 'Master of Science, Management Information Systems',
+    short: 'M.S. in Management Information Systems',
     school: 'Lamar University',
     date: 'December 2024',
   },
   {
     degree: 'Bachelor of Business Administration, Management Information Systems',
+    short: 'B.B.A. in MIS',
     school: 'Lamar University',
     date: 'May 2023',
     honor: 'Magna Cum Laude',
@@ -331,14 +330,14 @@ export const projectCategories = [
 // Where each skill shows up on this site. Keys in `proofSources` are the places;
 // `skillProof` pairs a skill with those places and one line on how it was used.
 export const proofSources = {
-  lamar: { label: 'Lamar University', kind: 'Current role', href: '#experience' },
-  navy: { label: 'U.S. Navy', kind: 'Military service', href: '#experience' },
-  'data-workbench': { label: 'Data Workbench', kind: 'Featured build', href: '#project-data-workbench' },
+  lamar: { label: 'Lamar University', kind: 'Current role', href: '/about#experience' },
+  navy: { label: 'U.S. Navy', kind: 'Military service', href: '/about#experience' },
+  'data-workbench': { label: 'Data Workbench', kind: 'Featured build', href: '/projects/data-workbench' },
   rfm: { label: 'RFM Customer Segmentation', kind: 'Project page', href: '/projects/rfm' },
   covid: { label: 'COVID-19 Mortality Variations', kind: 'Project page', href: '/projects/covid' },
-  slate: { label: 'Slate Student Success Portals', kind: 'Systems project', href: '#project-slate' },
-  vantrel: { label: 'Vantrel', kind: 'Full-stack project', href: '#project-vantrel' },
-  portfolio: { label: 'This Portfolio', kind: 'Front-end project', href: '#project-portfolio' },
+  slate: { label: 'Slate Student Success Portals', kind: 'Systems project', href: '/projects/slate' },
+  vantrel: { label: 'Vantrel', kind: 'Full-stack project', href: '/projects/vantrel' },
+  portfolio: { label: 'This site', kind: 'Front-end code', href: 'https://github.com/King3000-data/portfolio-jk' },
 };
 
 export const skillProof = {

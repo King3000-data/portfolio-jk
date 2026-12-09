@@ -28,7 +28,6 @@
   --accent-2: oklch(0.42 0.08 250);
   --accent-3: oklch(0.66 0.12 80);
   --on-accent: oklch(0.99 0.003 85);
-  --glow: oklch(0.55 0.16 38 / 0.05);
   --card-bg: oklch(0.993 0.004 85);
   --card-shadow: 0 1px 2px oklch(0.3 0.02 60 / 0.05);
   --card-shadow-hover: 0 1px 2px oklch(0.3 0.02 60 / 0.06), 0 8px 24px -12px oklch(0.3 0.02 60 / 0.18);
@@ -49,7 +48,6 @@
   --accent-2: oklch(0.74 0.07 240);
   --accent-3: oklch(0.82 0.11 85);
   --on-accent: oklch(0.17 0.006 60);
-  --glow: oklch(0.72 0.14 45 / 0.06);
   --card-bg: oklch(0.205 0.007 60);
   --card-shadow: 0 1px 0 oklch(0 0 0 / 0.2);
   --card-shadow-hover: 0 1px 0 oklch(0 0 0 / 0.2), 0 12px 32px -16px oklch(0 0 0 / 0.6);
@@ -131,34 +129,6 @@ body {
   @media (width >= 40rem) {
     padding-inline: 2rem;
   }
-}
-
-/* Spotlight that follows the pointer on cards (set by JS via --mx/--my). */
-.spotlight {
-  position: relative;
-  isolation: isolate;
-}
-.spotlight::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 45%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  z-index: -1;
-  pointer-events: none;
-}
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
 }
 
 @layer base {
