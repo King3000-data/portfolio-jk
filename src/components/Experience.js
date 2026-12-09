@@ -3,8 +3,8 @@
 import { motion, useScroll, useSpring } from 'motion/react';
 import { useRef } from 'react';
 import useReducedMotion from '@/lib/useReducedMotion';
-import { experience } from '@/data/content';
-import { Anchor, Briefcase, MapPin } from './Icons';
+import { education, experience } from '@/data/content';
+import { Anchor, Briefcase, Cap, MapPin } from './Icons';
 import Reveal from './Reveal';
 import Section from './Section';
 import SkillTag from './SkillTag';
@@ -50,7 +50,29 @@ function Lollipop({ Icon, current }) {
   );
 }
 
+// One timeline, newest first: the current role, both degrees, then the Navy, so there is no unexplained gap.
+const timeline = [
+  { ...experience[0], icon: Briefcase },
+  ...education.map((e) => ({ ...e, education: true, icon: Cap })),
+  ...experience.slice(1).map((job) => ({ ...job, icon: Anchor })),
+];
+
+function Degree({ item, H }) {
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="text-sm text-muted">Graduated {item.date}</span>
+        {item.honor && <span className="text-xs font-semibold text-accent">{item.honor}</span>}
+      </div>
+      <H className="mt-2 font-display text-2xl font-medium tracking-tight text-balance">{item.degree}</H>
+      <p className="mt-1 font-semibold">{item.school}</p>
+    </>
+  );
+}
+
 export default function Experience({ level = 2 }) {
+  // Card titles sit one level under the section title, so headings never skip a level.
+  const H = level === 1 ? 'h2' : 'h3';
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -60,7 +82,7 @@ export default function Experience({ level = 2 }) {
       id="experience"
       level={level}
       title="Experience"
-      intro="Three years turning university data into reports, tools and systems people use, after four years in Navy aviation fuels."
+      intro="Three years turning university data into reports, tools and systems people use, after two degrees in MIS and four years in Navy aviation fuels."
     >
       <div ref={ref} className="relative">
         <div className="absolute top-2 bottom-2 left-[15px] w-0.5 rounded-full bg-[var(--line)] sm:left-[23px]" />
@@ -70,11 +92,20 @@ export default function Experience({ level = 2 }) {
           style={{ scaleY }}
         />
         <ol className="space-y-10 sm:space-y-14">
-          {experience.map((job, i) => {
-            const Icon = i === 0 ? Briefcase : Anchor;
+          {timeline.map((job) => {
+            if (job.education) {
+              return (
+                <li key={job.degree} className="relative pl-12 sm:pl-20">
+                  <Lollipop Icon={job.icon} />
+                  <Reveal className="card p-5 sm:px-8 sm:py-6">
+                    <Degree item={job} H={H} />
+                  </Reveal>
+                </li>
+              );
+            }
             return (
               <li key={job.role} className="relative pl-12 sm:pl-20">
-                <Lollipop Icon={Icon} current={job.current} />
+                <Lollipop Icon={job.icon} current={job.current} />
                 <Reveal className="card p-5 sm:p-8">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <span className="text-sm text-muted">{job.period}</span>
@@ -84,7 +115,7 @@ export default function Experience({ level = 2 }) {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-balance sm:text-3xl">{job.role}</h3>
+                  <H className="mt-2 font-display text-2xl font-medium tracking-tight text-balance sm:text-3xl">{job.role}</H>
                   <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
                     <span className="font-semibold text-[var(--fg)]">{job.org}</span>
                     <span className="inline-flex items-center gap-1">

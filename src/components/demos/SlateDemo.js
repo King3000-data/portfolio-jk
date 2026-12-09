@@ -196,7 +196,7 @@ export default function SlateDemo() {
     <div className="flex h-full flex-col p-3 sm:p-4">
       <div className="mb-2 flex items-center gap-2">
         <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] whitespace-nowrap text-muted">Advising</span>
-        <span className="rounded-full border border-amber-400/40 px-1.5 font-mono text-[8.5px] uppercase tracking-widest whitespace-nowrap text-amber-600 dark:text-amber-300">
+        <span className="rounded-full border border-amber-400/40 px-1.5 font-mono text-[8.5px] uppercase tracking-widest whitespace-nowrap text-amber-800 dark:text-amber-300">
           Sample data
         </span>
         <div role="tablist" aria-label="Portal views" className="ml-auto flex gap-0.5 rounded-lg border border-line bg-[var(--bg)] p-0.5">

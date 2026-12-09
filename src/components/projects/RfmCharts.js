@@ -473,8 +473,8 @@ export function HoldoutChart({ holdout, segments }) {
                 animate={inView ? { scaleX: 1 } : {}}
                 transition={{ duration: 1, delay: 0.1 + i * 0.1, ease }}
               />
-              <span className="absolute inset-y-0 left-2 flex items-center font-mono text-xs font-semibold text-white mix-blend-normal [text-shadow:0_1px_2px_rgb(0_0_0/0.45)]">
-                {fmt.pct(h.repeatRate)}
+              <span className="absolute inset-y-0 left-1.5 flex items-center">
+                <span className="rounded bg-[var(--bg-elev)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--fg)]">{fmt.pct(h.repeatRate)}</span>
               </span>
               <span
                 className="absolute inset-y-[-4px] border-l-2 border-dashed border-[var(--muted)]"

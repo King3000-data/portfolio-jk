@@ -13,11 +13,12 @@ export default function AppleIcon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #22d3ee, #a78bfa)',
-          color: '#0b1020',
+          background: '#1f1b18',
+          color: '#f8f5ef',
+          borderBottom: '18px solid #b94a26',
           fontSize: 80,
           fontWeight: 800,
-          fontFamily: 'monospace',
+          fontFamily: 'serif',
         }}
       >
         JK

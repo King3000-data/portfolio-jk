@@ -31,7 +31,7 @@ export default function Scatter3D({ rows, scaler, centers, segments }) {
   const [hidden, setHidden] = useState(() => new Set());
   const [tip, setTip] = useState(null);
   const [colorsKey, setColorsKey] = useState(0);
-  const view = useRef({ yaw: -0.75, pitch: 0.38, auto: true, drag: null, projected: [], t: 0, base: -0.75 });
+  const view = useRef({ yaw: -0.75, pitch: 0.38, auto: true, drag: null, projected: [], t: 0, base: -0.75, visible: false });
 
   // Positions in standardized log space; the model clusters in exactly this space.
   const pts = useMemo(
@@ -207,7 +207,8 @@ export default function Scatter3D({ rows, scaler, centers, segments }) {
         ctx.fill();
       });
 
-      if (v.auto && !reduce) raf = requestAnimationFrame(draw);
+      // Keep swaying only while the chart is on screen; off screen it costs nothing.
+      if (v.auto && !reduce && v.visible) raf = requestAnimationFrame(draw);
     }
     view.current.redraw = () => {
       cancelAnimationFrame(raf);
@@ -216,9 +217,19 @@ export default function Scatter3D({ rows, scaler, centers, segments }) {
     raf = requestAnimationFrame(draw);
     const ro = new ResizeObserver(() => view.current.redraw());
     ro.observe(c);
+    const io = new IntersectionObserver(([e]) => {
+      const was = view.current.visible;
+      view.current.visible = e.isIntersecting;
+      if (e.isIntersecting && !was) {
+        last = performance.now();
+        view.current.redraw();
+      }
+    });
+    io.observe(c);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
     };
   }, [pts, ctrs, ext, hidden, reduce, scaler, segments.length, colorsKey]);
 

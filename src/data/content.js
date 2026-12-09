@@ -6,7 +6,7 @@ export const site = {
   name: 'Jared King',
   title: 'Jared King | Data, Software & Systems',
   description:
-    'Jared King builds data tools, software and systems: a 13,000-line Python analytics app, explainable machine learning, CRM portals and web apps. M.S. in MIS. U.S. Navy veteran.',
+    'Jared King is a data analyst who writes software: a Python analytics app with 540+ tests and results verified against the original scripts, explainable machine learning, CRM portals and web apps. M.S. in MIS. U.S. Navy veteran.',
   headline: 'Data, software & systems builder',
   role: 'Enrollment Management Data Analyst',
   employer: 'Lamar University',
@@ -15,18 +15,12 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/jarednking/',
   github: 'https://github.com/King3000-data',
   resume: '/Jared_King_Resume.pdf',
-  // What Jared is looking for: remote roles that fit an M.S. and B.B.A. in MIS plus his work so far.
+  // What Jared is looking for: remote roles on two tracks, so a recruiter can see the fit at a glance.
   openTo: {
     where: 'Remote',
-    roles: [
-      'Data Analyst',
-      'Data Engineer',
-      'Analytics Engineer',
-      'BI Developer',
-      'Software Engineer',
-      'Python Developer',
-      'Systems Analyst',
-      'CRM / Business Systems Analyst',
+    tracks: [
+      { label: 'Data', roles: ['Data Analyst', 'Analytics Engineer'] },
+      { label: 'Software', roles: ['Software Engineer', 'Python Developer'] },
     ],
   },
 };
@@ -42,7 +36,7 @@ export const nav = [
 export const focusAreas = [
   {
     title: 'Data & analytics',
-    body: 'Retention and enrollment reporting, SQL, Power BI and Tableau dashboards, forecasting and statistics.',
+    body: 'Retention and enrollment reporting, SQL, dashboards, forecasting and statistics.',
     icon: 'chart',
   },
   {
@@ -67,16 +61,16 @@ export const focusAreas = [
   },
   {
     title: 'Automation',
-    body: 'Python, PowerShell and Playwright to remove manual steps, plus SQL alerts that keep teams on schedule.',
+    body: 'Python tools that take the manual steps out of cleaning and report updates, plus SQL alerts that keep advising staff on schedule.',
     icon: 'bolt',
   },
 ];
 
+// Verified results first; experience last. Line counts stay on the project page, not in headlines.
 export const stats = [
+  { value: 15, suffix: '×', label: 'Faster data cleaning: 200K-row runs went from 3 minutes to 12 seconds' },
+  { value: 540, suffix: '+', label: 'Automated tests, with outputs checksum-verified against the original scripts' },
   { value: 3, suffix: '', label: 'Years in analytics, reporting & automation' },
-  { value: 13000, suffix: '+', label: 'Lines of Python in Data Workbench' },
-  { value: 540, suffix: '+', label: 'Automated tests behind it' },
-  { value: 15, suffix: '×', label: 'Faster cleaning on 200K-row runs' },
 ];
 
 export const about = {
@@ -110,7 +104,7 @@ export const experience = [
       'Designed scheduling workflows with calendar routing and duplicate-appointment controls, and resolved record identity issues.',
       'Wrote SQL queries, reports and automated alerts that support daily advising operations and staff follow-up.',
     ],
-    tags: ['Python', 'SQL', 'Slate CRM', 'Power BI', 'Argos'],
+    tags: ['Python', 'SQL', 'Slate CRM', 'Data cleaning'],
   },
   {
     role: 'Aviation Boatswain’s Mate, Fuels (ABF), Petty Officer Third Class',
@@ -167,6 +161,13 @@ export const featuredProject = {
     'Integrated into the enrollment and retention reporting process, with SHA-256 checksums and comparison tests confirming results match the original scripts.',
   ],
   speed: { beforeSeconds: 180, afterSeconds: 12, rows: '200,000' },
+  // The case study in four beats, using only facts from the resume.
+  story: [
+    { title: 'The problem', body: 'Retention reporting depended on separate one-off scripts for cleaning, joining and modeling, and a 200,000-row cleaning run took over 3 minutes.' },
+    { title: 'What I built', body: 'One local app, 13,000+ lines of Python: it detects column types, standardizes IDs, names and dates, runs DuckDB SQL and fits an explainable logistic regression written from scratch in NumPy.' },
+    { title: 'How I proved it', body: 'SHA-256 checksums and comparison tests confirmed the app’s output matches the original scripts. 540+ automated tests keep it that way.' },
+    { title: 'The result', body: 'The same 200,000-row run takes about 12 seconds, and the enrollment and retention reporting process now runs on the app.' },
+  ],
   metrics: [
     { value: '7', label: 'industries in the demo' },
     { value: '5-fold', label: 'cross-validation' },
@@ -231,12 +232,9 @@ export const projects = [
     summary:
       'Led the technical build of a university CRM rollout: student search, check-in, appointment queues and advising notes, plus scheduling with calendar routing and duplicate-appointment controls.',
     visual: 'crm',
-    finding: 'Turned advisor requirements into portals used for daily advising, with duplicate-appointment controls built in.',
-    stats: [
-      { value: 4, label: 'advising tools: search, check-in, queues, notes' },
-      { text: 'Daily', label: 'used by advisors for advising' },
-      { text: 'Built in', label: 'duplicate-appointment controls' },
-    ],
+    finding: 'Turned stakeholder requirements into portals for student search, check-in, appointment queues and advising notes, with duplicate-appointment controls built in.',
+    // No stat tiles: the work is internal, and the summary already names the four tools.
+    stats: [],
     stack: ['Slate CRM', 'Liquid', 'SQL', 'JavaScript'],
     links: [],
     note: 'Internal university system, so no public link.',
@@ -254,8 +252,7 @@ export const projects = [
     finding: 'Two deployed apps working together: every product, price and photo is managed in the admin and served to the store through a public REST API. Visitors can check out with a Stripe test card and explore the admin without signing in.',
     stats: [
       { value: 2, label: 'deployed apps sharing one REST API' },
-      { text: 'Stripe', label: 'checkout with a test card' },
-      { text: 'Open', label: 'admin demo, no sign-in needed' },
+      { value: 11, label: 'products managed in the admin and served to the store' },
     ],
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Stripe', 'Clerk', 'Cloudinary'],
     links: [
@@ -263,6 +260,9 @@ export const projects = [
       { label: 'Admin demo', href: 'https://ecommerce-admin-project.vercel.app/ff8d9174-4e15-4d9b-8086-a43bff3ebabc' },
       { label: 'Code', href: 'https://github.com/King3000-data/ecommerce-admin' },
     ],
+    // Same wording as the Credits section in both repos' READMEs.
+    credit:
+      'The core store, category and product structure started from a popular full-stack Next.js course. The multi-store fixes, security hardening, Postgres migration, demo seeding, 2026 upgrade, analytics dashboard, redesign, search, filters, cart, wishlist and CI are my own work.',
   },
 ];
 
@@ -291,6 +291,7 @@ export const skills = [
   },
 ];
 
+// Degrees, newest first. Only graduation months are on the resume, so only those are shown.
 export const education = [
   {
     degree: 'Master of Science, Management Information Systems',
@@ -330,7 +331,7 @@ export const proofSources = {
 
 export const skillProof = {
   Python: [
-    ['data-workbench', '13,000+ lines with 540+ automated tests'],
+    ['data-workbench', '13,000+ lines, 540+ automated tests and checksum-verified results'],
     ['lamar', 'Automates cleaning, ID normalization and report updates'],
     ['rfm', 'Feature engineering and K-Means with scikit-learn'],
     ['covid', 'Rank-based hypothesis tests with SciPy'],
@@ -354,7 +355,6 @@ export const skillProof = {
     ['vantrel', 'Responsive layouts across both apps'],
   ],
   Liquid: [['slate', 'Templates for the portal pages']],
-  PowerShell: [['lamar', 'Scripts that remove manual reporting steps']],
   pandas: [
     ['data-workbench', 'Cleaning, joining and type detection'],
     ['rfm', 'Rolled 540K transactions up into customer features'],
@@ -363,7 +363,6 @@ export const skillProof = {
   NumPy: [['data-workbench', 'Logistic regression written from scratch']],
   DuckDB: [['data-workbench', 'The in-app SQL engine']],
   openpyxl: [['data-workbench', 'Formatted Excel report output']],
-  Playwright: [['lamar', 'Browser automation for repetitive tasks']],
   React: [
     ['vantrel', 'Store and admin interfaces'],
     ['portfolio', 'Interactive sections like this one'],
@@ -376,9 +375,7 @@ export const skillProof = {
     ['vantrel', 'Styling for the store and admin'],
     ['portfolio', 'Design system for this site'],
   ],
-  'Power BI': [['lamar', 'Enrollment and retention reporting']],
   'Excel & Power Query': [['data-workbench', 'Reads messy Excel files and writes Excel reports']],
-  Argos: [['lamar', 'University reporting']],
   'Slate Student Success': [
     ['lamar', 'Led the technical build of the CRM'],
     ['slate', 'Search, check-in, queues and advising notes'],
@@ -386,7 +383,7 @@ export const skillProof = {
   CRM: [
     ['slate', 'Record identity and duplicate-appointment controls'],
   ],
-  'Web portals': [['slate', 'Advisor-facing portals used daily']],
+  'Web portals': [['slate', 'Search, check-in, queue and notes portals for advisors']],
   ETL: [['data-workbench', 'Ingest, clean, join and export in one pipeline']],
   'Data cleaning': [
     ['data-workbench', 'Automatic type detection and standardization'],
@@ -411,10 +408,7 @@ export const skillProof = {
     ['rfm', 'Clustering checked on 90 days of unseen data'],
   ],
   Forecasting: [['data-workbench', 'Forecasting built into the app']],
-  Dashboards: [
-    ['data-workbench', 'Interactive dashboards'],
-    ['lamar', 'Power BI retention reporting'],
-  ],
+  Dashboards: [['data-workbench', 'Interactive dashboards']],
   SDLC: [
     ['data-workbench', 'Designed, built, tested and shipped solo'],
     ['slate', 'From requirements to working portals'],

@@ -23,9 +23,9 @@ export default function DataWorkbenchPage() {
             { label: 'View the code', href: 'https://github.com/King3000-data/data-workbench', icon: 'github' },
           ]}
           stats={[
-            { value: '13,000+', label: 'lines of Python' },
+            { value: '15×', label: 'faster cleaning: 200K rows in 12 s, down from 3 min' },
             { value: '540+', label: 'automated tests' },
-            { value: '15×', label: 'faster cleaning on 200K-row runs' },
+            { value: 'SHA-256', label: 'checksums confirm results match the original scripts' },
             { value: '5-fold', label: 'cross-validated, calibrated model' },
           ]}
         >
