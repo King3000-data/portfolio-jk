@@ -119,36 +119,13 @@ export default function Skills() {
           <p className="mt-1 text-center text-xs text-muted">Bright dots have a project or role on this site to back them up.</p>
         </div>
         <div className="card p-5 sm:p-6 lg:hidden">
-          <div role="tablist" aria-label="Skill groups" className="flex flex-wrap gap-1.5">
-            {skills.map((g) => {
-              const on = g.group === group;
-              return (
-                <button
-                  key={g.group}
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  aria-controls="skills-list"
-                  onClick={() => setGroup(g.group)}
-                  className={`relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
-                    on ? 'text-[var(--bg)]' : 'text-muted hover:text-[var(--fg)]'
-                  }`}
-                >
-                  {on && (
-                    <motion.span
-                      layoutId="skill-tab"
-                      className="absolute inset-0 rounded-md bg-[var(--fg)]"
-                      transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
-                    />
-                  )}
-                  <span className="relative">{g.group}</span>
-                </button>
-              );
-            })}
+          {/* The same web as on desktop, sized for a phone. Tap an area to list its skills below. */}
+          <div className="-mx-2 -mt-2 sm:mx-auto sm:max-w-md">
+            <SkillWeb compact group={group} skill={skill} onGroup={setGroup} onSkill={pick} />
           </div>
-
-          <div id="skills-list" role="tabpanel" aria-label={group}>
-            <ul className="mt-5 flex flex-wrap gap-2">
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{group}</p>
+          <div id="skills-list" aria-label={group}>
+            <ul className="mt-3 flex flex-wrap gap-2">
               <AnimatePresence mode="popLayout" initial={false}>
                 {items.map((s, i) => {
                   const n = skillProof[s]?.length ?? 0;
@@ -183,7 +160,7 @@ export default function Skills() {
               </AnimatePresence>
             </ul>
           </div>
-          <p className="mt-5 font-mono text-[11px] text-muted">The number on a skill is how many places on this site show it in use.</p>
+          <p className="mt-5 text-xs text-muted">Bright dots and numbers mark skills with a project or role on this site to back them up.</p>
         </div>
 
         <div ref={panelRef} className="card relative overflow-hidden p-5 sm:p-7 lg:min-h-[22rem]" aria-live="polite">

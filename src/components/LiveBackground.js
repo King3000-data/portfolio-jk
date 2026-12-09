@@ -28,6 +28,9 @@ const PALETTE = {
   ],
 };
 const BUCKETS = 18;
+// Each particle keeps only its last few positions, and the canvas is cleared every
+// frame, so trails fade out completely instead of leaving faint marks behind.
+const TRAIL = 26;
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 // Position 0..1 around the rust → gold → blue → rust loop.
@@ -74,8 +77,7 @@ export default function LiveBackground() {
     const spawn = (p) => {
       p.x = Math.random() * w;
       p.y = Math.random() * h;
-      p.px = p.x;
-      p.py = p.y;
+      p.trail = [];
       p.life = 200 + Math.random() * 400;
       return p;
     };
@@ -117,7 +119,7 @@ export default function LiveBackground() {
       const shift = dy * 0.25;
       for (const p of parts) {
         p.y -= shift;
-        p.py -= shift;
+        for (const q of p.trail) q[1] -= shift;
       }
     };
 
@@ -138,14 +140,17 @@ export default function LiveBackground() {
       if (bursts.length > 4) bursts.shift();
     };
 
-    // How much page content (text, cards, images) a box would sit on top of, sampled on a 5x5 grid.
+    // How much page content a box would sit on top of, sampled on a 6x6 grid.
     const busy = (x0, y0, size) => {
       let hits = 0;
-      for (let i = 0; i < 5; i += 1) {
-        for (let j = 0; j < 5; j += 1) {
+      for (let i = 0; i < 6; i += 1) {
+        for (let j = 0; j < 6; j += 1) {
           // The name sits under the shape, so the box sampled is a little taller than it is wide.
-          const el = document.elementFromPoint(x0 + (size * (i + 0.5)) / 5, y0 + ((size + 30) * (j + 0.5)) / 5);
-          if (el && el.closest('p, h1, h2, h3, h4, li, a, button, img, figure, dl, label, .card, nav')) hits += 1;
+          const el = document.elementFromPoint(x0 + (size * i) / 5, y0 + ((size + 30) * j) / 5);
+          if (!el) continue;
+          // Buttons, links, photos, cards and pills always count as off limits; plain text counts once.
+          if (el.closest('a, button, img, figure, label, .card, nav, [class*="rounded"]')) hits += 20;
+          else if (el.closest('p, h1, h2, h3, h4, li, dl')) hits += 1;
         }
       }
       return hits;
@@ -173,7 +178,10 @@ export default function LiveBackground() {
         if (!best || score < best.score) best = { x0, y0, size, score };
         if (score < 0 && size > base * 0.9) break;
       }
-      if (!best || best.score > 1) {
+      // Phones have little empty room, so there a shape may sit faintly behind
+      // plain text rather than not show at all; desktop keeps it fully clear.
+      const phone = w < 640;
+      if (!best || best.score > (phone ? 20 : 1)) {
         nextSky = time + 1200; // Too crowded right now; look again shortly.
         return;
       }
@@ -196,7 +204,8 @@ export default function LiveBackground() {
         p.star = { x: tx, y: ty };
         return p;
       });
-      skies.push({ shape, stars, start: time, cx: x0 + size / 2, cy: y0 + size / 2, size, x0, y0 });
+      const dim = best.score > 1 ? 0.6 : 1;
+      skies.push({ shape, stars, start: time, cx: x0 + size / 2, cy: y0 + size / 2, size, x0, y0, dim });
       // Stagger the next one so they don't all appear and scatter together.
       nextSky = time + 1800 + Math.random() * 2200;
     };
@@ -215,7 +224,7 @@ export default function LiveBackground() {
       }
       const fadeIn = Math.min(1, Math.max(0, (t - GATHER * 0.6) / (GATHER * 0.5)));
       const fadeOut = Math.min(1, Math.max(0, (GATHER + HOLD - t) / 700));
-      const k = fadeIn * fadeOut;
+      const k = fadeIn * fadeOut * sky.dim;
       if (k <= 0) return true;
       const [r, g, b] = cycle(pal, progress + 0.15 + (sky.cx / Math.max(1, w)) * 0.3);
       ctx.save();
@@ -237,6 +246,11 @@ export default function LiveBackground() {
         ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
         ctx.fill();
       }
+      // A faint shape behind text (phones) goes without its name, so no words collide.
+      if (sky.dim < 1) {
+        ctx.restore();
+        return true;
+      }
       ctx.font = `500 11px ${monoFont}`;
       ctx.letterSpacing = '0.2em';
       ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${k * 0.8})`;
@@ -257,11 +271,7 @@ export default function LiveBackground() {
       const pal = dark ? PALETTE.dark : PALETTE.light;
       const alpha = dark ? 0.6 : 0.5;
 
-      // Fade the previous frame instead of clearing it, which leaves short trails.
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0,0,0,0.06)';
-      ctx.fillRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, w, h);
       ctx.lineWidth = dark ? 1.5 : 1.35;
       ctx.lineCap = 'round';
 
@@ -272,8 +282,8 @@ export default function LiveBackground() {
       for (const p of parts) {
         if (p.star) {
           // A star of the current constellation glides to its spot and waits there.
-          p.px = p.x;
-          p.py = p.y;
+          p.trail.push([p.x, p.y]);
+          if (p.trail.length > TRAIL) p.trail.shift();
           p.x += (p.star.x - p.x) * 0.075;
           p.y += (p.star.y - p.y) * 0.075;
           groups[0].push(p);
@@ -307,8 +317,8 @@ export default function LiveBackground() {
           }
         }
 
-        p.px = p.x;
-        p.py = p.y;
+        p.trail.push([p.x, p.y]);
+        if (p.trail.length > TRAIL) p.trail.shift();
         p.x += vx;
         p.y += vy;
         p.life -= 1;
@@ -340,16 +350,31 @@ export default function LiveBackground() {
         ctx.lineWidth = dark ? 1.5 : 1.35;
       }
 
+      // Draw each trail in three bands, brightest at the head, so it tapers to nothing.
+      const BANDS = [
+        [0, 9, 0.2],
+        [9, 18, 0.5],
+        [18, TRAIL, 1],
+      ];
       groups.forEach((g, i) => {
         if (!g.length) return;
         const [r, gg, bb] = cycle(pal, i / BUCKETS);
-        ctx.strokeStyle = `rgba(${r | 0}, ${gg | 0}, ${bb | 0}, ${alpha})`;
-        ctx.beginPath();
-        for (const p of g) {
-          ctx.moveTo(p.px, p.py);
-          ctx.lineTo(p.x, p.y);
+        for (const [from, to, fade] of BANDS) {
+          ctx.strokeStyle = `rgba(${r | 0}, ${gg | 0}, ${bb | 0}, ${alpha * fade})`;
+          ctx.beginPath();
+          for (const p of g) {
+            const t = p.trail;
+            const off = TRAIL - t.length;
+            const a = Math.max(0, from - off);
+            const z = Math.min(t.length, to - off);
+            if (z <= a && !(to === TRAIL && t.length)) continue;
+            ctx.moveTo(t[a]?.[0] ?? p.x, t[a]?.[1] ?? p.y);
+            for (let k = a + 1; k < z; k += 1) ctx.lineTo(t[k][0], t[k][1]);
+            if (to === TRAIL) ctx.lineTo(p.x, p.y);
+            else if (z < t.length) ctx.lineTo(t[z][0], t[z][1]);
+          }
+          ctx.stroke();
         }
-        ctx.stroke();
       });
     };
 
