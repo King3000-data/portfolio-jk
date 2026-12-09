@@ -12,14 +12,13 @@ const NAMES = {
 };
 
 // Page transition: on every navigation an ink curtain with the page's name covers the
-// screen, then lifts away on a curved edge with a rust wave behind it while the new page
+// screen, then dissolves away in falling digital scanlines while the new page
 // rises into focus. It is pure CSS, so it runs before JavaScript loads and never leaves the
 // page covered; with reduced motion it is instant.
 export default function Template({ children }) {
   const name = NAMES[usePathname()] ?? '';
   return (
     <>
-      <div aria-hidden className="page-curtain page-curtain--wave bg-accent" />
       <div aria-hidden className="page-curtain page-curtain--ink">
         <span className="page-curtain__name font-display">{name}</span>
       </div>
