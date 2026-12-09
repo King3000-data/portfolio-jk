@@ -7,7 +7,7 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
-        <p className="font-mono text-xs">Built with Next.js, Tailwind CSS & Motion</p>
+        <p>Vidor, Texas · Open to remote work</p>
         <a href="#top" className="transition hover:text-accent">
           Back to top ↑
         </a>

@@ -55,22 +55,15 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color,backdrop-filter] duration-300 ${
         scrolled || open
-          ? 'border-b border-line bg-[color-mix(in_oklch,var(--bg)_78%,transparent)] backdrop-blur-xl'
+          ? 'border-b border-line bg-[color-mix(in_oklch,var(--bg)_92%,transparent)] backdrop-blur'
           : 'border-b border-transparent'
       }`}
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <motion.div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-accent via-accent-2 to-accent-3"
-        style={{ scaleX: progress }}
-      />
+      <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent" style={{ scaleX: progress }} />
       <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
-        <a href="#top" className="group flex items-center gap-2.5 font-display text-lg font-bold" onClick={() => setOpen(false)}>
-          <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 font-mono text-sm text-on-accent transition-transform group-hover:rotate-6">
-            JK
-          </span>
-          <span className="hidden sm:inline">Jared King</span>
+        <a href="#top" className="font-display text-xl font-medium tracking-tight transition hover:text-accent" onClick={() => setOpen(false)}>
+          Jared King
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -78,7 +71,7 @@ export default function Nav() {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                   active === item.id ? 'text-[var(--fg)]' : 'text-muted hover:text-[var(--fg)]'
                 }`}
                 aria-current={active === item.id ? 'true' : undefined}
@@ -86,7 +79,7 @@ export default function Nav() {
                 {active === item.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-[var(--line)]"
+                    className="absolute inset-x-3 bottom-1 -z-10 h-px bg-accent"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                   />
                 )}
@@ -100,7 +93,7 @@ export default function Nav() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('open-command-menu'))}
-            className="hidden items-center gap-2 rounded-full border border-line px-3 py-2 text-xs text-muted transition hover:border-accent hover:text-[var(--fg)] xl:inline-flex"
+            className="hidden items-center gap-2 rounded-md border border-line px-3 py-2 text-xs text-muted transition hover:border-accent hover:text-[var(--fg)] xl:inline-flex"
             aria-label="Open command menu"
           >
             Quick jump
@@ -111,13 +104,13 @@ export default function Nav() {
             href={site.resume}
             target="_blank"
             rel="noopener"
-            className="hidden items-center gap-2 rounded-full bg-[var(--fg)] px-4 py-2 text-sm font-semibold text-[var(--bg)] transition hover:-translate-y-0.5 hover:shadow-lg sm:inline-flex"
+            className="hidden items-center gap-2 rounded-md bg-[var(--fg)] px-4 py-2 text-sm font-semibold text-[var(--bg)] transition hover:bg-accent hover:text-on-accent sm:inline-flex"
           >
             Resume <Download className="size-4" />
           </a>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full border border-line lg:hidden"
+            className="grid size-10 place-items-center rounded-md border border-line lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -149,9 +142,8 @@ export default function Nav() {
                   <a
                     href={`#${item.id}`}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-bold"
+                    className="block border-b border-line py-4 font-display text-3xl font-medium"
                   >
-                    <span className="font-mono text-sm text-accent">0{i + 1}</span>
                     {item.label}
                   </a>
                 </motion.li>
@@ -161,7 +153,7 @@ export default function Nav() {
                   href={site.resume}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-5 py-3 font-semibold text-[var(--bg)]"
+                  className="inline-flex items-center gap-2 rounded-md bg-[var(--fg)] px-5 py-3 font-semibold text-[var(--bg)]"
                 >
                   Download resume <Download className="size-4" />
                 </a>

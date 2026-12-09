@@ -40,8 +40,6 @@ export const nav = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export const heroWords = ['data pipelines', 'working software', 'predictive models', 'CRM portals', 'web apps'];
-
 export const focusAreas = [
   {
     title: 'Data & analytics',

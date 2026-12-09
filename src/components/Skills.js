@@ -45,9 +45,9 @@ function Proof({ skill }) {
                         }
                       : undefined
                   }
-                  className="group/proof flex items-start gap-3 rounded-xl border border-line bg-[var(--bg)] px-4 py-3 transition-colors hover:border-accent/60"
+                  className="group/proof flex items-start gap-3 rounded-lg border border-line bg-[var(--bg)] px-4 py-3 transition-colors hover:border-accent/60"
                 >
-                  <span className="mt-1.5 size-2 shrink-0 rounded-full bg-gradient-to-br from-accent to-accent-2" />
+                  <span className="mt-1.5 size-2 shrink-0 rounded-full bg-accent" />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline gap-x-2">
                       <span className="text-sm font-semibold">{src.label}</span>
@@ -96,10 +96,8 @@ export default function Skills() {
   return (
     <Section
       id="skills"
-      index="04"
-      eyebrow="Skills"
-      title="The toolkit, with receipts"
-      intro="Pick any skill to see where it shows up in my work, with links to the proof."
+      title="Skills"
+      intro="Select a skill to see where I've used it, with links to the project or role."
     >
       <Reveal className="grid gap-5 lg:grid-cols-[1.15fr_1fr] lg:items-start">
         <div className="card p-5 sm:p-6 lg:sticky lg:top-24">
@@ -114,14 +112,14 @@ export default function Skills() {
                   aria-selected={on}
                   aria-controls="skills-list"
                   onClick={() => setGroup(g.group)}
-                  className={`relative shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
-                    on ? 'text-on-accent' : 'text-muted hover:text-[var(--fg)]'
+                  className={`relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+                    on ? 'text-[var(--bg)]' : 'text-muted hover:text-[var(--fg)]'
                   }`}
                 >
                   {on && (
                     <motion.span
                       layoutId="skill-tab"
-                      className="absolute inset-0 rounded-full bg-accent"
+                      className="absolute inset-0 rounded-md bg-[var(--fg)]"
                       transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}

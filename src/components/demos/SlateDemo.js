@@ -71,7 +71,7 @@ function CheckIn({ reduce }) {
               transition={{ duration: reduce ? 0 : 0.3 }}
               className="flex items-center gap-2 rounded-lg border border-line bg-[var(--bg)] px-2 py-1"
             >
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-[8px] font-bold text-on-accent">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-accent text-[8px] font-bold text-on-accent">
                 {initials(q.name)}
               </span>
               <span className="min-w-0 flex-1 leading-tight">

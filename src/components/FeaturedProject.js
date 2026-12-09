@@ -20,7 +20,7 @@ function Pipeline({ step, onPick }) {
     <ol ref={ref} className="relative space-y-2">
       <motion.span
         aria-hidden
-        className="absolute top-4 bottom-4 left-[15px] w-px origin-top bg-gradient-to-b from-accent to-accent-2"
+        className="absolute top-4 bottom-4 left-[15px] w-px origin-top bg-accent"
         initial={{ scaleY: 0 }}
         animate={inView ? { scaleY: 1 } : {}}
         transition={{ duration: 1.2, ease }}
@@ -71,8 +71,8 @@ function SpeedRace() {
     <div ref={ref} className="space-y-4">
       <p className="font-mono text-xs uppercase tracking-widest text-muted">Cleaning {rows} rows</p>
       {[
-        { label: 'Original scripts', value: 'over 3 min', dur: slow, w: 1, color: 'bg-rose-400/80' },
-        { label: 'Data Workbench', value: '~12 s', dur: slow * ratio * 2.5, w: ratio, color: 'bg-gradient-to-r from-accent to-emerald-400' },
+        { label: 'Original scripts', value: 'over 3 min', dur: slow, w: 1, color: 'bg-[var(--line-strong)]' },
+        { label: 'Data Workbench', value: '~12 s', dur: slow * ratio * 2.5, w: ratio, color: 'bg-accent' },
       ].map((b) => (
         <div key={b.label}>
           <div className="mb-1.5 flex justify-between text-sm">
@@ -140,18 +140,15 @@ export default function FeaturedProject() {
     }
   };
   return (
-    <Reveal className="card spotlight glow-border relative overflow-hidden p-4 sm:p-10">
-      <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-accent-2/20 blur-3xl" />
+    <Reveal className="card relative overflow-hidden p-4 sm:p-10">
       {/* DOM order is the phone order (intro, live demo, details); lg places them on a grid. */}
       <div className="relative grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-x-14 lg:gap-y-0 [&>*]:min-w-0">
         <div className="lg:col-start-1 lg:row-start-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-3 py-1 font-mono text-xs text-accent">
-              ★ Featured build · used in university reporting
-            </p>
+            <p className="text-xs font-semibold text-accent">Featured · in use for university reporting</p>
             <CategoryTag category={p.category} kind={p.kind} />
           </div>
-          <h3 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">{p.name}</h3>
+          <h3 className="mt-4 font-display text-4xl font-medium tracking-[-0.015em] sm:text-6xl">{p.name}</h3>
           <p className="mt-3 text-lg font-medium text-pretty">{p.tagline}</p>
           <p className="mt-3 text-muted text-pretty">{p.summary}</p>
         </div>
@@ -163,9 +160,9 @@ export default function FeaturedProject() {
         <div className="lg:col-start-1 lg:row-start-2">
           <dl className="grid lg:mt-6 grid-cols-3 gap-3">
             {p.metrics.map((m) => (
-              <div key={m.label} className="rounded-xl border border-line p-3 text-center">
+              <div key={m.label} className="border-l border-line pl-3">
                 <dt className="sr-only">{m.label}</dt>
-                <dd className="font-display text-xl font-bold sm:text-2xl">{m.value}</dd>
+                <dd className="font-display text-2xl font-medium sm:text-3xl">{m.value}</dd>
                 <dd className="text-[11px] text-muted sm:text-xs">{m.label}</dd>
               </div>
             ))}
@@ -180,8 +177,8 @@ export default function FeaturedProject() {
                   href={l.href}
                   target="_blank"
                   rel="noopener"
-                  className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5 ${
-                    i === 0 ? 'bg-gradient-to-r from-accent to-accent-2 text-on-accent' : 'border border-line hover:border-accent/60'
+                  className={`group inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition ${
+                    i === 0 ? 'bg-[var(--fg)] text-[var(--bg)] hover:bg-accent hover:text-on-accent' : 'border border-line-strong hover:border-accent'
                   }`}
                 >
                   {l.label}
@@ -193,20 +190,20 @@ export default function FeaturedProject() {
           <ul className="mt-6 flex flex-wrap gap-2">
             {p.stack.map((t) => (
               <li key={t}>
-                <SkillTag tag={t} className="block rounded-full border border-line px-3 py-1 font-mono text-xs" />
+                <SkillTag tag={t} className="block rounded border border-line px-2 py-0.5 font-mono text-xs" />
               </li>
             ))}
           </ul>
         </div>
 
         <div className="flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="hidden rounded-2xl border border-line surface-2 p-5 lg:block">
+          <div className="hidden rounded-lg border border-line surface-2 p-5 lg:block">
             <p className="mb-4 flex items-center justify-between font-mono text-xs uppercase tracking-widest text-muted">
               Pipeline <span className="normal-case tracking-normal">tap a step to try it ↓</span>
             </p>
             <Pipeline step={step} onPick={pickStep} />
           </div>
-          <div className="rounded-2xl border border-line surface-2 p-5">
+          <div className="rounded-lg border border-line surface-2 p-5">
             <SpeedRace />
           </div>
         </div>

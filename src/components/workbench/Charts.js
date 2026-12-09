@@ -126,7 +126,7 @@ export function GroupBars({ groups, reduce }) {
             <span className="truncate">{l}</span>
             <span className="relative h-3 rounded-full bg-[var(--line)]">
               <motion.span
-                className={`absolute inset-y-0 left-0 rounded-full ${hot ? 'bg-gradient-to-r from-accent-2 to-rose-400' : 'bg-gradient-to-r from-accent to-accent-2'}`}
+                className={`absolute inset-y-0 left-0 rounded-full ${hot ? 'bg-accent' : 'bg-accent-2'}`}
                 initial={{ width: reduce ? `${(v / max) * 100}%` : 0 }}
                 animate={{ width: `${(v / max) * 100}%` }}
                 transition={{ duration: 0.8, delay: reduce ? 0 : i * 0.06, ease }}

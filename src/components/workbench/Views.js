@@ -60,7 +60,7 @@ export function PredictView({ d, reduce }) {
                   <span className="truncate font-semibold">{x.column}</span>
                   <span className="relative h-2.5 rounded-full bg-[var(--line)]">
                     <motion.span
-                      className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-accent to-accent-2"
+                      className="absolute inset-y-0 left-0 rounded-full bg-accent"
                       initial={{ width: reduce ? `${(x.share / top) * 100}%` : 0 }}
                       animate={{ width: `${(x.share / top) * 100}%` }}
                       transition={{ duration: 0.8, delay: reduce ? 0 : i * 0.08, ease }}
@@ -120,7 +120,7 @@ export function RiskView({ d, reduce }) {
             </div>
             <span className="relative mt-1.5 block h-1.5 rounded-full bg-[var(--line)]">
               <motion.span
-                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-accent-2 to-rose-400"
+                className="absolute inset-y-0 left-0 rounded-full bg-accent"
                 initial={{ width: reduce ? `${f.chance}%` : 0 }}
                 animate={{ width: `${f.chance}%` }}
                 transition={{ duration: 0.8, delay: reduce ? 0 : 0.2 + i * 0.08, ease }}

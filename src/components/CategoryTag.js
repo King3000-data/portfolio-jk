@@ -1,10 +1,11 @@
 import { projectCategories } from '@/data/content';
 
 // One color per project category, used on cards and the filter row so they match.
+// Kept quiet on purpose: a colored dot and plain text, no tinted pills.
 export const toneClass = {
-  cyan: { chip: 'bg-cyan-500/12 text-cyan-700 ring-cyan-500/30 dark:text-cyan-300', dot: 'bg-cyan-500' },
-  violet: { chip: 'bg-violet-500/12 text-violet-700 ring-violet-500/30 dark:text-violet-300', dot: 'bg-violet-500' },
-  amber: { chip: 'bg-amber-500/12 text-amber-700 ring-amber-500/30 dark:text-amber-300', dot: 'bg-amber-500' },
+  cyan: { chip: 'text-[var(--fg)]', dot: 'bg-accent' },
+  violet: { chip: 'text-[var(--fg)]', dot: 'bg-accent-2' },
+  amber: { chip: 'text-[var(--fg)]', dot: 'bg-accent-3' },
 };
 
 export const categoryOf = (id) => projectCategories.find((c) => c.id === id);
@@ -15,12 +16,17 @@ export default function CategoryTag({ category, kind, className = '' }) {
   if (!c) return null;
   const t = toneClass[c.tone];
   return (
-    <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold ${className}`}>
-      <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 ring-1 ring-inset ${t.chip}`}>
+    <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium ${className}`}>
+      <span className={`inline-flex items-center gap-1.5 ${t.chip}`}>
         <span aria-hidden className={`size-1.5 rounded-full ${t.dot}`} />
         {c.label}
       </span>
-      {kind && <span className="font-mono uppercase tracking-widest text-muted">{kind}</span>}
+      {kind && (
+        <>
+          <span aria-hidden className="text-muted">·</span>
+          <span className="text-muted">{kind}</span>
+        </>
+      )}
     </p>
   );
 }

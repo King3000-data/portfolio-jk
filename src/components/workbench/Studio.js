@@ -107,7 +107,7 @@ export default function Studio({ step, setStep, app }) {
               {on && (
                 <motion.span
                   layoutId="studio-tab"
-                  className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-gradient-to-r from-accent to-accent-2"
+                  className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-accent"
                   transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
                 />
               )}
@@ -150,7 +150,7 @@ export default function Studio({ step, setStep, app }) {
             href={app.href}
             target="_blank"
             rel="noopener"
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-accent to-accent-2 px-4 py-2 text-sm font-semibold text-on-accent transition hover:-translate-y-0.5"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-[var(--fg)] px-4 py-2 text-sm font-semibold text-[var(--bg)] transition hover:bg-accent hover:text-on-accent"
           >
             Open the full app <span aria-hidden>↗</span>
           </a>

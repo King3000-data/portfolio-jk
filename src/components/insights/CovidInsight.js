@@ -59,7 +59,7 @@ export default function CovidInsight() {
                 style={{
                   height: `${h}%`,
                   background: on
-                    ? 'linear-gradient(to top, var(--color-accent), var(--color-accent-2))'
+                    ? 'var(--color-accent)'
                     : 'color-mix(in oklch, var(--color-accent) 35%, transparent)',
                 }}
                 initial={{ scaleY: 0 }}
