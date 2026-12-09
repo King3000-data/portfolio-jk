@@ -61,8 +61,9 @@ export default function LiveBackground() {
     const pointer = { x: -9999, y: -9999, on: false };
     const bursts = [];
     // Constellation state: which shape, where, which particles are its stars, and when it started.
-    let sky = null;
-    let nextSky = 3500;
+    // Several can be up at once, each in its own empty patch of the screen.
+    let skies = [];
+    let nextSky = 1500;
     let shapeIndex = Math.floor(Math.random() * constellations.length);
     const GATHER = 2200;
     const HOLD = 3600;
@@ -89,7 +90,7 @@ export default function LiveBackground() {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.round(Math.min(340, Math.max(110, (w * h) / 5000)));
-      sky = null;
+      skies = [];
       parts = Array.from({ length: count }, () => spawn({ hue: Math.random(), speed: 0.6 + Math.random() * 0.8 }));
     };
 
@@ -150,24 +151,34 @@ export default function LiveBackground() {
       return hits;
     };
 
+    // Phones get two at a time, wide screens three.
+    const maxSkies = () => (w < 640 ? 2 : w < 1280 ? 2 : 3);
+
+    const overlapsSky = (x0, y0, size) =>
+      skies.some((s) => x0 < s.x0 + s.size + 40 && x0 + size + 40 > s.x0 && y0 < s.y0 + s.size + 60 && y0 + size + 60 > s.y0);
+
     const startSky = () => {
       const shape = constellations[shapeIndex % constellations.length];
-      const size = Math.max(140, Math.min(260, Math.min(w, h) * 0.3));
-      // Try up to 40 spots and keep the emptiest, so a constellation never sits on the words.
+      const base = Math.max(110, Math.min(240, Math.min(w, h) * 0.28));
+      // Try up to 70 spots in sizes from small to full and keep the emptiest, so a
+      // constellation can tuck into gaps between sections but never sits on the words.
       let best = null;
-      for (let n = 0; n < 40; n += 1) {
-        const x0 = 16 + Math.random() * Math.max(0, w - size - 32);
-        const y0 = 76 + Math.random() * Math.max(0, h - size - 110);
-        const score = busy(x0, y0, size);
-        if (!best || score < best.score) best = { x0, y0, score };
-        if (score === 0) break;
+      for (let n = 0; n < 90; n += 1) {
+        const size = base * (0.6 + Math.random() * 0.4);
+        const x0 = 12 + Math.random() * Math.max(0, w - size - 24);
+        const y0 = 70 + Math.random() * Math.max(0, h - size - 100);
+        if (overlapsSky(x0, y0, size)) continue;
+        // Prefer bigger shapes when two spots are equally empty.
+        const score = busy(x0, y0, size) - size / 1000;
+        if (!best || score < best.score) best = { x0, y0, size, score };
+        if (score < 0 && size > base * 0.9) break;
       }
-      if (best.score > 3) {
-        nextSky = time + 2500; // Too crowded right now; look again shortly.
+      if (!best || best.score > 1) {
+        nextSky = time + 1200; // Too crowded right now; look again shortly.
         return;
       }
       shapeIndex += 1;
-      const { x0, y0 } = best;
+      const { x0, y0, size } = best;
       const free = parts.filter((p) => !p.star);
       const stars = shape.stars.map(([sx, sy]) => {
         const tx = x0 + sx * size;
@@ -185,14 +196,12 @@ export default function LiveBackground() {
         p.star = { x: tx, y: ty };
         return p;
       });
-      sky = { shape, stars, start: time, cx: x0 + size / 2, cy: y0 + size / 2, size, x0, y0 };
+      skies.push({ shape, stars, start: time, cx: x0 + size / 2, cy: y0 + size / 2, size, x0, y0 });
+      // Stagger the next one so they don't all appear and scatter together.
+      nextSky = time + 1800 + Math.random() * 2200;
     };
 
-    const updateSky = (dark, pal) => {
-      if (!sky) {
-        if (time >= nextSky && parts.length > 40) startSky();
-        return;
-      }
+    const drawSky = (sky, dark, pal) => {
       const t = time - sky.start;
       if (t > GATHER + HOLD) {
         // Scatter: let the stars go and push everything nearby outward.
@@ -201,15 +210,14 @@ export default function LiveBackground() {
           p.life = 200 + Math.random() * 400;
         }
         bursts.push({ x: sky.cx, y: sky.cy, age: 0 });
-        sky = null;
-        nextSky = time + 7000 + Math.random() * 5000;
-        return;
+        nextSky = Math.max(nextSky, time + 1200 + Math.random() * 1800);
+        return false;
       }
       const fadeIn = Math.min(1, Math.max(0, (t - GATHER * 0.6) / (GATHER * 0.5)));
       const fadeOut = Math.min(1, Math.max(0, (GATHER + HOLD - t) / 700));
       const k = fadeIn * fadeOut;
-      if (k <= 0) return;
-      const [r, g, b] = cycle(pal, progress + 0.15);
+      if (k <= 0) return true;
+      const [r, g, b] = cycle(pal, progress + 0.15 + (sky.cx / Math.max(1, w)) * 0.3);
       ctx.save();
       ctx.lineWidth = 1;
       ctx.strokeStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${k * (dark ? 0.55 : 0.5)})`;
@@ -234,6 +242,13 @@ export default function LiveBackground() {
       ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${k * 0.8})`;
       ctx.fillText(sky.shape.name.toUpperCase(), sky.x0, sky.y0 + sky.size + 22);
       ctx.restore();
+      return true;
+    };
+
+    const updateSky = (dark, pal) => {
+      skies = skies.filter((sky) => drawSky(sky, dark, pal));
+      const used = skies.reduce((n, s) => n + s.stars.length, 0);
+      if (skies.length < maxSkies() && time >= nextSky && parts.length - used > 40) startSky();
     };
 
     const draw = () => {
