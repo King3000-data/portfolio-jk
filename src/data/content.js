@@ -31,10 +31,10 @@ export const site = {
   },
 };
 
-// Top navigation on every page: Projects and About are their own pages; Experience and Contact live on the home page.
+// Top navigation on every page: Projects, Experience and About are their own pages; Contact is on every page's end.
 export const nav = [
   { href: '/projects', label: 'Projects' },
-  { href: '/#experience', label: 'Experience' },
+  { href: '/experience', label: 'Experience' },
   { href: '/about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
 ];
@@ -266,38 +266,25 @@ export const projects = [
   },
 ];
 
+// Grouped the way hiring teams scan a resume: languages first, then data, analytics, BI,
+// web, systems, automation and ways of working. Every skill appears exactly once.
 export const skills = [
+  { group: 'Languages', items: ['Python', 'SQL', 'R', 'JavaScript', 'C++', 'Liquid'] },
   {
-    group: 'Languages',
-    items: ['Python', 'SQL', 'R', 'JavaScript', 'C++', 'HTML', 'CSS', 'Liquid', 'PowerShell'],
+    group: 'Data engineering',
+    items: ['DuckDB', 'MySQL', 'ETL', 'SSIS', 'Data cleaning', 'Data quality & validation', 'Record matching'],
   },
   {
-    group: 'Libraries & frameworks',
-    items: ['pandas', 'NumPy', 'DuckDB', 'openpyxl', 'Playwright', 'React', 'Next.js', 'Tailwind CSS'],
+    group: 'Analytics & ML',
+    items: ['pandas', 'NumPy', 'Statistical analysis', 'Predictive modeling', 'Logistic regression', 'Machine learning', 'Forecasting'],
   },
   {
-    group: 'BI & data tools',
-    items: ['Power BI', 'Tableau', 'SSRS', 'SSIS', 'SAS', 'MySQL', 'Excel & Power Query', 'Argos'],
+    group: 'BI & reporting',
+    items: ['Power BI', 'Tableau', 'SSRS', 'SAS', 'Argos', 'Excel & Power Query', 'Dashboards'],
   },
-  {
-    group: 'Systems',
-    items: ['Slate Student Success', 'Slate Admissions', 'CRM', 'SAP S/4HANA', 'Web portals'],
-  },
-  {
-    group: 'Analytics',
-    items: [
-      'ETL',
-      'Data cleaning',
-      'Data quality & validation',
-      'Record matching',
-      'Statistical analysis',
-      'Predictive modeling',
-      'Logistic regression',
-      'Machine learning',
-      'Forecasting',
-      'Dashboards',
-    ],
-  },
+  { group: 'Web development', items: ['React', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS'] },
+  { group: 'Systems & CRM', items: ['Slate Student Success', 'Slate Admissions', 'CRM', 'SAP S/4HANA', 'Web portals'] },
+  { group: 'Automation', items: ['PowerShell', 'Playwright', 'openpyxl'] },
   {
     group: 'Practices',
     items: ['SDLC', 'Requirements gathering', 'Stakeholder communication', 'Unit testing', 'Documentation', 'Troubleshooting'],
@@ -331,8 +318,8 @@ export const projectCategories = [
 // Where each skill shows up on this site. Keys in `proofSources` are the places;
 // `skillProof` pairs a skill with those places and one line on how it was used.
 export const proofSources = {
-  lamar: { label: 'Lamar University', kind: 'Current role', href: '/#experience' },
-  navy: { label: 'U.S. Navy', kind: 'Military service', href: '/#experience' },
+  lamar: { label: 'Lamar University', kind: 'Current role', href: '/experience' },
+  navy: { label: 'U.S. Navy', kind: 'Military service', href: '/experience' },
   'data-workbench': { label: 'Data Workbench', kind: 'Featured build', href: '/projects/data-workbench' },
   rfm: { label: 'RFM Customer Segmentation', kind: 'Project page', href: '/projects/rfm' },
   covid: { label: 'COVID-19 Mortality Variations', kind: 'Project page', href: '/projects/covid' },

@@ -8,6 +8,7 @@ import useReducedMotion from '@/lib/useReducedMotion';
 import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
 import Section from './Section';
+import SkillWeb from './SkillWeb';
 
 const ease = [0.22, 1, 0.36, 1];
 const groupOf = Object.fromEntries(skills.flatMap((g) => g.items.map((s) => [s, g.group])));
@@ -110,10 +111,14 @@ export default function Skills() {
     <Section
       id="skills"
       title="Skills"
-      intro="Select a skill to see where I've used it, with links to the project or role."
+      intro="Grouped the way a resume reads. Pick an area, then a skill, to see where I've used it, with links to the project or role."
     >
-      <Reveal className="grid gap-5 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-        <div className="card p-5 sm:p-6 lg:sticky lg:top-24">
+      <Reveal className="grid gap-5 lg:grid-cols-[1.55fr_1fr] lg:items-start">
+        <div className="card hidden p-2 lg:block">
+          <SkillWeb group={group} skill={skill} onGroup={setGroup} onSkill={pick} />
+          <p className="mt-1 text-center text-xs text-muted">Bright dots have a project or role on this site to back them up.</p>
+        </div>
+        <div className="card p-5 sm:p-6 lg:hidden">
           <div role="tablist" aria-label="Skill groups" className="flex flex-wrap gap-1.5">
             {skills.map((g) => {
               const on = g.group === group;

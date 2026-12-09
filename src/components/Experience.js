@@ -71,7 +71,7 @@ function Lollipop({ Icon, current }) {
   );
 }
 
-export default function Experience() {
+export default function Experience({ level = 2 }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -79,6 +79,7 @@ export default function Experience() {
   return (
     <Section
       id="experience"
+      level={level}
       title="Experience"
       intro="Three years turning university data into reports, tools and systems people use, after four years in Navy aviation fuels."
     >

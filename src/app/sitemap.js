@@ -1,6 +1,6 @@
 import { site } from '@/data/content';
 
-const pages = ['/projects', '/about', '/projects/data-workbench', '/projects/rfm', '/projects/covid', '/projects/vantrel', '/projects/slate'];
+const pages = ['/projects', '/experience', '/about', '/projects/data-workbench', '/projects/rfm', '/projects/covid', '/projects/vantrel', '/projects/slate'];
 
 export default function sitemap() {
   return [
