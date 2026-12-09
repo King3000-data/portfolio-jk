@@ -42,12 +42,13 @@ function More({ children = 'Read more' }) {
   );
 }
 
-export default function Work() {
+export default function Work({ level = 2 }) {
   const f = featuredProject;
   return (
     <Section
       id="work"
-      title="Selected work"
+      level={level}
+      title="Projects"
       intro="A tool in daily use at work, two analysis projects, a full-stack web app and a CRM build. Each has its own page with the details, demos and code."
     >
       <Reveal>

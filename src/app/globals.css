@@ -6,6 +6,14 @@
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-newsreader), Georgia, 'Times New Roman', serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+
+  @keyframes aurora {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(6%, -4%, 0) scale(1.12); }
+    100% { transform: translate3d(-4%, 5%, 0) scale(0.94); }
+  }
 }
 
 /* Accent colors change per theme, so they are wired to CSS variables. */
@@ -28,10 +36,13 @@
   --accent-2: oklch(0.42 0.08 250);
   --accent-3: oklch(0.66 0.12 80);
   --on-accent: oklch(0.99 0.003 85);
-  --card-bg: oklch(0.993 0.004 85);
+  --card-bg: oklch(0.993 0.004 85 / 0.9);
   --card-shadow: 0 1px 2px oklch(0.3 0.02 60 / 0.05);
   --card-shadow-hover: 0 1px 2px oklch(0.3 0.02 60 / 0.06), 0 8px 24px -12px oklch(0.3 0.02 60 / 0.18);
   --card-highlight: inset 0 0 0 transparent;
+  --aurora-1: oklch(0.8 0.12 40 / 0.5);
+  --aurora-2: oklch(0.82 0.09 245 / 0.45);
+  --aurora-3: oklch(0.88 0.12 85 / 0.55);
   color-scheme: light;
 }
 
@@ -48,10 +59,13 @@
   --accent-2: oklch(0.74 0.07 240);
   --accent-3: oklch(0.82 0.11 85);
   --on-accent: oklch(0.17 0.006 60);
-  --card-bg: oklch(0.205 0.007 60);
+  --card-bg: oklch(0.205 0.007 60 / 0.88);
   --card-shadow: 0 1px 0 oklch(0 0 0 / 0.2);
   --card-shadow-hover: 0 1px 0 oklch(0 0 0 / 0.2), 0 12px 32px -16px oklch(0 0 0 / 0.6);
   --card-highlight: inset 0 0 0 transparent;
+  --aurora-1: oklch(0.5 0.15 40 / 0.4);
+  --aurora-2: oklch(0.45 0.12 250 / 0.38);
+  --aurora-3: oklch(0.6 0.13 80 / 0.22);
   color-scheme: dark;
 }
 
@@ -106,6 +120,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   box-shadow: var(--card-highlight), var(--card-shadow);
+  backdrop-filter: blur(10px);
   transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
   &:hover {
     box-shadow: var(--card-highlight), var(--card-shadow-hover);

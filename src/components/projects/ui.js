@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, GitHub } from '../Icons';
+import LiveBackground from '../LiveBackground';
 import Nav from '../Nav';
 import Reveal from '../Reveal';
 import { fmt } from './format';
@@ -22,9 +23,14 @@ export function useNarrow(query = '(max-width: 640px)') {
   return narrow;
 }
 
-// Project pages share the site header; `links` is kept for older callers and shown in the page hero instead.
+// Project pages share the site header and moving background; `links` is kept for older callers and shown in the page hero instead.
 export function ProjectHeader() {
-  return <Nav />;
+  return (
+    <>
+      <LiveBackground />
+      <Nav />
+    </>
+  );
 }
 
 export function Hero({ kind, title, lede, stats = [], links = [], children }) {
@@ -32,8 +38,8 @@ export function Hero({ kind, title, lede, stats = [], links = [], children }) {
     <section className="relative pt-28 pb-10 sm:pt-36 sm:pb-14">
       <div className="container-page">
         <Reveal>
-          <Link href="/#work" className="text-sm text-muted transition hover:text-accent">
-            ← All work
+          <Link href="/projects" className="text-sm text-muted transition hover:text-accent">
+            ← All projects
           </Link>
           <p className="mt-6 text-sm font-medium text-accent">{kind}</p>
           <h1 className="mt-2 max-w-4xl font-display text-5xl font-medium tracking-[-0.02em] text-balance sm:text-7xl">{title}</h1>
@@ -230,8 +236,8 @@ export function Footer({ source, note }) {
             note
           )}
         </p>
-        <Link href="/#work" className="shrink-0 transition hover:text-accent">
-          ← All work
+        <Link href="/projects" className="shrink-0 transition hover:text-accent">
+          ← All projects
         </Link>
       </div>
     </footer>

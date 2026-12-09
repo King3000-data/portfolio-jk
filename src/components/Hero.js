@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { site } from '@/data/content';
 import { ArrowUpRight, Download, GitHub, LinkedIn, Mail } from './Icons';
@@ -73,14 +74,22 @@ export default function Hero() {
             Navy keeping aircraft fueled.
           </motion.p>
 
-          <motion.div {...item(0.42)} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a
-              href="#work"
+          <motion.ul {...item(0.38)} className="mt-6 flex flex-wrap gap-2" aria-label="Credentials">
+            {['M.S. in MIS', 'B.B.A. in MIS, Magna Cum Laude', 'U.S. Navy veteran', 'Python · SQL · Slate CRM'].map((b) => (
+              <li key={b} className="rounded-md border border-line bg-elev/80 px-3 py-1.5 text-xs font-medium backdrop-blur sm:text-sm">
+                {b}
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.div {...item(0.46)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link
+              href="/projects"
               className="group inline-flex items-center gap-2 rounded-md bg-[var(--fg)] px-5 py-3 font-semibold text-[var(--bg)] transition hover:bg-accent hover:text-on-accent"
             >
-              See the work
+              See my projects
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            </Link>
             <a
               href={site.resume}
               target="_blank"

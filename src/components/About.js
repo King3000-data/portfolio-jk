@@ -4,7 +4,7 @@ import Section from './Section';
 
 export default function About() {
   return (
-    <Section id="about" title="About">
+    <Section id="about" title="About" level={1}>
       <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
         <div className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
           {about.paragraphs.map((p, i) => (

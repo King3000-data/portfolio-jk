@@ -31,9 +31,10 @@ export const site = {
   },
 };
 
-// Top navigation on every page. Work and Contact live on the home page; About is its own page.
+// Top navigation on every page: Projects and About are their own pages; Experience and Contact live on the home page.
 export const nav = [
-  { href: '/#work', label: 'Work' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/#experience', label: 'Experience' },
   { href: '/about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
 ];
@@ -330,8 +331,8 @@ export const projectCategories = [
 // Where each skill shows up on this site. Keys in `proofSources` are the places;
 // `skillProof` pairs a skill with those places and one line on how it was used.
 export const proofSources = {
-  lamar: { label: 'Lamar University', kind: 'Current role', href: '/about#experience' },
-  navy: { label: 'U.S. Navy', kind: 'Military service', href: '/about#experience' },
+  lamar: { label: 'Lamar University', kind: 'Current role', href: '/#experience' },
+  navy: { label: 'U.S. Navy', kind: 'Military service', href: '/#experience' },
   'data-workbench': { label: 'Data Workbench', kind: 'Featured build', href: '/projects/data-workbench' },
   rfm: { label: 'RFM Customer Segmentation', kind: 'Project page', href: '/projects/rfm' },
   covid: { label: 'COVID-19 Mortality Variations', kind: 'Project page', href: '/projects/covid' },

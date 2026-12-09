@@ -27,8 +27,8 @@ function Proof({ skill }) {
         <ul className="mt-5 space-y-2.5">
           {proof.map(([key, how], i) => {
             const src = proofSources[key];
-            // Links within this page scroll smoothly; a link to the About page's own sections does too.
-            const local = src.href.startsWith('/about#') ? src.href.slice(6) : src.href;
+            // Links within this page scroll smoothly.
+            const local = src.href;
             const inPage = local.startsWith('#');
             const ext = src.href.startsWith('http');
             return (
